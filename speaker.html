@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>발표자 창 | Microsoft 365 1회차</title>
+  <meta name="theme-color" content="#122e43">
+  <link rel="stylesheet" href="speaker.css">
+  <script defer src="references.js"></script>
+  <script defer src="lesson.js"></script>
+  <script defer src="speaker.js"></script>
+</head>
+<body>
+  <header>
+    <div class="elapsed">
+      <span>수업 경과</span>
+      <time id="elapsed" role="timer">00:00:00</time>
+    </div>
+    <div class="controls">
+      <button id="start" type="button">시작</button>
+      <button id="reset" type="button" title="타이머 초기화" disabled>초기화</button>
+    </div>
+  </header>
+  <main id="notes" tabindex="-1" aria-label="발표자 노트">
+    <div id="message" role="status">
+      <span id="messageText">발표자 노트를 엽니다. 화면이 바뀌지 않으면 강의 페이지에서 발표자 창을 다시 열어 주세요.</span>
+      <a href="index.html">강의 페이지 열기</a>
+    </div>
+    <article id="content" hidden>
+      <div class="plan"><strong id="section"></strong><span id="plan"></span></div>
+      <h1 id="title" aria-live="polite"></h1>
+      <section>
+        <h2>강의 멘트</h2>
+        <p id="say"></p>
+      </section>
+      <section>
+        <h2>진행 팁</h2>
+        <p id="tip"></p>
+      </section>
+      <aside id="sources">
+        <h2>Microsoft 참고 문서</h2>
+        <div id="refs"></div>
+      </aside>
+    </article>
+  </main>
+  <footer>
+    <div class="upcoming"><span id="nextLabel">다음 장</span><strong id="nextTitle"></strong></div>
+    <nav aria-label="슬라이드 이동">
+      <button id="prev" type="button" title="이전 장 (←)" aria-keyshortcuts="ArrowLeft PageUp" disabled><img src="assets/icons/chevron-left.svg" alt="">이전</button>
+      <span id="page" aria-label="현재 장과 전체 장 수"></span>
+      <button id="next" type="button" title="다음 장 (→)" aria-keyshortcuts="ArrowRight PageDown" disabled>다음<img src="assets/icons/chevron-right.svg" alt=""></button>
+    </nav>
+  </footer>
+</body>
+</html>

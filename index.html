@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>업무요청대장 만들기 | ㈜코엔스 Microsoft 365 1회차</title>
+  <meta name="description" content="Microsoft 365 앱의 역할을 알아보고 Microsoft Lists에 가상의 업무 요청 세 건을 기록하는 120분 실습 수업입니다.">
+  <meta name="theme-color" content="#f8f8f3">
+  <link rel="preload" href="assets/font/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="slides.css">
+  <script defer src="references.js"></script>
+  <script defer src="lesson.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <div id="deck">
+    <main id="slide" tabindex="-1" aria-label="강의 슬라이드"></main>
+    <nav class="toolbar" aria-label="발표 도구">
+      <div class="tools">
+        <button data-action="menu" title="목차 (M)" aria-label="목차"><img alt="" src="assets/icons/list.svg"><span>목차</span></button>
+        <button data-action="files" title="실습 자료와 참고 문서 (D)" aria-label="실습 자료"><img alt="" src="assets/icons/folder-open.svg"><span>실습 자료</span></button>
+      </div>
+      <div class="pages">
+        <button data-action="prev" title="이전 장 (←)" aria-label="이전 장"><img alt="" src="assets/icons/chevron-left.svg"></button>
+        <button id="page" data-action="menu" title="슬라이드 바로 가기" aria-label="슬라이드 바로 가기"></button>
+        <button data-action="next" title="다음 장 (→)" aria-label="다음 장"><img alt="" src="assets/icons/chevron-right.svg"></button>
+      </div>
+      <div class="tools end">
+        <button data-action="present" title="발표자 창 열기 (N)" aria-label="발표자 창"><img alt="" src="assets/icons/presentation.svg"><span>발표자 창</span></button>
+        <button data-action="full" title="전체 화면 (F)" aria-label="전체 화면"><img alt="" src="assets/icons/maximize.svg"><span>전체 화면</span></button>
+      </div>
+      <div id="progress"></div>
+    </nav>
+    <span id="notice" class="sr" aria-live="polite"></span>
+  </div>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <header><h2 id="panelTitle"></h2><button aria-label="닫기" data-action="close"><img alt="" src="assets/icons/x.svg"></button></header>
+    <div id="panelBody"></div>
+  </dialog>
+  <noscript>발표 화면은 자바스크립트를 사용합니다. <a href="files/lesson-01.pdf">수강생 실습지 열기</a></noscript>
+</body>
+</html>
