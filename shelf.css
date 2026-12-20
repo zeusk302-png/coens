@@ -1,0 +1,146 @@
+/* The follow-up register is independent of the lesson and the original practice list. */
+dialog.bridge {
+  --br-space: clamp(.9rem, 2.2vw, 1.5rem);
+  width: min(1200px, calc(100vw - 1.4rem));
+  max-width: none;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: clamp(17px, 1rem, 21px);
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.bridge::backdrop { background: rgb(8 32 42 / 55%); }
+.bridge :is(h2,h3,p,form) { margin: 0; padding: 0; }
+.bridge header, .bridge .br-actions, .bridge label {
+  display: flex;
+  align-items: center;
+  gap: .55em .75em;
+}
+.bridge header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: .72em var(--br-space);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.bridge header > div { margin-right: auto; }
+.bridge h2 { font-size: 1.32em; font-weight: 760; }
+.bridge header p { font-size: .94em; color: var(--muted); margin-top: .15em; }
+.bridge :is(button,select) {
+  min-height: 2.28em;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #8baea8;
+  background-color: white;
+  border-radius: .42em;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.3;
+  padding: .34em .58em;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.bridge button { font-weight: 690; color: var(--teal); }
+.bridge button:hover { background: #ebf6f2; }
+.bridge :is([aria-pressed=true],.br-primary) {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.bridge :is([aria-pressed=true],.br-primary):hover { background: #00534b; }
+.bridge [data-bridge-act="close"] {
+  font-size: 1.6em;
+  min-height: 1.5em;
+  padding: 0;
+  width: 1.5em;
+  border-color: transparent;
+  color: var(--ink);
+}
+.bridge .br-body { padding: .75em var(--br-space); }
+.bridge :is(.br-origin,.br-footer) { font-size: .93em; color: var(--muted); }
+.bridge .br-footer { margin-top: .7em; }
+.bridge .br-task {
+  background: #edf7f4;
+  border-left: 4px solid var(--teal);
+  padding: .76em 1em;
+  margin: .65em 0 .8em;
+}
+.bridge h3 { color: var(--teal); font-size: 1.16em; }
+.bridge h3 span { display: inline-block; margin-left: .4em; font-size: .83em; }
+.bridge .br-task p { margin-top: .35em; }
+.bridge .br-actions { flex-wrap: wrap; margin-top: .6em; }
+.bridge .br-actions span { color: var(--teal); font-weight: 680; }
+.bridge .br-actions label { flex-wrap: wrap; }
+.bridge .br-note { color: #893814; font-weight: 630; }
+.bridge .br-note:empty { display: none; }
+.bridge table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bridge table caption { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.bridge :is(th,td) {
+  padding: .36em .48em;
+  font-weight: 460;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.bridge thead th { background: #f0f5f5; font-size: .95em; color: var(--muted); font-weight: 660; }
+.bridge tbody th { font-weight: 640; }
+.bridge tbody tr:hover { background: #f6faf9; }
+.bridge table select { font-size: .96em; min-height: 2.15em; padding: .22em .4em; }
+.bridge :is([data-col="마감일"],[data-col="상태"],[data-col="구분"],[data-col="긴급도"],[data-col="담당자"]) { white-space: nowrap; }
+.bridge .br-empty { color: var(--muted); }
+@media (max-height: 820px) and (min-width: 900px) {
+  dialog.bridge { font-size: clamp(17px, 1rem, 20px); }
+  .bridge header { padding-block: .52em; }
+  .bridge .br-body { padding-block: .44em; }
+  .bridge .br-task { padding-block: .5em; margin-block: .42em; }
+  .bridge .br-task p { margin-top: .18em; }
+  .bridge .br-actions { margin-top: .36em; }
+  .bridge :is(th,td) { padding-block: .2em; }
+}
+@media (max-height: 820px) and (min-width: 1080px) {
+  .bridge header > div { display: flex; align-items: baseline; gap: 1em; }
+  .bridge .br-views { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1em; }
+  .bridge .br-views p { grid-column: 1/-1; }
+  .bridge .br-views .br-actions { margin-top: 0; gap: .4em; }
+}
+@media (max-width: 899px) {
+  .bridge header { gap: .4em; }
+  .bridge .br-task { padding: .64em; }
+  .bridge .br-actions { gap: .52em; }
+  .bridge table, .bridge tbody { display: block; }
+  .bridge thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .bridge tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: .38em .72em;
+    border-top: 1px solid var(--line);
+    padding-block: .62em;
+  }
+  .bridge :is(td,th) { padding: 0; border: 0; }
+  .bridge [data-col="번호"] { grid-column: 1/-1; color: var(--muted); font-size: .9em; }
+  .bridge [data-col="번호"]::before { content: 'CSV '; }
+  .bridge [data-col="번호"]::after { content: '번'; }
+  .bridge :is([data-col="처리메모"],tbody th) { grid-column: 1/-1; }
+  .bridge td[data-col]:not([data-col="번호"])::before { content: attr(data-col); color: var(--muted); margin-right: .6em; }
+}
+@media (max-width: 560px) {
+  dialog.bridge { width: calc(100vw - .8rem); font-size: 16px; --br-space: .8em; }
+  .bridge header { display: grid; grid-template-columns: 1fr auto auto; }
+  .bridge header > div { display: contents; }
+  .bridge h2 { font-size: 1.14em; }
+  .bridge header p { grid-column: 1/-1; grid-row: 2; }
+  .bridge tr { grid-template-columns: 1fr; }
+  .bridge h3 span { margin-left: 0; }
+  .bridge .br-actions button { flex-shrink: 1; }
+  .bridge label, .bridge label select { width: 100%; }
+}

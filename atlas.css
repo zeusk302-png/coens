@@ -118,3 +118,25 @@ html:has(#atlas[open]) {overflow:hidden;scrollbar-gutter:stable}
   #atlas .at-compact label:last-child{grid-column:auto}
   #atlas.at-filter .at-compact label:last-child{grid-column:1/-1}
 }
+#atlas .at-head{grid-template-columns:auto minmax(10rem,1fr) minmax(9rem,auto) auto;gap:.72rem}
+#atlas .at-head h2{letter-spacing:-.035em}
+#atlas #at-depth{max-width:14em;min-height:2.55rem;padding:0 .6em;background:white;border:1px solid #a7bab7;font-size:.92rem;font-weight:650}
+#atlas .at-fix{padding:.82em 1em;background:#fff2d7;color:#623811;line-height:1.58;margin:.7em 0}
+@media(max-width:980px){
+ #atlas .at-head{grid-template-columns:minmax(0,1fr) auto;gap:.48rem}
+ #atlas .at-head h2{font-size:1rem}
+ #atlas .at-search{grid-area:2/1}
+ #atlas #at-depth{grid-area:2/2;width:8em}
+ #atlas #exitAtlas{grid-area:1/2;justify-self:end}
+}
+@media(max-width:540px){
+ #atlas #at-depth{font-size:14px;width:7.7em;min-height:42px;padding:0 .15em}
+ #atlas #find{padding-left:.6em}
+ #atlas .at-search svg{display:none}
+}
+@media(max-height:480px){
+ #atlas .at-head{grid-template-columns:minmax(0,1fr) auto auto}
+ #atlas .at-search{grid-area:1/1}
+ #atlas #at-depth{grid-area:1/2}
+ #atlas #exitAtlas{grid-area:1/3}
+}

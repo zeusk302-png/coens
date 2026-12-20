@@ -11,5 +11,7 @@ const references = [
   ["클라우드 흐름","https://learn.microsoft.com/ko-kr/power-automate/overview-cloud"],
   ["Teams 게시 작업","https://learn.microsoft.com/ko-kr/power-automate/teams/send-a-message-in-teams"],
   ["열 만들기","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/create-a-column-in-a-list-or-library"],
-  ["새 항목 양식","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/add-list-items"]
+  ["새 항목 양식","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/add-list-items"],
+  ["고유한 값과 중복 방지","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/create-list-relationships-by-using-lookup-columns"],
+  ["Power Automate 개인 계정 지원 변경","https://learn.microsoft.com/ko-kr/power-platform/important-changes-coming"]
 ];

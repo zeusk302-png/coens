@@ -86,6 +86,36 @@ const questions = {
 };
 const clean = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const groupOf = item => atlasData[item.app][item.g];
+// Each digit maps to one feature in a guide group, in the same order as the menu.
+// These are teaching levels, not a statement of included licences.
+const track={
+ apps:['1112','1222','1122','1123','2112','222','222','222','2222','2222','333','3333','3333'],
+ teams:['1121222','11212222','22112211','112122','121223','12122221','222223','122233','222222','323233'],
+ lists:['1122221','1212211323','211233','1122222','2222','122222','1121223','22222','12233','222233'],
+ automate:['222222','11123','112322','12233322','23333333','23223','212333','222222','33333','333333']
+};
+const levels=['전체 단계','기본 이해','업무 활용','심화·관리·사용권','한계와 대처'];
+for(const it of allEntries)it.level=it.limit?4:Number(track[it.app][it.g][it.i]);
+const intentRules=[
+ [/5000|오천건|5천건|보기임계값|조회한도/,'lists',10,1,'5,000은 목록 전체에 저장할 수 있는 최대 건수가 아닙니다. 한 번에 조회할 대상을 줄이는 조건과 인덱스를 확인하세요.'],
+ [/(제목|이름).*(바꾸|바꿔|변경|수정|고치|고쳐)|제목오타/,'lists',3,1,'요청 하나의 제목은 해당 항목을 편집해 고칩니다. 모든 행 위에 붙은 열 이름을 바꾸려면 열 머리글에서 열 설정을 확인하세요. 공용 목록의 열 설정은 다른 사용자에게도 영향을 줍니다.'],
+ [/(새항목|열추가|열을?만들|열이?추가).*(못|안|없|권한|불가)/,'lists',8,0,'새 항목은 한 건 입력, 열 추가는 목록 구조 변경입니다. 항목만 편집할 수 있다면 네 열이 있는 예비 목록을 쓰세요. 열람만 된다면 가상 대장에서 이어 갑니다.'],
+ [/엑셀.*(차이|다르|달라|비교|리스트|lists)|excel.*(차이|다르|달라|비교|리스트|lists)|(?:lists|리스트).*(엑셀|excel)/,'apps',4,0,'계산·집계가 중심이면 Excel, 같은 형식의 요청마다 담당자와 상태를 갱신하는 일은 Lists가 편합니다. 둘 다 정렬과 필터를 쓸 수 있습니다.'],
+ [/(?:lists|리스트)?앱.*(?:안보|없|안떠|못찾|안열|어디)/,'apps',0,1,'계정과 조직부터 봅니다. 앱 메뉴에서 모든 앱을 열고, 조직에서 공유받은 교육용 SharePoint 사이트도 확인하세요.'],
+ [/(?:새로?만들기|새목록|목록만들기|목록생성).*(?:안|없|어디|못)|(?:안|못).*(?:목록만들|목록생성)/,'lists',0,0,'교육용 사이트 홈 또는 사이트 콘텐츠에서 새로 만들기를 찾으세요. 항목 편집만 허용됐다면 내 번호의 예비 목록이나 가상 대장으로 이동합니다.'],
+ [/내목록.*(?:저장|만들|있|옮|어디|이동)|저장위치/,'lists',0,1,'저장한 사이트를 먼저 대조하세요. 개인 영역에 잘못 만든 가상 예제라면 교육용 팀 사이트에 새로 만들고 다른 사람의 업무 자료는 그대로 두세요.'],
+ [/(?:공유|링크|주소).*(?:에러|거부|안열|못열|열리지|권한없|접근불)/,'lists',8,2,'링크를 받은 회사 계정으로 로그인했는지 확인합니다. 링크가 기존 권한을 가진 사람용이면 소유자가 먼저 대상자에게 권한을 줘야 합니다.'],
+ [/(?:편집|수정|저장).*(?:안|못|없|불가|거부)|읽기전용|수정권한/,'lists',8,0,'열과 보기를 바꾸는 권한, 항목만 입력하는 권한, 읽기만 하는 권한은 다릅니다. 새 항목과 열 추가 중 어느 작업이 막히는지 확인하세요.'],
+ [/(?:담당자|동료|사람|사용자|이름|주소록).*(?:검색|안떠|안나|없|안보|못찾)/,'lists',1,6,'사람 열에서 조직과 이름 철자를 확인합니다. 주소록 검색과 자료 공유는 별개입니다.'],
+ [/(?:상태열|열이|열표시).*(?:없|사라|안보|숨)|숨긴열/,'lists',6,3,'다른 보기에서 열이 보이는지 확인하세요. 열 표시 설정부터 확인한 후 실제로 열이 없을 때만 새로 만듭니다.'],
+ [/(?:완료|항목|등록한|요청|행이).*(?:안보|사라|없|숨)|필터지우|^0건/,'lists',6,0,'상태 필터와 다른 열의 조건을 지우고 전체 보기와 대장 이름을 차례로 확인하세요.'],
+ [/(?:목록|대장|사이트).*(?:안보|못찾|어디|사라|없|다시찾)/,'lists',0,6,'교육용 SharePoint의 사이트 콘텐츠에서 내 자리 번호를 찾으세요. 내 목록에 저장했다면 Lists 앱의 개인 영역에서 확인합니다.']
+];
+function matchProblem(q){
+ const match=intentRules.find(([rule])=>rule.test(clean(q)));
+ return match?{topic:resolve(match[1],false,match[2],match[3]),hint:match[4]}:null;
+}
+
 const searchIndex = allEntries.map(item => {
   const [name,path,...body]=item.entry.slice(0,5), group=groupOf(item).name;
   const question=questions[name] && !(item.app==='automate' && name==='선택') ? questions[name] : '';
@@ -123,6 +153,7 @@ atlas.innerHTML=`
     <label class="at-search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
       <input type="search" id="find" maxlength="100" autocomplete="off" aria-label="모든 앱의 기능과 한계 검색" placeholder="전체 검색 · 담당자, 녹화, 5,000건">
     </label>
+    <select id="at-depth" aria-label="학습 단계">${levels.map((name,i)=>option(name,i)).join('')}</select>
     <button type="button" id="exitAtlas"><img src="assets/icons/x.svg" alt="">수업으로</button>
   </div>
   <nav class="at-apps" aria-label="앱 선택">${apps.map(a=>`<button data-app="${a}">${title(a)}</button>`).join('')}</nav>
@@ -148,6 +179,8 @@ atlas.innerHTML=`
     </div>
   </div>`;
 const input=$('#find'), types=$('.at-groups .at-list'), results=$('.at-items .at-list'), reading=$('#reading');
+const depth=$('#at-depth');
+let problem=null;
 let current, entries=[], position=0, returnTarget, originY;
 function resolve(app,limited,g,i){
   const groups=Object.hasOwn(atlasData,app)?atlasData[app]:atlasData.teams;
@@ -164,11 +197,15 @@ function mark(list,selector,key,value){
 function refresh(selection){
   const {app,g}=selection, groups=atlasData[app], query=input.value.trim();
   current=selection;
-  const searching=Boolean(clean(query));
-  entries=searching?search(query):groups[g].items;
+  const level=Number(depth.value);
+  const searching=Boolean(clean(query))||!!level;
+  problem=matchProblem(query);
+  entries=clean(query)?search(query):level?allEntries.filter(x=>x.app===app):groups[g].items;
+  if(problem)entries=[problem.topic,...entries.filter(x=>x!==problem.topic)];
+  if(level)entries=entries.filter(it=>it.level===level);
   position=searching?0:selection.i;
   showGroups(selection,searching);
-  const label=`${searching?'검색 결과':'기능'} ${entries.length}개`;
+  const label=`${level?levels[level]:searching?'검색 결과':'기능'} ${entries.length}개`;
   $('#listTitle').textContent=$('#at-options').textContent=label;
   results.innerHTML=entries.map(({app,entry},k)=>`<button data-feature="${k}">${searching?`<small>${title(app)}</small>`:''}${esc(entry[0])}</button>`).join('');
   $('#at-item').innerHTML=entries.map(({app,entry},k)=>option(`${searching?title(app)+' · ':''}${entry[0]}`,k)).join('');
@@ -195,15 +232,16 @@ function showDetail(){
   $('[data-skip="1"]').disabled=position>=entries.length-1;
   $('#at-count').textContent=entries.length?`${position+1} / ${entries.length}　${item.entry[0]}`:'검색 결과 0개';
   if(!item){
-    reading.innerHTML=`<h3>검색 결과가 없습니다</h3><p>기능 이름이나 짧은 단어로 찾아보세요.</p><button data-reset>검색 지우기</button>`;
+    reading.innerHTML=`<h3>검색 결과가 없습니다</h3><p>단계를 전체로 돌리거나 ‘열 추가’, ‘편집 권한’, ‘동료가 안 보여요’로 검색하세요.</p><button data-reset>검색 지우기</button>`;
   } else {
     const {app,entry,limit,source,question}=item;
     const [name,path,how,example,caution]=entry;
-    if(clean(input.value))showGroups(item,false);
+    if(clean(input.value)||depth.value!=='0')showGroups(item,false);
     const group=groupOf(item);
     reading.innerHTML=`
-      <div class="at-path">${title(app)}　/　${esc(group.name)}</div>
+      <div class="at-path">${title(app)} · ${esc(group.name)}　/　${levels[item.level]}</div>
       <h3>${esc(name)}</h3>
+      ${problem?.topic===item?`<p class="at-fix">${esc(problem.hint)}</p>`:''}
       ${question?`<p class="at-question">${esc(question)}</p>`:''}
       <dl>
         <div class="at-route"><dt>${limit?'확인 기준':'메뉴 위치'}</dt><dd>${esc(path)}</dd></div>
@@ -213,14 +251,14 @@ function showDetail(){
       </dl>
       <details><summary>${esc(group.name)} 개요</summary><p>${esc(appMeta[app][1])} ${esc(group.intro)}</p></details>
       <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Microsoft 공식 문서<img src="assets/icons/external-link.svg" alt="새 창에서 열기"></a>
-      ${clean(input.value)?'<button data-reset>이 기능의 분류 열기</button>':''}`;
+      ${(clean(input.value)||depth.value!=='0')?'<button data-reset>이 기능의 분류 열기</button>':''}`;
     remember(item);
   }
   reading.scrollTop=0;
   $('.at-body').scrollTop=0;
 }
 function select(app,g=0,i=0,limited=false){
-  input.value='';
+  input.value='';depth.value='0';
   refresh(resolve(app,limited,g,i));
 }
 function move(next){
@@ -256,7 +294,7 @@ function open(item,push=true,target=document.activeElement){
     if(push)remember(item,true);
     atlas.showModal();
   }
-  input.value='';
+  input.value='';depth.value='0';
   refresh(item);
   $('#exitAtlas').focus({preventScroll:true});
 }
@@ -289,8 +327,12 @@ document.addEventListener('click',event=>{
   open(resolve(d.guide,'limits'in d && d.limits!=='0',Number(d.index||0),Number(d.item||0)),true,opener);
 });
 input.addEventListener('input',()=>refresh(current));
-$('#at-app').onchange=e=>select(e.target.value);
-$('#at-group').onchange=e=>select(current.app,Number(e.target.value));
+depth.onchange=()=>refresh(current);
+function selectApp(app){
+ input.value='';refresh(resolve(app,false,0,0));
+}
+$('#at-app').onchange=e=>selectApp(e.target.value);
+$('#at-group').onchange=e=>select($('#at-app').value,Number(e.target.value));
 $('#at-item').onchange=e=>move(Number(e.target.value));
 atlas.addEventListener('cancel',event=>{event.preventDefault();close()});
 atlas.addEventListener('click',event=>{
@@ -298,9 +340,9 @@ atlas.addEventListener('click',event=>{
   if(!button)return;
   const d=button.dataset;
   if(button.id==='exitAtlas')close();
-  else if('app'in d)select(d.app);
+  else if('app'in d)selectApp(d.app);
   else if('group'in d){
-    select(current.app,Number(d.group));
+    select($('#at-app').value,Number(d.group));
     $(`[data-group="${d.group}"]`).focus({preventScroll:true});
   }else if('feature'in d)move(Number(d.feature));
   else if('skip'in d)move(position+Number(d.skip));
