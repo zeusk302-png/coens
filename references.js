@@ -13,15 +13,3 @@ const references = [
   ["열 만들기","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/create-a-column-in-a-list-or-library"],
   ["새 항목 양식","https://support.microsoft.com/ko-kr/sharepoint/lists/data-and-lists/add-list-items"]
 ];
-const schedule = [
-  [0,10,"도입과 접속"],
-  [10,25,"M365 생태계"],
-  [25,35,"Lists 작동 원리"],
-  [35,40,"대장 설계"],
-  [40,60,"목록 생성"],
-  [60,70,"휴식"],
-  [70,85,"열 추가"],
-  [85,100,"등록과 수정"],
-  [100,110,"필터 실험"],
-  [110,120,"짝 확인과 마무리"]
-];

@@ -1,3 +1,5 @@
+(() => {
+'use strict';
 const appMeta={
  teams:['Teams','사람과 대화를 중심으로 팀에서 소식을 나누고 모임을 엽니다.'],
  lists:['Lists','목록에 한 건씩 기록하고, 같은 항목을 여러 조건으로 골라 봅니다.'],
@@ -38,26 +40,6 @@ const limits={
  ['공유 주소만 있으면 수정할 수 있을까요?','공유 범위와 편집 권한','기존 권한이 있는 사람용 링크는 주소를 전달해도 새 권한을 주지 않습니다. 보기만 허용된 사람은 수정할 수 없습니다.','공유된 대장이 열려도 항목을 추가할 수 없습니다.','소유자에게 실제 공유 범위와 필요한 편집 권한을 확인합니다.',docUrl.share]
  ]
 };
-function limitMarkup(){
- return `<div class="limitExamples"><div class="limitTabs">${Object.keys(appMeta).map(k=>`<button data-boundary="${k}" aria-pressed="${k==='teams'}">${appMeta[k][0]}</button>`).join('')}</div><div class="limitCase" aria-live="polite">${limitCase('teams')}</div></div>`;
-}
-function limitCase(key){
- const [q,kind,principle,,fix]=limits[key][0];
- return `<h2>${q}</h2><p>${principle}</p><p><b>확인할 일</b>　${fix}</p><button data-guide="${key}" data-limits="1">${appMeta[key][0]} 한계 더 보기</button>`;
-}
-document.addEventListener('click',e=>{
- const tab=e.target.closest('[data-boundary]');
- if(tab){
-   document.querySelectorAll('[data-boundary]').forEach(x=>x.setAttribute('aria-pressed',x===tab));
-   document.querySelector('.limitCase').innerHTML=limitCase(tab.dataset.boundary);
- }
- const b=e.target.closest('[data-guide]');
- if(b)showAtlas(b.dataset.guide,b.dataset.limits==='1',Number(b.dataset.index||0));
-});
-function openGuide(where,limited=false){
- const id=typeof where==='string'?where:where===11?'automate':where===5||where===7||where===9?'apps':where>=10?'lists':'teams';
- showAtlas(id,limited,where===7?2:where===9?4:0);
-}
 const atlas=document.getElementById('atlas');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const atlasData={};
@@ -66,94 +48,282 @@ for(const [app,set] of Object.entries({teams:window.guideTeams,lists:window.guid
  atlasData[app]=groups.map((group,g)=>({...group,items:group.items.map((entry,i)=>({app,g,i,entry,source:entry[5]||group.itemSources?.[entry[0]]||group.source,limit:!!group.isLimit}))}));
 }
 const allEntries=Object.values(atlasData).flatMap(groups=>groups.flatMap(g=>g.items));
-const standard=v=>v.toLowerCase().replaceAll(/\s/g,'');
-let topic,groupIndex=0,entryIndex=0,options=[];
-function showAtlas(app,limited=false,g=0,i=0){
- topic=Object.hasOwn(atlasData,app)?app:'teams';
- const content=atlasData[topic];
- groupIndex=limited?content.length-1:content[g]?g:0;entryIndex=content[groupIndex].items[i]?i:0;
- atlas.innerHTML=`<div class="atlasTop"><nav aria-label="앱 선택">${Object.entries(appMeta).map(([k,[label]])=>`<button data-app="${k}">${label}</button>`).join('')}</nav><input autocomplete="off" aria-label="모든 앱에서 기능 검색" id="find" type="search" placeholder="전체 검색   예) 녹화, 승인"><button id="exitAtlas" aria-label="수업으로 돌아가기">수업으로 <img src="assets/icons/x.svg" alt=""></button></div>
- <div class="atlasLayout"><section class="chapters"><h2>기능 분류</h2><div class="groupList"></div></section><section class="featureList"><h2 id="listTitle"></h2><div class="found"></div></section><article id="reading" aria-live="polite"></article></div>`;
- if(!atlas.open)atlas.showModal();
- atlas.querySelector('#exitAtlas').onclick=()=>atlas.close();
- atlas.querySelector('[data-app="'+topic+'"]').focus({preventScroll:true});
- atlas.querySelector('#find').oninput=()=>{entryIndex=0;listFeatures()};
- listFeatures();
- atlas.querySelector('[data-group][aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
- atlas.querySelector('[data-app][aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
-}
-function rememberPath(){
- const u=new URL(location.href);
- if(atlas.open){
-   const selected=options[entryIndex];
-   if(!selected)return;
-   u.searchParams.set('guide',selected.app);u.searchParams.set('part',selected.g+'-'+selected.i);
- }else{u.searchParams.delete('guide');u.searchParams.delete('part')}
- if(location.protocol!=='file:'&&location.href!==u.href)history.replaceState(null,'',u.href);
-}
-function listFeatures(){
- const query=standard(atlas.querySelector('#find').value),groups=atlasData[topic];
- atlas.querySelectorAll('[data-app]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.app===topic&&!query));
- const last=groups.length-1;
- atlas.querySelector('.groupList').innerHTML=[last,...groups.map((_,i)=>i).slice(0,last)].map(idx=>
-  `<button data-group="${idx}" aria-pressed="${!query&&groupIndex===idx}" class="${idx===last?'caution':''}">${esc(groups[idx].name)}</button>`).join('');
- if(query){
-  options=allEntries.filter(x=>standard([appMeta[x.app][0],atlasData[x.app][x.g].name,...x.entry.slice(0,5)].join(' ')).includes(query))
-   .sort((a,b)=>Number(standard(b.entry[0]).includes(query))-Number(standard(a.entry[0]).includes(query)));
- }else options=groups[groupIndex].items;
- atlas.querySelector('#listTitle').textContent=(query?'검색 결과':groups[groupIndex].name)+'　'+options.length+'개';
- const box=atlas.querySelector('.found');
- box.innerHTML=options.map(({app,entry},i)=>`<button data-feature="${i}">${query?`<small>${esc(appMeta[app][0])}</small>`:''}${esc(entry[0])}</button>`).join('');
- box.scrollTop=0;
- showFeature();
-}
-function showFeature(){
- const x=options[entryIndex],article=atlas.querySelector('#reading');
- const items=atlas.querySelectorAll('[data-feature]');
- items.forEach((b,j)=>b.setAttribute('aria-pressed',entryIndex===j));
- if(!x){
-  article.innerHTML='<h2>일치하는 기능이 없습니다.</h2><p>검색어를 줄이거나 앱을 다시 선택하세요.</p>';return;
- }
- const {app,g,entry,source,limit}=x,group=atlasData[app][g];
- const [name,path,how,example,warn]=entry;
- article.innerHTML=`<div class="readContent"><h2>${esc(name)}</h2><p class="where">${esc(path)}</p>
- <p class="mainPoint">${esc(how)}</p>
- <dl><div><dt>업무 예시</dt><dd>${esc(example)}</dd></div>
- <div><dt>${limit?'대처 방법':'한계와 주의점'}</dt><dd>${esc(warn||'조직 정책과 사용 중인 버전에 따라 메뉴가 다를 수 있습니다.')}</dd></div></dl>
- <details><summary>${esc(appMeta[app][0])} 작동 원리</summary><p>${esc(appMeta[app][1])} ${esc(group.intro)}</p></details>
- <footer><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Microsoft 공식 문서</a>
- <div><button data-skip="-1" ${entryIndex===0?'disabled':''}>이전</button><button data-skip="1" ${entryIndex===options.length-1?'disabled':''}>다음</button></div></footer></div>`;
- article.scrollTop=0;
- const el=items[entryIndex],box=atlas.querySelector('.found');
- if(el.offsetTop+el.offsetHeight>box.clientHeight+box.scrollTop||el.offsetTop<box.scrollTop)
-   box.scrollTop=el.offsetTop-box.clientHeight*.3;
- if(el.offsetLeft<box.scrollLeft||el.offsetLeft+el.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollLeft=el.offsetLeft;
- rememberPath();
-}
-atlas.addEventListener('close',rememberPath);
-atlas.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- const d=b.dataset;
- if(d.app){showAtlas(d.app);return}
- if('group'in d){
-  groupIndex=+d.group;entryIndex=0;
-  atlas.querySelector('#find').value='';listFeatures();
-  atlas.querySelector('.featureList').scrollIntoView({block:'nearest'});return;
- }
- if('feature'in d||'skip'in d){
-  entryIndex='skip'in d?entryIndex+Number(d.skip):Number(d.feature);
-  showFeature();
-  if(innerWidth<=780)atlas.querySelector('#reading').scrollIntoView({block:'nearest'});
- }
+// Search both product labels and everyday descriptions of common questions.
+const names = {teams:'팀즈', lists:'리스트 리스트앱', automate:'파워오토메이트 자동화', apps:'마이크로소프트365 M365 오피스'};
+const aliases = {
+  'Outlook':'아웃룩', 'OneDrive':'원드라이브', 'SharePoint':'쉐어포인트 셰어포인트', 'Excel':'엑셀',
+  'Word':'워드', 'PowerPoint':'파워포인트 PPT', 'OneNote':'원노트', 'Planner':'플래너',
+  'Forms':'폼즈 설문지', 'Power BI':'파워비아이', 'Power Apps':'파워앱스', 'Microsoft 365 Copilot':'코파일럿'
+};
+const related = {
+  '승인을 40일 동안 기다릴 수 있을까요?':'승인 기간 승인 기한 결재 대기 일수',
+  '모든 참석자가 녹화할 수 있을까요?':'녹화 버튼이 안 보여요 녹화 권한',
+  '사용자 또는 그룹':'담당자 담당자 열 사람 검색 동료가 안 보여요 사람이 안 보여요 이름이 안 떠요',
+  '로그인하면 앱이 모두 보일까요?':'개인 구독 오피스 개인용 계정 회사 계정 차이',
+  '열 표시와 순서':'열이 사라졌어요',
+  '한 번 설정하면 계속 성공할까요?':'자동화 알림이 안 와요',
+  '필터로 숨기면 다른 사람도 못 볼까요?':'권한 숨기기 보안'
+};
+const questions = {
+  '앱 찾기':'내 화면에서 앱이 안 보이면 어디서 찾을까요?',
+  '회사 계정 확인':'개인 구독으로 회사 자료를 열 수 있을까요?',
+  '선택':'상태 열에 접수, 진행, 완료만 선택하게 하려면 어떻게 할까요?',
+  '사용자 또는 그룹':'담당자 이름을 검색해도 동료가 안 보이면 어떻게 할까요?',
+  '필터 적용과 해제':'완료 건이 사라졌어요. 숨겨진 항목을 다시 보려면 어떻게 할까요?',
+  '열 표시와 순서':'상태 열이 없어요. 숨긴 열은 어디서 찾을까요?',
+  '날짜 및 시간':'기한은 어떤 형식으로 입력할까요?',
+  '그리드 편집과 붙여넣기':'엑셀의 여러 행을 한꺼번에 붙여 넣을 수 있을까요?',
+  '빈 목록':'업무요청대장은 어디서 만들까요?',
+  '목록 공유':'동료에게 대장을 보여 주려면 어떻게 할까요?',
+  '항목 한 건 공유':'요청 한 건만 따로 보여 줄 수 있을까요?',
+  '휴지통에서 복원':'실수로 지운 항목은 어떻게 복구할까요?',
+  '채팅에 파일 첨부':'채팅에서 보낸 파일은 어디에 저장될까요?',
+  '녹화본 찾기와 공유':'회의 녹화 파일은 어디서 찾을까요?',
+  '화면과 창 공유':'회의 중 특정 창만 보여 줄 수 있을까요?',
+  '실행 기록':'자동화가 실패한 이유를 어디서 확인할까요?',
+  '트리거':'자동화는 무엇을 계기로 시작될까요?',
+  '표준과 프리미엄':'어떤 기능은 왜 추가 비용이 들까요?'
+};
+const clean = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const groupOf = item => atlasData[item.app][item.g];
+const searchIndex = allEntries.map(item => {
+  const [name,path,...body]=item.entry.slice(0,5), group=groupOf(item).name;
+  const question=questions[name] && !(item.app==='automate' && name==='선택') ? questions[name] : '';
+  const fields=[name,related[name]||'',aliases[group]||'',question,group,path,appMeta[item.app][0]+' '+names[item.app],...body].map(clean);
+  item.question=question;
+  return {item,fields};
 });
-atlas.addEventListener('keydown',e=>{
- if(e.target.matches('input')||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-   e.preventDefault();atlas.querySelector(`[data-skip="${e.key==='ArrowRight'?1:-1}"]`)?.click();
- }
+function search(query){
+  const phrase=clean(query);
+  const tokens=query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    .map(x=>x.length>=3 ? x.replace(/(에서|으로|이|가|을|를|은|는|에|도|의)$/,'') : x)
+    .filter(x=>!['어떻게','할까요','되나요','있나요','어디','하나요','수','안','왜'].includes(x));
+  return searchIndex.map(({item,fields})=>{
+    const score = part => {
+      const k=fields.findIndex(x=>x.includes(part));
+      return k===-1?0:[18,19,16,15,10,8,6,4,3,2][k]+Number(fields[k]===part)*4;
+    };
+    const exact=score(phrase), ranks=tokens.map(score);
+    const hits=ranks.filter(Boolean).length;
+    const weight=exact*8 + (hits===tokens.length && hits ? 60 : 0)
+      + (hits ? ranks.reduce((a,b)=>a+b,0) : 0);
+    return {item,weight,hits,exact};
+  }).filter(x=>x.exact||x.hits>=Math.max(1,Math.ceil(tokens.length*.65)))
+    .sort((a,b)=>b.weight-a.weight).map(x=>x.item);
+}
+
+const $=selector=>atlas.querySelector(selector);
+const apps=['apps','teams','lists','automate'];
+const title=app=>appMeta[app][0];
+const option=(label,value)=>`<option value="${value}">${esc(label)}</option>`;
+const arrow=way=>`<img src="assets/icons/chevron-${way}.svg" alt="">`;
+atlas.innerHTML=`
+  <div class="at-head">
+    <h2>앱별 기능과 한계</h2>
+    <label class="at-search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="find" maxlength="100" autocomplete="off" aria-label="모든 앱의 기능과 한계 검색" placeholder="전체 검색 · 담당자, 녹화, 5,000건">
+    </label>
+    <button type="button" id="exitAtlas"><img src="assets/icons/x.svg" alt="">수업으로</button>
+  </div>
+  <nav class="at-apps" aria-label="앱 선택">${apps.map(a=>`<button data-app="${a}">${title(a)}</button>`).join('')}</nav>
+  <div class="at-body">
+    <nav class="at-col at-groups" aria-label="기능 분류">
+      <h3>기능 분류</h3><div class="at-list"></div>
+    </nav>
+    <nav class="at-col at-items" aria-label="기능 선택">
+      <h3 id="listTitle"></h3><div class="at-list"></div>
+    </nav>
+    <div class="at-compact">
+      <label>앱<select id="at-app">${apps.map(a=>option(title(a),a)).join('')}</select></label>
+      <label>분류<select id="at-group"></select></label>
+      <label><span id="at-options">기능</span><select id="at-item"></select></label>
+    </div>
+    <div class="at-detail">
+      <div class="at-pager">
+        <button data-skip="-1">${arrow('left')}이전</button>
+        <span id="at-count" aria-live="polite"></span>
+        <button data-skip="1">다음${arrow('right')}</button>
+      </div>
+      <article id="reading" tabindex="0" aria-label="기능 설명"></article>
+    </div>
+  </div>`;
+const input=$('#find'), types=$('.at-groups .at-list'), results=$('.at-items .at-list'), reading=$('#reading');
+let current, entries=[], position=0, returnTarget, originY;
+function resolve(app,limited,g,i){
+  const groups=Object.hasOwn(atlasData,app)?atlasData[app]:atlasData.teams;
+  const group=limited?groups.at(-1):groups[Number(g)]||groups[0];
+  return group.items[Number(i)]||group.items[0];
+}
+function mark(list,selector,key,value){
+  list.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));
+  const selected=list.querySelector(`${selector}[aria-pressed="true"]`);
+  if(!selected||!list.clientHeight)return;
+  const frame=list.getBoundingClientRect(), rect=selected.getBoundingClientRect();
+  if(rect.top<frame.top || rect.bottom>frame.bottom)list.scrollTop+=rect.top-frame.top-8;
+}
+function refresh(selection){
+  const {app,g}=selection, groups=atlasData[app], query=input.value.trim();
+  current=selection;
+  const searching=Boolean(clean(query));
+  entries=searching?search(query):groups[g].items;
+  position=searching?0:selection.i;
+  showGroups(selection,searching);
+  const label=`${searching?'검색 결과':'기능'} ${entries.length}개`;
+  $('#listTitle').textContent=$('#at-options').textContent=label;
+  results.innerHTML=entries.map(({app,entry},k)=>`<button data-feature="${k}">${searching?`<small>${title(app)}</small>`:''}${esc(entry[0])}</button>`).join('');
+  $('#at-item').innerHTML=entries.map(({app,entry},k)=>option(`${searching?title(app)+' · ':''}${entry[0]}`,k)).join('');
+  $('#at-item').disabled=!entries.length;
+  atlas.classList.toggle('at-filter',searching);
+  results.scrollTop=0;
+  showDetail();
+}
+function showGroups({app,g},searching){
+  const groups=atlasData[app];
+  const order=[groups.length-1,...groups.slice(0,-1).map((_,k)=>k)];
+  types.innerHTML=order.map(k=>`<button data-group="${k}" class="${groups[k].isLimit?'at-limit':''}">${esc(groups[k].name)}</button>`).join('');
+  $('#at-group').innerHTML=order.map(k=>option(groups[k].name,k)).join('');
+  $('#at-group').value=g;
+  $('#at-app').value=app;
+  mark($('.at-apps'),'[data-app]','app',searching?'':app);
+  mark(types,'[data-group]','group',searching?'':g);
+}
+function showDetail(){
+  const item=entries[position];
+  mark(results,'[data-feature]','feature',position);
+  $('#at-item').value=position;
+  $('[data-skip="-1"]').disabled=position===0;
+  $('[data-skip="1"]').disabled=position>=entries.length-1;
+  $('#at-count').textContent=entries.length?`${position+1} / ${entries.length}　${item.entry[0]}`:'검색 결과 0개';
+  if(!item){
+    reading.innerHTML=`<h3>검색 결과가 없습니다</h3><p>기능 이름이나 짧은 단어로 찾아보세요.</p><button data-reset>검색 지우기</button>`;
+  } else {
+    const {app,entry,limit,source,question}=item;
+    const [name,path,how,example,caution]=entry;
+    if(clean(input.value))showGroups(item,false);
+    const group=groupOf(item);
+    reading.innerHTML=`
+      <div class="at-path">${title(app)}　/　${esc(group.name)}</div>
+      <h3>${esc(name)}</h3>
+      ${question?`<p class="at-question">${esc(question)}</p>`:''}
+      <dl>
+        <div class="at-route"><dt>${limit?'확인 기준':'메뉴 위치'}</dt><dd>${esc(path)}</dd></div>
+        <div><dt>${limit?'사용 조건':'작동 원리'}</dt><dd>${esc(how)}</dd></div>
+        <div><dt>업무 예시</dt><dd>${esc(example)}</dd></div>
+        <div class="at-caution"><dt>${limit?'대처 방법':'한계와 주의점'}</dt><dd>${esc(caution||'조직 정책과 앱 버전에 따라 표시되는 기능이 다릅니다.')}</dd></div>
+      </dl>
+      <details><summary>${esc(group.name)} 개요</summary><p>${esc(appMeta[app][1])} ${esc(group.intro)}</p></details>
+      <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">Microsoft 공식 문서<img src="assets/icons/external-link.svg" alt="새 창에서 열기"></a>
+      ${clean(input.value)?'<button data-reset>이 기능의 분류 열기</button>':''}`;
+    remember(item);
+  }
+  reading.scrollTop=0;
+  $('.at-body').scrollTop=0;
+}
+function select(app,g=0,i=0,limited=false){
+  input.value='';
+  refresh(resolve(app,limited,g,i));
+}
+function move(next){
+  if(entries[next]){position=next;showDetail()}
+}
+
+// A guide opens a single browser history entry. Choosing another topic replaces it.
+function remember(item,push=false){
+  const url=new URL(location.href);
+  const state={...history.state};
+  if(item){
+    url.searchParams.set('guide',item.app);
+    url.searchParams.set('part',`${item.g}-${item.i}`);
+    if(push)state.atlasOpened=true;
+    state.atlasFile=[item.app,item.g,item.i];
+  }else{
+    url.searchParams.delete('guide');
+    url.searchParams.delete('part');
+    delete state.atlasOpened;
+    delete state.atlasFile;
+  }
+  const write=push?'pushState':'replaceState';
+  try { history[write](state,'',url.href) }
+  catch(error){
+    if(url.protocol!=='file:')throw error;
+    history[write](state,'');
+  }
+}
+function open(item,push=true,target=document.activeElement){
+  if(!atlas.open){
+    returnTarget=target;
+    originY=window.scrollY;
+    if(push)remember(item,true);
+    atlas.showModal();
+  }
+  input.value='';
+  refresh(item);
+  $('#exitAtlas').focus({preventScroll:true});
+}
+function hide(){
+  if(!atlas.open)return;
+  atlas.close();
+  if(returnTarget?.isConnected)returnTarget.focus({preventScroll:true});
+  window.scrollTo({top:originY,behavior:'instant'});
+}
+function close(){
+  if(history.state?.atlasOpened)history.back();
+  else {remember(null);hide()}
+}
+function fromURL(){
+  const params=new URL(location.href).searchParams;
+  const app=params.get('guide');
+  const local=location.protocol==='file:'&&history.state?.atlasFile;
+  if(local)open(resolve(local[0],false,local[1],local[2]),false);
+  else if(Object.hasOwn(atlasData,app)){
+    const [g,i]=(params.get('part')||'0-0').split('-').map(Number);
+    open(resolve(app,false,g,i),false);
+  }else hide();
+}
+window.showAtlas=(app,limited=false,g=0,i=0)=>open(resolve(app,limited,g,i));
+document.addEventListener('click',event=>{
+  const opener=event.target.closest('[data-guide]');
+  if(!opener)return;
+  event.preventDefault();
+  const d=opener.dataset;
+  open(resolve(d.guide,'limits'in d && d.limits!=='0',Number(d.index||0),Number(d.item||0)),true,opener);
 });
-window.addEventListener('DOMContentLoaded',()=>{
- const p=new URL(location.href).searchParams;
- const [g,i]=(p.get('part')||'0-0').split('-').map(Number);
- if(Object.hasOwn(atlasData,p.get('guide')))showAtlas(p.get('guide'),false,g,i);
+input.addEventListener('input',()=>refresh(current));
+$('#at-app').onchange=e=>select(e.target.value);
+$('#at-group').onchange=e=>select(current.app,Number(e.target.value));
+$('#at-item').onchange=e=>move(Number(e.target.value));
+atlas.addEventListener('cancel',event=>{event.preventDefault();close()});
+atlas.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const d=button.dataset;
+  if(button.id==='exitAtlas')close();
+  else if('app'in d)select(d.app);
+  else if('group'in d){
+    select(current.app,Number(d.group));
+    $(`[data-group="${d.group}"]`).focus({preventScroll:true});
+  }else if('feature'in d)move(Number(d.feature));
+  else if('skip'in d)move(position+Number(d.skip));
+  else if('reset'in d){
+    const {app,g,i}=entries[position]||current;
+    select(app,g,i);
+    reading.focus({preventScroll:true});
+  }
 });
+atlas.addEventListener('keydown',event=>{
+  event.stopPropagation();
+  if(event.isComposing)return;
+  if(event.key==='Escape'){event.preventDefault();close();return}
+  if(event.target===input && event.key==='Enter'){
+    event.preventDefault();reading.focus({preventScroll:true});return;
+  }
+  if(event.target.matches('input,select')||event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    move(position+(event.key==='ArrowLeft'?-1:1));
+  }
+});
+window.addEventListener('popstate',fromURL);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fromURL,{once:true});
+else fromURL();
+})();

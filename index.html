@@ -1,56 +1,158 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Microsoft 365와 업무요청대장 만들기 | ㈜코엔스 1회차</title>
-  <meta name="description" content="Microsoft 365 앱의 역할을 알아보고 Microsoft Lists에 가상의 업무 요청 세 건을 기록하는 120분 실습 수업입니다.">
-  <meta name="theme-color" content="#f8f8f3">
-  <link rel="icon" href="assets/projector.webp" type="image/webp">
-  <link rel="stylesheet" href="slides.css">
-  <script defer src="references.js"></script>
-  <link rel="stylesheet" href="concepts.css">
-  <link rel="stylesheet" href="fields.css">
-  <link rel="stylesheet" href="explore.css">
-  <link rel="stylesheet" href="atlas.css">
-  <script defer src="assets/vendor/three.min.js"></script>
-  <script defer src="concepts.js"></script>
-  <script defer src="fields.js"></script>
-  <script defer src="guide-teams.js"></script>
-  <script defer src="guide-lists.js"></script>
-  <script defer src="guide-automate.js"></script>
-  <script defer src="guide-apps.js"></script>
-  <script defer src="atlas.js"></script>
-  <script defer src="explore.js"></script>
-  <script defer src="lesson.js"></script>
-  <script defer src="player.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>업무요청대장 만들기 · 1회차 | 코엔스 Microsoft 365</title>
+<meta name="description" content="Microsoft 365 앱을 비교하고 가상 요청 세 건을 직접 등록하고 수정하며 Microsoft Lists의 작동 원리를 익히는 코엔스 첫 수업입니다.">
+<meta name="theme-color" content="#073e3f">
+<link rel="icon" href="assets/projector.webp" type="image/webp">
+<link rel="stylesheet" href="symbols.css">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="ecosystem.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="assets/vendor/three.min.js"></script>
+<script defer src="references.js"></script>
+<script defer src="guide-teams.js"></script>
+<script defer src="guide-lists.js"></script>
+<script defer src="guide-automate.js"></script>
+<script defer src="guide-apps.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="course-data.js"></script>
+<script defer src="explore.js"></script>
+<script defer src="ecosystem.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="course.js"></script>
 </head>
 <body>
-  <div id="deck">
-    <main id="slide" tabindex="-1" aria-label="강의 슬라이드"></main>
-    <nav class="toolbar" aria-label="발표 도구">
-      <div class="tools">
-        <button data-action="menu" title="목차 (M)" aria-label="목차"><img alt="" src="assets/icons/list.svg"><span>목차</span></button>
-        <button data-action="files" title="실습 자료와 참고 문서 (D)" aria-label="실습 자료"><img alt="" src="assets/icons/folder-open.svg"><span>실습 자료</span></button>
-      </div>
-      <div class="pages">
-        <button data-action="prev" title="이전 장 (←)" aria-label="이전 장"><img alt="" src="assets/icons/chevron-left.svg"></button>
-        <button id="page" data-action="menu" title="슬라이드 바로 가기" aria-label="슬라이드 바로 가기"></button>
-        <button data-action="next" title="다음 장 (→)" aria-label="다음 장"><img alt="" src="assets/icons/chevron-right.svg"></button>
-      </div>
-      <div class="tools end">
-        <button data-action="guide" title="앱별 기능과 한계 (N)" aria-label="앱별 기능과 한계"><img alt="" src="assets/icons/presentation.svg"><span>앱별 기능과 한계</span></button>
-        <button data-action="full" title="전체 화면 (F)" aria-label="전체 화면"><img alt="" src="assets/icons/maximize.svg"><span>전체 화면</span></button>
-      </div>
-      <div id="progress"></div>
+<a class="skip" href="#/lesson/1/start">첫 활동으로 바로 가기</a>
+<header id="mast">
+  <div class="bar">
+    <button id="menu" class="plain mini" aria-label="수업 목차 열기" aria-expanded="false" aria-controls="toc"><i data-icon="menu"></i></button>
+    <a class="brand" href="#/lesson/1/home"><i data-icon="book-open-check"></i>코엔스 <span>M365</span></a>
+    <nav class="mastnav" aria-label="과정 메뉴">
+      <button class="now" data-popup="calendar"><span>1회차 수업</span><i data-icon="chevron-down"></i></button>
+      <button data-guide="lists"><i data-icon="library-big"></i>앱별 기능<span>과 한계</span></button>
+      <button data-popup="resources"><i data-icon="files"></i>실습 자료</button>
     </nav>
-    <span id="notice" class="sr" aria-live="polite"></span>
+    <div class="tools">
+      <button id="large" aria-label="크게 보기" aria-pressed="false" title="본문 글자 확대"><i data-icon="monitor-up"></i><span>크게 보기</span></button>
+      <button class="mini" id="full" aria-label="전체 화면" title="전체 화면"><i data-icon="expand"></i></button>
+    </div>
   </div>
-  <dialog id="panel" aria-labelledby="panelTitle">
-    <header><h2 id="panelTitle"></h2><button aria-label="닫기" data-action="close"><img alt="" src="assets/icons/x.svg"></button></header>
-    <div id="panelBody"></div>
-  </dialog>
-  <dialog id="atlas" aria-label="앱별 기능과 한계"></dialog>
-  <noscript>발표 화면은 자바스크립트를 사용합니다. <a href="files/lesson-01.pdf">수강생 실습지 열기</a></noscript>
-</body>
-</html>
+</header>
+<noscript>실습에는 자바스크립트가 필요합니다. <a href="files/lesson-01.pdf">실습지 PDF 열기</a></noscript>
+<div class="shell">
+  <div id="veil" hidden></div>
+  <aside id="toc" aria-label="오늘의 수업">
+    <div class="tocbody">
+      <div class="sidehead"><h2>오늘의 수업</h2><button data-popup="calendar" class="plain">전체 과정<i data-icon="chevron-down"></i></button><button id="closeNav" class="mini plain" aria-label="목차 닫기">×</button></div>
+      <nav id="steps" aria-label="수업 목차"></nav>
+      <div class="meterbox"><div><b>학습 확인</b><span id="ratio"></span></div><progress id="meter" max="5" value="0" aria-label="활동 완료"></progress><p id="saveinfo"></p>
+        <button id="checklist" class="plain" data-popup="progress">확인 내역 보기<i data-icon="arrow-right"></i></button>
+      </div>
+      <button class="resourceBtn plain" data-popup="resources"><i data-icon="qr-code"></i>접속 QR과 실습지</button>
+      <button class="resourceBtn plain" data-popup="rest"><i data-icon="coffee"></i>10분 휴식</button>
+    </div>
+  </aside>
+  <main id="content">
+    <div id="home" tabindex="-1">
+      <div class="hero">
+        <img src="assets/projector.webp" alt="요청서 더미를 닮은 회의실 프로젝터" width="1122" height="1402" fetchpriority="high">
+        <div class="herotext">
+          <p class="tag">1회차 <span></span> Microsoft Lists 기초</p>
+          <h1>Microsoft 365로<br>업무요청대장 만들기</h1>
+          <p class="meta"><span><i data-icon="calendar-days"></i>2026. 12. 23. (수)</span><span><i data-icon="clock-3"></i>120분</span></p>
+          <div class="row"><a class="begin" id="begin" href="#/lesson/1/start">수업 시작<i data-icon="arrow-right"></i></a><a id="restart" hidden href="#/lesson/1/start">처음부터 보기</a></div>
+        </div>
+      </div>
+    </div>
+    <section class="unit" id="start" tabindex="-1">
+      <p class="eyebrow">01 <span>요청 읽기</span><time>0~8분</time></p>
+      <h2>“어제까지 부탁한 프로젝터 점검, 어디까지 됐나요?”</h2>
+      <p class="intro">오늘은 12월 23일입니다. 동료가 자리를 비웠습니다. 평소라면 어디서 답을 찾으시겠어요?</p>
+      <div class="preview">
+        <div class="examplehead"><b><i data-icon="clipboard-list"></i>업무요청대장</b><small>완성 예시 · 3건</small></div>
+        <div id="sample"></div>
+        <div id="sampleanswer" aria-live="polite"></div>
+      </div>
+      <h3>오늘 사용할 실습 환경을 고르세요</h3>
+      <p>이 웹페이지에서 연습하거나 별도 창에 회사의 교육용 사이트를 열어 두세요. 개인용 Office 구독만 있다면 가상 대장으로 전 과정을 연습할 수 있습니다.</p>
+      <div id="paths" class="routepick" role="group" aria-label="실습 환경"></div>
+      <p id="pathInfo" class="asideNote" aria-live="polite"></p>
+      <p class="smallprint">실제 업무 내용이나 계정 정보는 이 페이지에 입력하지 마세요. 수업에는 가상 요청만 사용합니다.</p>
+      <a class="jump" href="#/lesson/1/apps">업무에 맞는 앱 고르기<i data-icon="arrow-right"></i></a>
+    </section>
+    <section class="unit" id="apps" tabindex="-1">
+      <p class="eyebrow">02 <span>Microsoft 365 생태계</span><time>8~23분</time></p>
+      <h2>같은 요청도 하는 일에 따라 앱이 달라집니다</h2>
+      <p class="intro">프로젝터가 계속 꺼집니다. 대화를 나누고, 자료를 찾고, 처리 상태를 남기려면 어떤 앱이 필요할까요?</p>
+      <div id="ecosystem"></div>
+      <a class="jump" href="#/lesson/1/structure">요청서를 한 표에 모으기<i data-icon="arrow-right"></i></a>
+    </section>
+    <section class="unit" id="structure" tabindex="-1">
+      <p class="eyebrow">03 <span>Lists 작동 원리</span><time>23~33분</time></p>
+      <h2>요청서 한 장이 목록의 한 행이 됩니다</h2>
+      <p class="intro">요청서를 표로 모아 보세요. 제목을 가로로 따라가면 한 건의 내용이, 상태를 세로로 읽으면 전체 진행 상황이 보입니다.</p>
+      <div class="modelbox">
+        <div class="modelnav" id="models" role="group" aria-label="예시 구조 바꾸기"></div>
+        <div id="stage" class="modelSurface" aria-hidden="true"></div>
+        <div id="alternate"></div>
+        <div class="modelsteps"><p id="modeltext" aria-live="polite"></p><button class="primary" id="modelnext"></button></div>
+      </div>
+      <details class="help"><summary>목록, 항목, 열, 양식, 보기를 구분해 볼까요?</summary><dl class="dictionary">
+        <dt>목록</dt><dd>요청을 모은 대장 전체입니다. 어떤 값을 기록할지 정한 열과 실제 항목을 함께 보관합니다.</dd>
+        <dt>항목</dt><dd>‘회의실 프로젝터 점검’ 한 건입니다. 새 항목을 저장하면 행이 하나 늘어납니다.</dd>
+        <dt>열</dt><dd>모든 요청에 공통으로 묻는 질문입니다. 상태는 선택지에서, 마감일은 달력에서 값을 고르게 합니다.</dd>
+        <dt>양식</dt><dd>한 건을 열어 입력하거나 수정하는 화면입니다. 기존 항목의 상태를 바꿔도 요청 수는 그대로입니다.</dd>
+        <dt>보기</dt><dd>같은 목록에서 표시할 열, 순서, 필터 조건을 정합니다. 보기에 감춘 내용도 원본에 남습니다.</dd>
+      </dl></details>
+      <div id="predict" class="question"></div>
+      <a class="jump" href="#/lesson/1/lab">내 대장 만들기<i data-icon="arrow-right"></i></a>
+    </section>
+    <section class="unit" id="lab" tabindex="-1">
+      <p class="eyebrow">04 <span>Microsoft Lists 실습</span><time>33~110분 · 휴식 포함</time></p>
+      <h2>내 대장에 요청을 기록하고 남은 일 찾기</h2>
+      <p class="intro">제목과 상태로 시작해 담당자와 마감일을 나중에 추가합니다. 대장 이름 끝에 내 자리 번호를 붙이세요.</p>
+      <div class="modebar"><div id="modes" class="routepick" role="group" aria-label="실습 방법 선택"></div><button class="plain" data-popup="rest"><i data-icon="coffee"></i>10분 휴식</button></div>
+      <div id="pathTitle"></div>
+      <div id="workbench"></div>
+      <div id="manual">
+        <div class="guidehead"><h3 id="manualTitle">실제 Lists 화면 따라가기</h3><button class="plain" data-guide="lists">기능 찾기<i data-icon="search"></i></button></div>
+        <div id="directions"></div>
+      </div>
+      <a class="jump" href="#/lesson/1/review">독립 과제로 확인하기<i data-icon="arrow-right"></i></a>
+    </section>
+    <section class="unit" id="review" tabindex="-1">
+      <p class="eyebrow">05 <span>혼자 풀기와 짝 확인</span><time>110~120분</time></p>
+      <h2>계정 확인도 끝났습니다. 이제 무엇이 남았나요?</h2>
+      <p class="intro">아래 복습용 사본에서 해당 요청을 완료로 바꾸고 미완료만 골라 보세요. 다음 수업에 쓸 원래 대장에는 영향을 주지 않습니다.</p>
+      <div class="preview" id="copy">
+        <div class="examplehead"><b><i data-icon="files"></i>복습용 사본</b><button id="copyreset" class="plain"><i data-icon="rotate-ccw"></i>사본 초기화</button></div>
+        <div id="copytable"></div>
+        <div class="row copybuttons"><button id="unfinished" aria-pressed="false" class="primary">미완료만 보기</button><strong id="copynum"></strong></div>
+        <p id="copyhint" aria-live="polite"></p>
+      </div>
+      <h3>다음 수업에서도 내 대장을 찾을 수 있나요?</h3>
+      <div id="reopen" class="asideNote"></div>
+      <p>짝과 1분씩 바꿔 가며 보여 주세요. 내 대장이 어디 있는지, 미완료 두 건만 어떻게 찾는지, 완료된 요청을 어떻게 다시 보는지 설명합니다.</p>
+      <details class="help"><summary>열을 하나 추가했는데 왜 요청 건수는 그대로일까요?</summary><p>열은 같은 요청에 대해 한 가지 정보를 더 기록할 자리입니다. 요청 수를 늘릴 때는 새 항목을 등록합니다. 예를 들어 세 요청에 ‘긴급도’ 열을 추가하면 세 칸이 생기고, 네 번째 요청을 저장하면 네 행이 됩니다.</p></details>
+      <div class="finalChecks" id="pairchecks"></div>
+      <h3>다음 시간에 어떤 열이 하나 더 필요할까요?</h3>
+      <p>예를 들어 “요청이 몰리면 먼저 처리할 일을 고르기 위해 긴급도가 필요합니다.”처럼 열 이름과 이유를 실습지에 적어 주세요.</p>
+      <div id="handoff"></div>
+      <div class="nextunit">
+        <h3>같은 대장을 2·3회차에도 사용합니다</h3>
+        <p><b>2회차</b>　기존 3건에 구분, 긴급도, 처리메모를 채우고 새 요청 5건을 추가합니다.</p>
+        <p><b>3회차</b>　내 미완료, 긴급 미완료, 기준일에 기한이 지난 미완료를 각각 보기로 저장합니다.</p>
+        <div class="row"><button class="primary" data-popup="progress">내 확인 내역 보기</button><button data-popup="calendar" class="secondary">9회 과정 보기</button></div>
+      </div>
+    </section>
+    <footer><p>㈜코엔스 Microsoft 365 실습 과정 · 1회차</p><div class="row"><button data-popup="resources" class="plain">자료와 출처</button><button data-popup="reset" class="plain">학습 기록 초기화</button><a class="plain" href="#/lesson/1/home">맨 위로<i data-icon="arrow-up"></i></a></div></footer>
+  </main>
+</div>
+<button hidden id="ticker" class="primary" data-popup="rest"></button>
+<dialog class="courseModal" id="panel" aria-labelledby="panelTitle"><div class="panelTop"><h2 id="panelTitle"></h2><button class="mini" id="dismiss" aria-label="닫기" autofocus>×</button></div><div id="panelBody"></div></dialog>
+<dialog id="atlas" aria-label="앱별 기능과 한계"></dialog>
+</body></html>
