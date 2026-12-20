@@ -3,12 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>업무요청대장 만들기 | ㈜코엔스 Microsoft 365 1회차</title>
+  <title>Microsoft 365와 업무요청대장 만들기 | ㈜코엔스 1회차</title>
   <meta name="description" content="Microsoft 365 앱의 역할을 알아보고 Microsoft Lists에 가상의 업무 요청 세 건을 기록하는 120분 실습 수업입니다.">
   <meta name="theme-color" content="#f8f8f3">
   <link rel="icon" href="assets/projector.webp" type="image/webp">
   <link rel="stylesheet" href="slides.css">
   <script defer src="references.js"></script>
+  <link rel="stylesheet" href="concepts.css">
+  <link rel="stylesheet" href="fields.css">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="assets/vendor/three.min.js"></script>
+  <script defer src="concepts.js"></script>
+  <script defer src="fields.js"></script>
+  <script defer src="guide-teams.js"></script>
+  <script defer src="guide-lists.js"></script>
+  <script defer src="guide-automate.js"></script>
+  <script defer src="guide-apps.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="explore.js"></script>
   <script defer src="lesson.js"></script>
   <script defer src="player.js"></script>
 </head>
@@ -26,7 +39,7 @@
         <button data-action="next" title="다음 장 (→)" aria-label="다음 장"><img alt="" src="assets/icons/chevron-right.svg"></button>
       </div>
       <div class="tools end">
-        <button data-action="present" title="발표자 창 열기 (N)" aria-label="발표자 창"><img alt="" src="assets/icons/presentation.svg"><span>발표자 창</span></button>
+        <button data-action="guide" title="앱별 기능과 한계 (N)" aria-label="앱별 기능과 한계"><img alt="" src="assets/icons/presentation.svg"><span>앱별 기능과 한계</span></button>
         <button data-action="full" title="전체 화면 (F)" aria-label="전체 화면"><img alt="" src="assets/icons/maximize.svg"><span>전체 화면</span></button>
       </div>
       <div id="progress"></div>
@@ -37,6 +50,7 @@
     <header><h2 id="panelTitle"></h2><button aria-label="닫기" data-action="close"><img alt="" src="assets/icons/x.svg"></button></header>
     <div id="panelBody"></div>
   </dialog>
+  <dialog id="atlas" aria-label="앱별 기능과 한계"></dialog>
   <noscript>발표 화면은 자바스크립트를 사용합니다. <a href="files/lesson-01.pdf">수강생 실습지 열기</a></noscript>
 </body>
 </html>

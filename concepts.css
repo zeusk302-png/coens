@@ -1,0 +1,70 @@
+/* Four independent Microsoft 365 concept diagrams. Sizes follow the course type scale. */
+.cx{color:var(--ink);line-height:1.46}
+.cx-prompt{font-size:1.08em;font-weight:520;letter-spacing:-.022em}
+.cx-main{margin-top:1.15em;display:grid;grid-template-columns:45% 1fr;align-items:center;gap:2.2em}
+.cx-icon{display:inline-block;flex:none;width:1.31em;height:1.31em}
+.cx-options{display:grid;align-items:center}
+#slide .cx .cx-options button{position:relative;justify-content:flex-start;gap:.87em;min-height:3.28em;border:0;border-radius:0;padding:.69em .86em;line-height:1.32;font-size:.98em;text-align:left;font-weight:560}
+#slide .cx .cx-options button:not([aria-pressed=true]){border-bottom:1px solid var(--line)}
+#slide .cx .cx-options button[aria-pressed=true]{background:var(--accent);color:white;font-weight:690}
+#slide .cx .cx-options button[aria-pressed=true]:hover{background:#00534a}
+.cx-options button:focus-visible{z-index:2}
+.cx-answer h2{font-size:1.28em;color:var(--accent);line-height:1.24;font-weight:780;letter-spacing:-.03em}
+.cx-answer h2+p{margin-top:.59em;font-weight:490;text-wrap:pretty}
+.cx-apps .cx-answer h2{font-size:1.66em}
+.cx-apps .cx-options,.cx-tree .cx-options{border-top:2px solid var(--ink)}
+.cx-apps .cx-options button[aria-pressed=true]::after{content:'';width:.43em;height:.43em;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-left:auto}
+.cx-sample{margin-top:1.08em;padding-top:.86em;border-top:1px solid var(--line);font-size:.96em;font-weight:620}
+.cx-tree .cx-options{gap:1.12em;border:0}
+#slide .cx-tree .cx-options button{border:1px solid var(--line);min-height:3.35em}
+.cx-tree .cx-options button:nth-child(2){margin-left:2.3em}
+.cx-tree .cx-options button:nth-child(3){margin-left:4.6em}
+.cx-tree .cx-options button+button::before{content:'';position:absolute;right:100%;bottom:50%;width:1.21em;height:2.85em;border:solid var(--muted);border-width:0 0 2px 2px}
+.cx-tree .cx-options button span{font-size:.94em}
+.cx-tree .cx-options button strong{margin-left:auto;font-size:1.08em}
+.cx-file .cx-main,.cx-flow .cx-main{grid-template-columns:minmax(0,1fr);gap:1.32em}
+.cx-file .cx-options{display:flex;border-bottom:2px solid var(--accent)}
+#slide .cx-file .cx-options button{min-height:2.8em;padding:.54em 1.17em;border:0}
+.cx-file .cx-answer{display:grid;grid-template-columns:39% 1fr;gap:2.3em;align-items:center;min-height:9.25em}
+.cx-folder{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:8.25em;background:#9bccc0;border-radius:.34em;margin:.5em .55em 0}
+.cx-folder::before{content:'';position:absolute;z-index:-1;top:-.54em;left:0;width:40%;height:1em;border-radius:.32em .68em 0 0;background:inherit}
+.cx-paper{position:absolute;z-index:-1;inset:.76em .73em .2em;background:white;padding:.83em .4em 0;text-align:center;font-size:.98em;font-weight:650;border-radius:.16em}
+.cx-pocket{width:100%;height:55%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;gap:.62em;font-weight:660;font-size:1.15em;border-radius:.24em;transform-origin:bottom;transform:perspective(21em) rotateX(-9deg)}
+.cx-file[data-selected="1"] .cx-folder{background:#99bacc}
+.cx-file[data-selected="1"] .cx-pocket{background:var(--ink)}
+.cx-hint{font-size:.87em;color:var(--muted);margin-top:.88em;font-weight:515}
+.cx-flow .cx-options{display:grid;grid-template-columns:repeat(3,1fr);gap:2em}
+#slide .cx-flow .cx-options button{flex-direction:column;justify-content:center;text-align:center;padding:.63em .12em .87em;gap:.26em;border:1px solid #86a5a5}
+.cx-flow .cx-icon{width:1.74em;height:1.74em}
+.cx-flow .cx-options strong{font-size:1.08em}
+.cx-flow .cx-options span{font-size:.92em}
+.cx-flow .cx-options button+button::before,.cx-flow .cx-options button+button::after{content:'';position:absolute;top:50%;right:calc(100% + .5em);width:1.08em;height:2px;background:var(--muted)}
+.cx-flow .cx-options button+button::after{width:.42em;height:.42em;border:solid var(--muted);border-width:2px 2px 0 0;transform:translateY(calc(-50% + 1px)) rotate(45deg);background:none}
+.cx-flow .cx-answer{min-height:4.8em}
+.cx-flow .cx-answer h2{font-size:1.14em}
+.cx-flow .cx-answer p{margin-top:.32em}
+@media(prefers-reduced-motion:no-preference){
+ .cx-paper{animation:cx-insert .45s cubic-bezier(.22,.7,.29,1)}
+ @keyframes cx-insert{from{transform:translateY(-.95em) rotate(-2deg)}}
+}
+@media(max-aspect-ratio:6/5),(max-width:720px){
+ .cx-main,.cx-file .cx-main,.cx-flow .cx-main{grid-template-columns:minmax(0,1fr);gap:1.22em;margin-top:1em}
+ #slide .cx .cx-options button{min-height:2.75em;font-size:.96em;gap:.58em;padding:.62em .66em}
+ .cx-tree .cx-options{gap:.62em}
+ .cx-tree .cx-options button:nth-child(2){margin-left:1.6em}
+ .cx-tree .cx-options button:nth-child(3){margin-left:3.2em}
+ .cx-tree .cx-options button+button::before{width:.88em;height:2.04em}
+ .cx-file .cx-answer{grid-template-columns:minmax(0,1fr);gap:1.12em}
+ .cx-folder{width:min(15em,95%);height:6.6em;justify-self:center}
+ .cx-file .cx-options{display:grid;grid-template-columns:repeat(2,1fr)}
+ #slide .cx-file .cx-options button{height:100%;gap:.34em;justify-content:center;padding:.51em .35em;text-align:center;font-size:.92em}
+ .cx-file .cx-options .cx-icon{display:none}
+ .cx-answer h2{font-size:1.19em}
+ .cx-apps .cx-answer h2{font-size:1.39em}
+ .cx-flow .cx-options{grid-template-columns:minmax(0,1fr);gap:1.22em}
+ #slide .cx-flow .cx-options button{display:grid;grid-template-columns:auto 3.3em 1fr;text-align:left;padding:.56em .54em;gap:.45em}
+ .cx-flow .cx-icon{width:1.28em;height:1.28em}
+ .cx-flow .cx-options button span{text-align:right}
+ .cx-flow .cx-options button+button::before,.cx-flow .cx-options button+button::after{top:auto;bottom:calc(100% + .3em);right:50%;width:2px;height:.74em}
+ .cx-flow .cx-options button+button::after{height:.31em;width:.31em;transform:translateX(calc(50% - 1px)) rotate(135deg)}
+}

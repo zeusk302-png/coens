@@ -2,14 +2,12 @@
  'use strict';
  const $=selector=>document.querySelector(selector);
  const slide=$('#slide'), panel=$('#panel'), total=slides.length;
- const action=name=>$(`[data-action="${name}"]`);
+ const action=name=>$(name==='next'?'.toolbar [data-action=next]':`[data-action="${name}"]`);
  const pos=()=>Math.max(0,Math.min(total-1,(Number(location.hash.match(/^#(\d+)$/)?.[1])||1)-1));
- let at=pos(), speaker=null, present='teams', original='접수', cached='접수';
+ let at=pos();
  let left=600000, until=0;
- function notify(){
-   if(speaker&&!speaker.closed) speaker.postMessage({cmd:'page',index:at},location.protocol==='file:'?'*':location.origin);
- }
  function render(){
+   unmountLedger();
    const s=slides[at];
    slide.innerHTML=`<article class="sheet ${s.type}">${s.type==='cover'?s.body:`<h1>${s.title}</h1><div class="content">${s.body}</div>`}</article>`;
    $('#page').innerHTML=`${two(at+1)} <span>/</span> <span>${total}</span>`;
@@ -17,14 +15,16 @@
    action('prev').disabled=at===0;
    action('next').disabled=at===total-1;
    $('#progress').style.width=`${100*(at+1)/total}%`;
-   if($('#sync')) resetSync();
+   if($('.ledgerViz')) mountLedger(at+1);
+   decorateLesson(at+1);
    if($('#filtered')) filter(false);
    if($('#remaining')) tick();
    slide.scrollTo(0,0);
-   notify();
+
  }
  function go(i){
    if(i<0||i>=total) return;
+   if($('#atlas').open)$('#atlas').close();
    if(panel.open) panel.close();
    if(i!==at){
       at=i;
@@ -39,7 +39,7 @@
    if(!panel.open) panel.showModal();
    panel.scrollTop=0;
  }
- const keys='← → 또는 스페이스바로 이동합니다. Home은 처음, End는 마지막입니다. M은 목차, D는 실습 자료, N은 발표자 창, F는 전체 화면입니다.';
+ const keys='← → 또는 스페이스바로 이동합니다. Home은 처음, End는 마지막입니다. M은 목차, D는 실습 자료, N은 앱별 기능과 한계, F는 전체 화면입니다.';
  function menu(){
    show('1회차 목차',`<p class="help">${keys}</p>`+schedule.map(([a,b,title],idx)=>
      `<section class="toc"><h3><span>${clock(a)}</span>${title}　${b-a}분</h3>`+
@@ -59,16 +59,6 @@
     <h3>Microsoft 공식 도움말</h3><div class="docs">${references.map(([text,url])=>link(url,text)).join('')}</div>
     <hr><p class="help">${keys} 휴대폰에서는 화면을 좌우로 밀어 이동할 수 있습니다. 페이지 번호를 누르면 목차로 이동합니다.</p>`);
  }
- function resetSync(){present='teams'; original=cached='접수';refreshSync()}
- function refreshSync(){
-   const teams=present==='teams';
-   action('viewTeams').setAttribute('aria-pressed',teams);
-   action('viewList').setAttribute('aria-pressed',!teams);
-   const state=teams?original:cached;
-   $('#sameRow').innerHTML=table(['업무요청_시연','상태','담당자'],[[data[0][0],`<b class="status s${state}">${state}</b>`,'본인']]);
-   action('change').disabled=!teams||original==='진행';
-   action('refresh').disabled=teams;
- }
  function filter(active){
    const records=active?data.filter(r=>r[1]!=='완료'):data;
    $('#count').textContent=`${records.length}건 표시`;
@@ -87,18 +77,6 @@
    action('timer').disabled=left===0;
  }
  setInterval(()=>{if(until)tick()},300);
- function presentNotes(){
-   if(speaker&&!speaker.closed){speaker.focus();notify();return}
-   speaker=window.open('speaker.html','coensSpeaker','width=740,height=810,resizable=yes,scrollbars=yes');
-   if(!speaker)show('발표자 창 열기',`<p>팝업이 차단되었습니다. 이 페이지의 팝업을 허용하고 다시 눌러 주세요.</p><h3>현재 장 대본</h3><p>${slides[at].say}</p><h3>진행 팁</h3><p>${slides[at].tip}</p>`);
- }
- window.addEventListener('message',e=>{
-   if(!speaker||e.source!==speaker)return;
-   if(location.protocol==='file:'?!['null','file://'].includes(e.origin):e.origin!==location.origin)return;
-   if(e.data?.cmd==='ready')notify();
-   if(e.data?.cmd==='next')go(at+1);
-   if(e.data?.cmd==='prev')go(at-1);
- });
  async function full(){
    try {
      if(document.fullscreenElement) await document.exitFullscreen();
@@ -113,15 +91,9 @@
    action('full').querySelector('img').src=`assets/icons/${on?'minimize':'maximize'}.svg`;
  });
  const actions={
-   menu,files:resources,full,present:presentNotes,close:()=>panel.close(),
+   menu,files:resources,full,guide:()=>openGuide(at+1),close:()=>panel.close(),
    prev:()=>go(at-1),next:()=>go(at+1),jump:b=>go(+b.dataset.page),
    answer:b=>{b.setAttribute('aria-expanded','true');b.hidden=true;b.nextElementSibling.hidden=false},
-   predict:b=>{
-     const r=b.querySelector('.result');
-     r.textContent=r.textContent==='결과 보기'?['게시 안 함 · 일반','게시함 · 새 긴급 건','시작 안 함 · 기존 건'][b.dataset.id]:'결과 보기';
-   },
-   viewTeams:()=>{present='teams';refreshSync()},viewList:()=>{present='browser';refreshSync()},
-   change:()=>{original='진행';refreshSync()},refresh:()=>{cached=original;refreshSync()},restore:resetSync,
    filter:()=>filter(true),clearFilter:()=>filter(false),
    timer:()=>{tick();until=until?0:Date.now()+left;tick()},resetTimer:()=>{until=0;left=600000;tick()}
  };
@@ -136,14 +108,16 @@
  document.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
    const key=e.key.toLowerCase();
+   if(document.querySelector('#atlas[open]'))return;
+   if(e.target.matches?.('input,select,textarea'))return;
    if(panel.open){if(['m','d'].includes(key))panel.close();return}
    if(key===' '&&document.activeElement.matches('button:focus-visible,a:focus-visible'))return;
-   const commands={arrowleft:actions.prev,arrowright:actions.next,pageup:actions.prev,pagedown:actions.next,' ':actions.next,home:()=>go(0),end:()=>go(total-1),m:menu,d:resources,n:presentNotes,f:full};
+   const commands={arrowleft:actions.prev,arrowright:actions.next,pageup:actions.prev,pagedown:actions.next,' ':actions.next,home:()=>go(0),end:()=>go(total-1),m:menu,d:resources,n:actions.guide,f:full};
    if(Object.hasOwn(commands,key)){e.preventDefault();commands[key]()}
  });
  let start;
  slide.addEventListener('touchstart',e=>{
-   start=e.touches.length===1&&!e.target.closest('button,a,.tabular')?e.touches[0]:null;
+   start=e.touches.length===1&&!e.target.closest('button,a,.tabular,select,canvas')?e.touches[0]:null;
  },{passive:true});
  slide.addEventListener('touchend',e=>{
    if(!start)return;
