@@ -55,9 +55,9 @@
     <a href="practice.html#example" target="_blank" rel="noopener">필터 연습하기 <small>가상 요청 3건</small></a>
     <a href="files/requests.csv" download="업무요청대장_연습용.csv">연습용 예제 받기 <small>CSV 8건</small></a></div>
     <h3>오늘은 3건만 직접 입력합니다</h3>
-    <p>CSV는 상태를 수정한 뒤의 예시입니다. 2회차에 처음 3건을 보완하고 4~8번만 추가합니다. 담당자는 파일에 포함되지 않아 주소록에서 직접 선택합니다.</p>
+    <p>모의 실습장은 제목과 상태 열이 준비돼 있어 23장부터 따라 할 수 있습니다. CSV는 상태를 수정한 뒤의 예시입니다. 2회차에 처음 3건을 보완하고 4~8번만 추가합니다. 담당자는 파일에 포함되지 않아 주소록에서 직접 선택합니다.</p>
     <h3>Microsoft 공식 도움말</h3><div class="docs">${references.map(([text,url])=>link(url,text)).join('')}</div>
-    <hr><p class="help">${keys} 휴대폰에서는 화면을 좌우로 밀어 이동할 수 있습니다. 표 안에서는 표가 좌우로 움직입니다.</p>`);
+    <hr><p class="help">${keys} 휴대폰에서는 화면을 좌우로 밀어 이동할 수 있습니다. 페이지 번호를 누르면 목차로 이동합니다.</p>`);
  }
  function resetSync(){present='teams'; original=cached='접수';refreshSync()}
  function refreshSync(){

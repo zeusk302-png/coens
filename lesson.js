@@ -5,7 +5,7 @@ const link = (href,label) => `<a target="_blank" rel="noopener noreferrer" href=
 const note = t => `<p class="take">${t}</p>`;
 const lead = t => `<p class="lead">${t}</p>`;
 const list = (...lines) => `<ol class="steps">${lines.map(l=>`<li>${l}</li>`).join('')}</ol>`;
-const table = (cols,rows,cls='')=>`<div class="tabular" tabindex="0" role="region" aria-label="${cols.join(', ')}"><table class="${cls}"><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (cols,rows,cls='')=>`<div class="tabular" tabindex="0" role="region" aria-label="${cols.join(', ')}"><table class="${cls}"><thead><tr>${cols.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>i?`<td data-label="${cols[i]}">${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const pairs = (...items)=>`<dl class="pairs">${items.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
 const quiz = (ask,answer) => `<div class="reveal"><button class="solid" data-action="answer" aria-expanded="false">${ask}</button><p hidden>${answer}</p></div>`;
 const shot = (text,asset,caption,ref,product='Microsoft Lists')=>`<div class="split"><div class="instructions">${text}</div><figure><a href="assets/support/${asset}.png" target="_blank" rel="noopener" title="그림을 새 탭에서 크게 보기"><img src="assets/support/${asset}.png" alt="${caption}"></a><figcaption>${link(references[ref][1],product+' 공식 예시')} · ${caption}<br>Used with permission from Microsoft.</figcaption></figure></div>`;
@@ -44,7 +44,7 @@ add(6,'실습지와 교육용 사이트를 열어 주세요',
  `<div class="split welcome"><div>`+list('화면의 QR 코드로 강의 페이지를 열고<br><b>실습 자료</b>에서 수강생 실습지를 찾습니다.','회사 계정으로 로그인하고 사내에서 안내받은 <b>교육용 SharePoint 사이트</b>를 엽니다.','조직과 사이트 이름을 확인한 뒤 실습지에 <b>자리 번호</b>와 대장 이름을 적습니다.')+`</div>${qr}</div>`+
  note('요청은 가상 예제만 사용합니다. 인증 정보는 개인 화면에서만 입력하세요.'),
  '첫 번째 탭은 발표자료, 두 번째 탭은 회사 실습 사이트입니다. 이 QR은 공개 강의자료로 연결됩니다. 교육용 사이트 주소는 사내에서 받은 링크를 쓰세요.',
- '권한이 막힌 자리는 짝이 조작하고 본인이 값을 읽습니다. 전원 접속이 어려우면 실습 자료의 모의 실습장을 여세요. 실제 저장은 별도로 확인해야 합니다.',[0,7]);
+ '권한이 막힌 자리는 짝이 조작하고 본인이 값을 읽습니다. 전원 접속이 어려우면 실습 자료의 모의 실습장을 여세요. 모의 대장은 제목과 상태 열이 이미 있어 23장의 첫 요청 등록부터 직접 따라 할 수 있습니다. 실제 저장은 별도로 확인해야 합니다.',[0,7]);
 
 add(10,'요청을 받는 순간부터 알릴 때까지',
  table(['업무에서 생기는 질문','사용할 앱','남겨 둘 내용'],[
@@ -146,7 +146,7 @@ add(43,'대장 이름에 내 자리 번호를 넣으세요',
  '밑줄 다음에 두 자리로 입력합니다. 만든 뒤 맨 위에 보이는 목록 이름과 사이트 이름을 읽어 주세요. 사이트에서 바로 만들면 저장 위치 선택이 생략될 수 있습니다.',
  '업무요청_01부터 업무요청_10까지 중복이 없는지 봅니다. 같은 사이트의 다른 목록이 보여도 자기 번호만 엽니다. 번호는 권한을 구분해 주지 않습니다. Teams 연결을 위해 팀 사이트에 둡니다.',[0,5,7]);
 add(46,'기본 제목 열 옆에 상태 열을 추가하세요',
- shot(list('처음부터 보이는 <b>제목</b> 열은 그대로 둡니다.','열 머리글 끝의 <b>+ 열 추가</b>를 누릅니다.','형식은 <b>선택</b>을 고릅니다. <b>다음</b>이 보이면 누릅니다.','열 이름에 <b>상태</b>를 입력합니다.')+note('그림의 ‘한 줄 텍스트’를 ‘선택’으로 바꿉니다. 선택지는 다음 화면에서 입력합니다.'),
+ shot(list('처음부터 보이는 <b>제목</b> 열은 그대로 둡니다.','열 머리글 끝의 <b>+ 열 추가</b>를 누릅니다.','형식은 <b>선택</b>을 고릅니다. <b>다음</b>이 보이면 누릅니다.','열 이름에 <b>상태</b>를 입력합니다.')+note('종류가 ‘한 줄 텍스트’라면 ‘선택’으로 바꿉니다. 선택지는 다음 장에서 입력합니다.'),
  'spo-create-a-column','열 이름과 종류',11,'Microsoft SharePoint'),
  '제목은 어떤 요청인지 쓰는 칸입니다. 제목을 하나 더 만들 필요는 없습니다. 이번에 추가할 상태는 정해 둔 말 중 하나만 고르도록 만들겠습니다.',
  '화면에 따라 형식을 먼저 고르거나 열 만들기 창의 종류에서 고릅니다. 상태 열이 이미 있다면 열 머리글에서 열 설정과 편집을 열어 확인하세요.',[11,1]);

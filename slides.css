@@ -147,7 +147,6 @@ dialog h3{color:var(--accent);margin:1.04em 0 .55em;font-size:1.15em}
  .content,.question .content{margin-top:1.25em;gap:1.24em}
  .cover{padding:0;display:flex;flex-direction:column;min-height:100%;height:auto;align-items:stretch}
  .coverCopy{padding:7vw;flex:auto}
- .cover h1{font-size:min(10.3vw,8.6dvh)}
  .cover h1 br:last-child{display:none}
  .cover h1{font-size:min(9.7vw,8.6dvh)}
  .cover em{margin-right:.16em}
@@ -167,8 +166,12 @@ dialog h3{color:var(--accent);margin:1.04em 0 .55em;font-size:1.15em}
  blockquote{font-size:1.58em}
  .steps li,.lead,.take{line-height:1.55}
  .tabular{font-size:max(16px,.91em)}
- table{min-width:36em}
- .requests{min-width:28em}
+ table,.requests{font-size:1em;min-width:0}
+ .requests th,.requests td{white-space:normal}
+ #sameRow table{min-width:0}
+ #sameRow th,#sameRow td{padding:.72em .42em}
+ #sameRow th:nth-child(3){width:26%}
+ #sameRow th:nth-child(2){width:20%}
  table:has(th:last-child:nth-child(2)){min-width:100%}
  th,td{padding:.74em .58em}
  .toolbar{padding:0 max(4px,2vw) env(safe-area-inset-bottom);font-size:15px}
@@ -187,4 +190,20 @@ dialog h3{color:var(--accent);margin:1.04em 0 .55em;font-size:1.15em}
  #progress{transition:width .26s ease-out}
  .coverCopy{animation:show .55s cubic-bezier(.16,1,.3,1)}
  @keyframes show{from{transform:translateY(-7px);opacity:.75}to{transform:translateY(0);opacity:1}}
+}
+
+@media(max-width:650px) {
+ .content>.tabular table:not(.requests) :is(tbody,tr,td,th),
+ .requests:has(th:nth-child(4)) :is(tbody,tr,td,th){display:block;text-align:left}
+ .content>.tabular table:not(.requests) thead,
+ .requests:has(th:nth-child(4)) thead{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+ .content>.tabular table:not(.requests),.requests:has(th:nth-child(4)){display:block;border-top:2px solid var(--ink)}
+ .content>.tabular table:not(.requests) tr,.requests:has(th:nth-child(4)) tr{padding:.68em .52em}
+ .content>.tabular table:not(.requests) th,.requests:has(th:nth-child(4)) th{padding:0 0 .35em;font-size:1.08em}
+ .content>.tabular table:not(.requests) td,.requests:has(th:nth-child(4)) td{padding:.2em 0}
+ .content>.tabular table:not(.requests) td::before,.requests:has(th:nth-child(4)) td::before{content:attr(data-label);color:var(--muted);font-size:.87em;margin-right:.55em}
+ .requests:has(th:nth-child(4)) td{display:inline-block}
+ .requests:has(th:nth-child(4)) td+td{margin-left:.74em}
+ .requests:has(th:nth-child(4)) td:last-child{white-space:nowrap}
+ .requests:has(th:nth-child(4)) td:nth-child(2)::before{display:none}
 }
