@@ -93,7 +93,8 @@
    if(!speaker)show('발표자 창 열기',`<p>팝업이 차단되었습니다. 이 페이지의 팝업을 허용하고 다시 눌러 주세요.</p><h3>현재 장 대본</h3><p>${slides[at].say}</p><h3>진행 팁</h3><p>${slides[at].tip}</p>`);
  }
  window.addEventListener('message',e=>{
-   if(!speaker||e.source!==speaker||e.origin!==location.origin)return;
+   if(!speaker||e.source!==speaker)return;
+   if(location.protocol==='file:'?!['null','file://'].includes(e.origin):e.origin!==location.origin)return;
    if(e.data?.cmd==='ready')notify();
    if(e.data?.cmd==='next')go(at+1);
    if(e.data?.cmd==='prev')go(at-1);
