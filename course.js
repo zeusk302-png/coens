@@ -270,8 +270,8 @@ const live='https://zeusk302-png.github.io/coens/';
 const panels={
   ...tools.panels,
   calendar:['Microsoft 365 전체 과정',()=>`<p>2026년 12월~2027년 3월 수요일 · 회당 120분<br>오전 10~12시 또는 오후 2~4시 중 조율 예정입니다.</p>
-    ${dates.map(([date,title,what],i)=>`${i%3?'':`<h3>${['Lists 관리대장 구축','Lists 심화와 Teams 활용','업무 프로세스와 자동화'][i/3]}</h3>`}<div class="event"><strong>${i+1}회　${date}</strong><div>${i===0?`<a href="${prefix}start">${title}</a>`:`<b>${title}</b>`}<span>${what}</span></div></div>`).join('')}
-    <p class="asideNote">12/30 수업이 어려우면 1/20로 대체할 수 있습니다. 이 경우 1/13에 입력 확장을 하고 1/20에 보기를 다루는 순서를 권합니다. 2/10은 설 연휴 주간으로 쉽니다. 4~9회차의 세부 과제는 예정안입니다.</p>`],
+    ${dates.map(([date,title,what],i)=>`${i%3?'':`<h3>${['Lists 관리대장 구축','Lists 심화·Teams 연계','업무 프로세스·자동화'][i/3]}</h3>`}<div class="event"><strong>${i+1}회　${date}</strong><div>${i===0?`<a href="${prefix}start">${title}</a>`:`<b>${title}</b>`}<span>${what}</span></div></div>`).join('')}
+    <p class="asideNote">12/30 수업이 어려우면 1/20로 대체할 수 있습니다. 1/13은 3회차입니다. 2/10은 설 연휴 주간으로 쉽니다. <a href="index.html">9회 전체 실습 교재 열기</a></p>`],
   resources:['실습 자료와 접속 QR',()=>`<div class="qrrow"><img src="assets/course-qr.png" alt="코엔스 수업 홈페이지 접속 QR 코드"><div><b>내 기기에서 수업 열기</b><p><a href="${live}" target="_blank" rel="noopener">${live}</a></p><a class="primary" href="files/lesson-01.pdf" download>${icon('download')}1회차 실습지 PDF · 2쪽</a></div></div>
     <p class="asideNote">1쪽에는 처음 등록한 세 건을, 2쪽에는 수정하고 걸러 낸 결과를 기록합니다. 복습용 사본의 결과는 원래 대장과 구분하세요.</p>
     <details class="help"><summary>2·3회차용 예제 8건과 검산 방법</summary><div>

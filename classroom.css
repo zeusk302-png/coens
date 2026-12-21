@@ -280,6 +280,7 @@ body:has(dialog[open]) {overflow:hidden}
 
 #inside>.courses {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(3,1fr);grid-auto-flow:column;column-gap:1.1em;padding-bottom:1.25rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
 #inside>.courses h3 {margin:.3em 0}
+#inside .courseTopic {display:block;font-size:.86em;line-height:1.45;color:var(--muted);font-weight:500;font-style:normal;margin-top:.3em}
 #inside>.courses+p+p {margin-top:.6em}
 #inside>h3 {margin:1.35em 0 .45em;padding-top:1.1em;border-top:1px solid var(--line)}
 #inside>h3+.note {padding:0;margin:.55em 0;border:none}
