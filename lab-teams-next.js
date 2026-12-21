@@ -1,5 +1,5 @@
 // Isolated, fictional exercises. No service requests, account changes, clipboard or storage.
-window.makeTeamsLab = function makeTeamsLab(root, lesson, rows) {
+window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
   'use strict';
   const n = Number(lesson);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -404,7 +404,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows) {
     cue.scrollIntoView?.({block:'nearest',inline:'nearest'});
   });
   reset();
-  const lessonStep=Number(location.hash.split('/')[1]);
+  const lessonStep=activity===undefined?1:activity+1+(activity>=4?1:0);
   const start={4:[0,1,0,1,2,2,3,0],5:[0,0,1,2,3,3,4,2],6:[0,0,0,1,2,2,3,4]}[n][lessonStep-1];
   if(start)enter(start);
   draw();

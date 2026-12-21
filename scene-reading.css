@@ -1,0 +1,116 @@
+/* 한 사례 안에서 원본 자료와 바꿨을 때의 결과를 나란히 읽는다. */
+.sr-example {
+  --sr-line:#d3dbd7;
+  --sr-tone:#00665c;
+  container:sr / inline-size;
+  margin-block:1.75rem 1.35rem;
+  padding-block:1.22rem .25rem;
+  border-top:1px solid #b8c9c3;
+  color:var(--ink,#122e43);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  font-size:1rem;
+  line-height:1.6;
+}
+.sr-example h3 {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.16rem .75rem;
+  margin:0;
+  font-size:1.28rem;
+  font-weight:740;
+  line-height:1.36;
+  letter-spacing:-.03em;
+}
+.sr-example h3 span {color:var(--sr-tone);font-weight:720;font-size:.92rem;letter-spacing:-.014em}
+.sr-example p,.sr-example dl,.sr-example dd {padding:0;margin:0;max-width:none;line-height:1.58}
+.sr-example .sr-why {margin-top:.55em}
+.sr-example .sr-path {margin-top:.3em;color:#365d61;font-size:.93em;font-weight:560}
+.sr-example .sr-cols {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  column-gap:3.2%;
+  row-gap:1.15rem;
+  align-items:start;
+  margin:1.15rem 0 1rem;
+}
+.sr-example .sr-cols>div {min-width:0}
+.sr-example .sr-data {
+  color:inherit;
+  width:100%;
+  border-collapse:collapse;
+  border-spacing:0;
+  font-size:.94em;
+  font-variant-numeric:tabular-nums;
+}
+.sr-example .sr-data :is(td,th) {
+  padding:.47em .61em;
+  line-height:1.46;
+  vertical-align:top;
+  border:0;
+  border-bottom:1px solid var(--sr-line);
+  text-align:left;
+}
+.sr-example .sr-data thead th {color:#174f46;background:#e8f1eb;font-weight:690}
+.sr-example .sr-data tbody th {font-weight:660}
+.sr-example .sr-label {display:none}
+.sr-example .sr-effects {
+  display:grid;
+  gap:.55em;
+  font-size:.95em;
+}
+.sr-example .sr-effects>div {display:grid;grid-template-columns:minmax(5em,26%) minmax(0,1fr);column-gap:1em}
+.sr-example .sr-effects dt {padding:0;margin:0;font-weight:700;color:var(--sr-tone)}
+.sr-example .sr-effects dd {color:#29434d}
+.sr-example .sr-use {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.45em 1em;
+  padding-top:.85em;
+  border-top:1px solid var(--sr-line);
+}
+.sr-example .sr-use p {flex:1 1 26em}
+.sr-example .sr-use strong {display:inline-block;margin-right:.6em;color:var(--sr-tone);font-weight:720}
+.sr-example .sr-use button {
+  font:inherit;
+  font-size:.93em;
+  font-weight:670;
+  color:var(--sr-tone);
+  min-height:44px;
+  padding:.1em 0;
+  border:none;
+  background:none;
+  white-space:normal;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.23em;
+  cursor:pointer;
+}
+.sr-example .sr-use button:hover {color:#003f3c;text-decoration-thickness:2px}
+.sr-example .sr-use button:focus-visible {outline:3px solid #215c99;outline-offset:4px}
+@container sr (max-width:49rem) {
+  .sr-example .sr-cols {grid-template-columns:100%}
+  .sr-example .sr-effects>div {grid-template-columns:minmax(5em,23%) minmax(0,1fr)}
+}
+@container sr (max-width:28rem) {
+  .sr-example h3 {font-size:1.14rem}
+  .sr-example h3 span {width:100%}
+  .sr-example .sr-data :is(th,td) {padding:.45em .35em}
+  .sr-example .sr-wide, .sr-example .sr-wide tbody, .sr-example .sr-wide tr {display:block;width:100%}
+  .sr-example .sr-wide thead {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+  .sr-example .sr-wide tbody tr {border-bottom:1px solid var(--sr-line);padding:.42em 0}
+  .sr-example .sr-wide tbody tr:first-child {border-top:1px solid var(--sr-line)}
+  .sr-example .sr-wide tbody :is(th,td) {display:block;border:none;padding:.12em 0}
+  .sr-example .sr-wide tbody :is(th,td) {display:grid;grid-template-columns:32% minmax(0,1fr);gap:.65em}
+  .sr-example .sr-wide .sr-label {display:block;color:#43675f;font-size:.95em}
+  .sr-example .sr-effects>div {display:block}
+  .sr-example .sr-effects dt {margin-bottom:.06em}
+  .sr-example .sr-use p strong {display:block}
+}
+@media print {
+  .sr-example {break-inside:avoid}
+  .sr-example .sr-use button {display:none}
+}

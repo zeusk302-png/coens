@@ -313,4 +313,143 @@
   el.addEventListener('close',()=>{if(prior?.isConnected)prior.focus({preventScroll:true})})
   window.addEventListener('hashchange',()=>{if(el.open)el.close()})
   window.showFirstMap=open
+  // The date page receives plain reading material. It never changes the open guide or lab.
+  const introNum=n=>`<i class="fdi-num">${n}</i>`
+  const introSteps=parts=>`<div class="fdi-path">${parts.map(t=>`<span>${t}</span>`).join(icon('arrow'))}</div>`
+  function courseCalendar(){
+    return `<section class="fdi-unit">
+      <h3>한 프로젝트로 이어지는 아홉 번의 수업</h3>
+      <p>첫 달에는 요청을 기록합니다. 둘째 달에는 동료와 같은 요청을 보며 일을 넘기고, 마지막 달에는 반복 작업을 자동화합니다.</p>
+      <div class="fdi-months">${terms.map(([title,subtitle,shape],j)=>`
+        <div class="fdi-month">
+          <div class="fdi-band">${icon(shape)}<div><span>${j+1}개월차 · ${subtitle}</span><h4>${title}</h4></div></div>
+          ${classes.slice(3*j,3*j+3).map(([date,name,task],k)=>`<div class="fdi-date">
+            <div><b>${3*j+k+1}회</b><time>${date} (수)</time></div>
+            <strong>${name}</strong><p>${task}</p>
+          </div>`).join('')}
+        </div>`).join('')}
+      </div>
+      <p class="fdi-aside"><b>2026년 12월 23일 ~ 2027년 3월 17일</b>　한 번에 120분씩 수업합니다. 12월 30일 수업이 어려우면 1월 20일로 옮깁니다. 2월 10일은 설 연휴 주간으로 쉽니다.</p>
+    </section>`
+  }
+  function browserPrimer(){
+    const basics=window.readFirstBasics()
+    return `<section class="fdi-unit"><h3>마우스와 키보드부터 익힙니다</h3>
+      <div class="fdi-keys">
+        <div><h4>클릭과 스크롤</h4><p>화살표를 글자 위에 놓고 마우스 왼쪽 버튼을 짧게 한 번 누릅니다. 가운데 바퀴를 몸 쪽으로 돌리면 아래 내용이 보입니다. 빈 네모에 ✓가 나타나면 선택된 상태입니다.</p></div>
+        <div><h4>입력과 지우기</h4><p>칸 안을 눌러 깜박이는 선을 찾으세요. 흐린 예시는 아직 입력한 내용이 아닙니다. 영어가 나오면 <kbd>한/영</kbd> 키로 바꿉니다. <kbd>Backspace</kbd>는 왼쪽 글자를 지웁니다.</p></div>
+        <div><h4>복사와 붙여넣기</h4><p>마우스 왼쪽 버튼을 누른 채 필요한 글 끝까지 끌고 놓습니다. <kbd>Ctrl</kbd>을 누른 채 <kbd>C</kbd>를 누릅니다. 옮길 곳을 클릭한 뒤 <kbd>Ctrl</kbd>을 누른 채 <kbd>V</kbd>를 누릅니다.</p></div>
+      </div>
+    </section>
+    <section class="fdi-unit">
+      <h3>큰 네모가 창, 맨 위의 이름표가 탭입니다</h3>
+      <p>크롬 같은 브라우저는 인터넷 페이지를 여는 프로그램입니다. 큰 창 안에 교재와 연습 대장을 다른 탭으로 열어 둡니다. 그림의 탭 이름은 예시입니다. 실제로는 교재 제목과 목록 이름이 보일 수 있습니다.</p>
+      <figure class="fdi-window" aria-label="브라우저의 탭과 주소, 업무 대장과 새 항목 입력 창의 위치를 보여 주는 설명용 모형">
+        <div class="fdi-tabs"><span>${introNum(1)}수업 교재 ×</span><span>업무 대장 ×</span><span>${introNum(2)}＋</span></div>
+        <div class="fdi-url">${introNum(3)}<span>교육용 사이트 주소를 쓰는 곳</span></div>
+        <div class="fdi-desktop">
+          <div class="fdi-sheet">
+            <div class="fdi-side">${introNum(4)}<span>문서</span><b>사이트 콘텐츠</b></div>
+            <div class="fdi-table">
+              <strong>업무요청_03</strong>
+              <div>${introNum(5)}＋ 신규　 ···</div>
+              <div class="fdi-rows">${introNum(6)}<b>제목</b><b>상태</b><span>공항 픽업</span><span>진행</span><span>숙소 입실</span><span>접수</span></div>
+            </div>
+          </div>
+          <div class="fdi-pane"><strong>${introNum(7)}새 항목 <span>×</span></strong>
+            <div>${introNum(8)}제목 <em>*</em></div><span>집결지 안내</span>
+            <div>상태</div><span>접수　⌄</span>
+            <div>${introNum(9)}<b>저장</b>　취소</div>
+          </div>
+        </div>
+      </figure>
+      <div class="fdi-basics">${basics.map(([name,desc],i)=>`
+        <div><h4>${introNum(i+1)}${name}</h4><p>${desc}</p></div>`).join('')}
+      </div>
+      <p class="fdi-aside"><b>길을 잃었다면</b>　맨 위에서 교재 탭의 이름을 한 번 누릅니다. 입력이 남아 있으면 새로고침을 미루세요. 연습값이 사라질 수 있습니다.</p>
+    </section>`
+  }
+  function firstBasics(){
+    return `<section class="fdi-unit">
+      <h3>Microsoft 365, 줄여서 M365</h3>
+      <p>마이크로소프트 삼육오는 한 계정으로 메일, 문서, 팀 대화와 파일 보관을 이용하는 서비스입니다. 한 가지 일을 처리하는 프로그램을 <b>앱</b>이라고 부릅니다. 보이는 앱은 회사가 부여한 사용권에 따라 다릅니다.</p>
+      <div class="fdi-diff">
+        <div><h4>개인 계정과 회사 계정</h4>
+          <p>${lessons[0][2]} 오른쪽 위 내 사진이나 이니셜을 눌러 조직 이름과 로그인한 주소를 확인합니다.</p>
+          <p>${lessons[0][3]}</p></div>
+        <div><h4>웹과 설치형</h4>
+          <p>웹은 Chrome(크롬) 같은 브라우저에서 사이트를 열어 씁니다. 설치형은 컴퓨터에 설치한 프로그램을 실행합니다. 같은 앱도 메뉴와 기능이 다를 수 있습니다.</p>
+          <p>오늘은 브라우저로 진행합니다. 교재와 연습 대장은 각각 별도 탭에 둡니다.</p></div>
+        <div><h4>클라우드와 내 컴퓨터</h4>
+          <p>클라우드는 인터넷을 통해 여는 저장 공간입니다. 권한이 있는 동료가 같은 원본을 열면 바뀐 내용도 함께 볼 수 있습니다. 컴퓨터에 내려받은 사본은 원본과 내용이 달라질 수 있습니다.</p>
+          <p>${lessons[2][3]}</p></div>
+      </div>
+      <div class="fdi-where">
+        <h4>어디에 저장되는지부터 확인합니다</h4>
+        <dl>
+          <div><dt>교재와 사진</dt><dd>아래 사진은 실제 업무용 계정으로 촬영한 예시입니다. 사진을 보는 동안 회사 자료는 바뀌지 않습니다.</dd></div>
+          <div><dt>가상 실습</dt><dd>회사에 로그인하지 않아도 입력과 저장을 연습할 수 있습니다. 가상의 요청만 쓰고 비밀번호와 실제 고객 정보는 넣지 않습니다.</dd></div>
+          <div><dt>회사 교육 사이트</dt><dd>저장하면 권한이 있는 동료도 볼 수 있습니다. 허용된 교육용 계정과 사이트가 확인된 경우에만 진행합니다.</dd></div>
+        </dl>
+      </div>
+    </section>`
+  }
+  const introShots=[
+    ['apps',319,365,'회사 앱 메뉴에서 오른쪽 첫 줄의 Outlook','화면 왼쪽 위 점 아홉 개를 누르면 앱 메뉴가 열립니다. 사진 오른쪽 첫 줄의 Outlook이 메일 입구입니다. 보이는 순서는 계정마다 다릅니다.'],
+    ['teams-channel',435,171,'일반 채널의 게시물과 공유, 탭 추가','상단의 ‘일반’이 채널 이름입니다. 밑줄 친 ‘게시물’은 대화, ‘공유’는 파일과 링크를 보는 탭입니다. 이 줄의 ＋는 채널에 도구를 더하는 자리입니다.'],
+    ['apps',319,365,'회사 앱 메뉴에서 왼쪽 둘째 줄의 OneDrive','앱 메뉴 왼쪽 둘째 줄의 구름이 OneDrive입니다. 채팅에서 보낸 파일을 다시 찾을 때는 누가 올렸는지도 확인합니다.'],
+    ['sp-site',560,315,'SharePoint 사이트 콘텐츠와 문서','왼쪽의 ‘사이트 콘텐츠’가 현재 위치입니다. 오른쪽 ‘콘텐츠’에 문서 보관함과 대장이 모입니다. 팀과 사이트 이름부터 확인하세요.'],
+    ['lists-three',862,277,'업무요청_03에 등록된 세 건과 각각의 상태','‘제목’ 아래 세 건, ‘상태’ 아래 진행·접수·완료가 보입니다. 촬영본의 담당자 칸은 개인정보 보호를 위해 비웠습니다. 실습에서는 실제로 맡을 사람을 지정합니다.'],
+    ['flow-true',600,485,'조건의 True 쪽에만 작성 작업이 들어 있는 편집 화면','왼쪽 True(트루)는 조건이 맞을 때, 오른쪽 False(폴스)는 맞지 않을 때입니다. 왼쪽에만 ‘작성’이 있습니다. 맨 위 ‘잘못된 매개 변수’는 연결 설정 전 촬영한 편집 화면의 경고입니다. 실행 결과는 가상 사례로 살펴봅니다.']
+  ]
+  function firstRoles(){
+    return `<section class="fdi-unit">
+      <h3>한 건의 요청을 여섯 앱에서 어떻게 다룰까요?</h3>
+      <p>메일을 받는 순간부터 배차를 확인하기까지, 앱별로 어떤 기록을 남길 수 있는지 살펴봅니다.</p>
+      ${apps.map((a,i)=>{
+        const [key,w,h,alt,caption]=introShots[i]
+        return `<div class="fdi-app fdi-${a.key}" style="--fd-color:${a.color}">
+          <h4><span class="fdi-symbol">${icon(a.key)}</span><b>${a.name}</b><span>${a.ko}</span><strong>${a.verb}</strong></h4>
+          <div class="fdi-layout">
+            <div class="fdi-explain">
+              <p>${a.what}</p>
+              ${introSteps(a.process)}
+              <dl>${[['업무 예시',a.scene],['한계',a.limit],['구별하기',a.pair]].map(([title,text])=>`<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}</dl>
+            </div>
+            <figure><div class="fdi-image"><img decoding="async" width="${w}" height="${h}" src="assets/classroom/${key}.jpg" alt="${alt}"></div>
+              <figcaption><b>실제 화면</b>　${caption}</figcaption></figure>
+          </div>
+        </div>`
+      }).join('')}
+    </section>`
+  }
+  function firstStory(){
+    const effect=['확인 기한은 하루 전인 22일','팀 공지 초안 준비 · 전송 없음','내 업무 파일에 초안','팀의 문서 보관함에 안내문','1건 · 진행 · 본인 · 22일 마감','긴급 확인 | 공항 픽업 차량 변경']
+    return `<section class="fdi-unit">
+      <h3>도착이 두 시간 늦어지면 어디에 무엇을 남길까요?</h3>
+      <p>가상의 픽업 요청 한 건을 시간 순서대로 읽어 봅니다. 담당자가 각 앱에 직접 기록하고 마지막에만 미리 설정한 자동화가 동작하는 예시입니다. 실제 게시와 전송은 없습니다.</p>
+      <ol class="fdi-story">${walk.map(([title,desc],i)=>`
+        <li>${introNum(i+1)}<div><h4>${apps[i].ko} · ${title}</h4><p>${desc}</p></div><strong>${effect[i]}</strong></li>`).join('')}</ol>
+      <p class="fdi-aside"><b>아직 남은 일</b>　배차 확인 문구는 만들어졌지만 차량 업체의 회신은 오지 않았습니다. 회신을 받을 때까지 요청은 ‘진행’으로 둡니다.</p>
+    </section>`
+  }
+  function firstExtras(){
+    return `<section class="fdi-unit">
+      <h3>문서, 계산, 발표와 그 밖의 업무 도구</h3>
+      <p>첫 세 가지는 동료와 자료를 만들 때 자주 만나는 앱입니다. 나머지는 필요할 때 찾아보세요. 업무 종류와 회사의 사용권에 따라 이용할 수 있는 기능이 다릅니다.</p>
+      <div class="fdi-more">${more.map(([name,ko,purpose,ex,limit])=>`
+        <div><h4>${name} <span>${ko}</span></h4><p><b>${purpose}</b>　${ex}</p><p>${limit}</p></div>`).join('')}</div>
+    </section>
+    <section class="fdi-unit fdi-summary">
+      <h3>지금 필요한 기록은 요청 한 줄입니다</h3>
+      <p>받은 원문은 아웃룩, 팀 대화는 팀즈, 내가 쓰는 초안은 원드라이브, 팀의 문서는 셰어포인트에서 찾습니다. 요청의 처리 상태는 리스트에 적고, 정해진 작업은 파워 오토메이트로 반복할 수 있습니다.</p>
+      <dl>${[['제목','공항 픽업 차량 변경'],['상태','진행'],['담당자','본인'],['마감일','2026년 12월 22일']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <p>세 사람이 한 차를 탑니다. 차량 변경은 한 건이므로 대장에 한 줄만 씁니다. 숙소 입실과 첫 출근 안내는 각각 따로 관리합니다.</p>
+    </section>`
+  }
+  window.readFirstDay=part=>{
+    const n=Number(part)
+    if(n!==1&&n!==2)return ''
+    return `<div class="fdi">${n===1?courseCalendar()+browserPrimer():firstBasics()+firstRoles()+firstStory()+firstExtras()}</div>`
+  }
 })()

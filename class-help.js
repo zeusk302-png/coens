@@ -14,6 +14,8 @@ const intro=[
  ['입력칸과 펼침 목록','흰 칸을 한 번 눌러 깜박이는 선이 보이면 글을 씁니다. 아래쪽 화살표가 있는 칸은 미리 정해 둔 값을 고릅니다. 빨간 별표는 꼭 채우라는 뜻입니다.'],
  ['저장 · 취소 · ×','저장은 입력을 반영하고, 취소는 저장 전 수정을 그만둡니다. 작은 창의 ×는 그 창을 닫습니다. 닫기 전에 입력이 저장됐는지 확인하세요. 브라우저 오른쪽 맨 위 ×는 전체 창을 닫을 수 있습니다.']
 ];
+// The lesson page prints all nine explanations. The legacy help dialog shows one at a time.
+window.readFirstBasics=()=>intro.map(pair=>pair.slice());
 const makePart=(n,text)=>`<button data-basic="${n}"><i>${n}</i>${text}</button>`;
 function drawIntro(){
  return `<p class="lead-help">크롬을 열면 보이는 커다란 네모가 <b>창</b>입니다. 그 안에서 번호를 한 번씩 눌러 보세요. ‘다음’으로 하나씩 이동해도 됩니다. 아래 그림은 설명용입니다.</p>
