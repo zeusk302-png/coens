@@ -2,7 +2,7 @@
 window.courseScenes=window.courseScenes||{};
 Object.assign(window.courseScenes,{
  1:{
-  name:'업무 한 건과 열 설계',
+  name:'공항 픽업 요청 한 건 받기',
   task:'해외 기술자 세 분이 김해공항에 두 시간 늦게 도착합니다. 첫 연락을 받은 시점부터 공항 픽업을 한 줄로 기록하고, 다음 사람이 확인할 칸을 정해 보세요.',
   tabs:[
    {
@@ -50,7 +50,7 @@ Object.assign(window.courseScenes,{
  },
  2:{
   name:'선택·사람·날짜 열과 일괄 편집',
-  task:'지난 시간에 적은 세 건을 열고 나머지 다섯 건을 맞춰 봅니다. 예제 파일의 값과 실제 입력 방법을 구별하고 여덟 건이 한 번씩만 있는지 확인하세요.',
+  task:'준비된 예시 세 건을 열고 나머지 다섯 건을 맞춰 봅니다. 예제 파일의 값과 실제 입력 방법을 구별하고 여덟 건이 한 번씩만 있는지 확인하세요.',
   tabs:[
    {
     title:'상태 통일하기',

@@ -1,86 +1,86 @@
 .startlab {
-  --sl-ink:#122e43;
-  --sl-green:#006c61;
-  --sl-line:#cedcde;
-  color:var(--sl-ink);
+  color:var(--ink);
   container-type:inline-size;
-  font:inherit;
-  line-height:1.54;
+  line-height:1.53;
   word-break:keep-all;
   overflow-wrap:anywhere;
 }
-.startlab *, .startlab *::before, .startlab *::after { box-sizing:border-box }
-.startlab :is(h3,h4,p) { font:inherit; color:inherit; margin:0 }
-.startlab h3 { font-size:1.22em; font-weight:800; line-height:1.35 }
-.startlab h4 { font-size:1.1em; font-weight:760; line-height:1.42 }
-.startlab button, .startlab .sl-options label {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  background:#fff; color:var(--sl-ink); border:1px solid #abc2c9; border-radius:8px;
-  margin:0; padding:.48em .85em; min-height:44px; max-width:100%; width:auto;
-  font:inherit; font-weight:650; line-height:1.35; letter-spacing:inherit; cursor:pointer;
-  white-space:normal; overflow-wrap:anywhere; word-break:keep-all; box-shadow:none;
+.startlab :is(h3,h4,p) {margin:0}
+.startlab h3 {font-size:1.25em;line-height:1.38;font-weight:780}
+.startlab h4 {font-size:1.14em;line-height:1.4}
+.startlab button {
+  display:inline-flex;align-items:center;justify-content:center;
+  font:inherit;font-weight:670;letter-spacing:inherit;line-height:1.32;
+  min-height:45px;max-width:100%;padding:.52em .95em;width:auto;
+  background:white;color:var(--ink);border:1px solid #9cb8bf;border-radius:8px;
+  cursor:pointer;overflow-wrap:anywhere;white-space:normal;
 }
-.startlab button:hover, .startlab .sl-options label:hover { background:#f0f8f6; border-color:var(--sl-green) }
-.startlab :is(button,input):focus-visible { outline:3px solid #ad5600; outline-offset:2px }
-.startlab button[aria-pressed=true],.startlab .sl-options label:has(input:checked) {
-  color:#004e47; background:#e2f5ef; border-color:var(--sl-green); box-shadow:inset 0 0 0 1px var(--sl-green);
+.startlab button:hover {border-color:var(--green);background:var(--soft)}
+.startlab button.sl-primary {color:white;background:var(--green);border-color:var(--green)}
+.startlab button.sl-primary:hover {background:var(--deep)}
+.startlab button.sl-link {
+  font-size:1.05em;color:#07568e;background:transparent;
+  border:1px solid transparent;padding:.3em .15em;
+  text-decoration:underline;text-underline-offset:.21em;text-align:left;
 }
-.startlab button[aria-pressed=true]::before { content:'✓'; font-weight:850 }
-.startlab button.sl-primary { color:#fff; border-color:var(--sl-green); background:var(--sl-green) }
-.startlab button.sl-primary:hover { background:#00554e }
-.startlab button.sl-link { color:#075796; padding:5px 6px; background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:3px; text-align:left; justify-content:flex-start }
-.startlab button.sl-link:hover { color:#083e6a; background:#e9f4fe }
-.startlab input[type=checkbox] { width:20px; height:20px; flex-shrink:0; accent-color:var(--sl-green); margin:0; cursor:pointer }
-.startlab .sl-line,.startlab .sl-actions,.startlab .sl-options,.startlab .sl-value,.startlab .sl-group { display:flex; gap:8px 12px; flex-wrap:wrap; align-items:center }
-.startlab .sl-line>*:first-child { margin-right:auto }
-.startlab .sl-line>b:first-child { font-size:1.1em }
-.startlab .sl-count { font-weight:750; color:var(--sl-green); font-variant-numeric:tabular-nums }
-.startlab .sl-note { color:#526975; font-size:.9em; margin:4px 0 12px }
-.startlab .sl-task { border-left:4px solid var(--sl-green); background:#edf7f5; padding:12px 16px; border-radius:0 8px 8px 0; scroll-margin:16px }
-.startlab .sl-task p { margin:.32em 0 }
-.startlab .sl-task strong { color:#00584f; display:block; font-size:1.04em; font-weight:760 }
-.startlab .sl-task:focus { outline:none }
-.startlab .sl-msg:not(:empty) { font-weight:650; margin-top:.7rem; color:#005349; padding:.48em .8em; background:#eaf5ed; border-radius:7px }
-.startlab .sl-msg.sl-warning { color:#7e3f00; background:#fff3dd }
-.startlab .sl-ledger, .startlab .sl-editor {
-  border:1px solid var(--sl-line); border-radius:12px; margin-top:12px; background:#fff; padding:16px;
+.startlab button.sl-link:hover {color:#023952;background:#e9f4fe}
+.startlab .sl-task {padding:1em 1.14em;border-radius:12px;background:#edf6f7}
+.startlab .sl-task p {margin-top:.35em}
+.startlab .sl-task b {color:var(--deep)}
+.startlab .sl-task h3:focus {outline:none}
+.startlab .sl-arrival,.startlab .sl-success,.startlab .sl-actions,.startlab .sl-line {
+  display:flex;justify-content:space-between;align-items:center;gap:.8em 1.3em;flex-wrap:wrap;
 }
-.startlab .sl-editor { border-top:3px solid #4e8791 }
-.startlab .sl-editor p { color:#405968 }
-.startlab .sl-editor > * + *, .startlab .sl-ledger > * + * { margin-top:12px }
-.startlab .sl-group > b, .startlab .sl-value > b { min-width:7em }
-.startlab .sl-value > b,.startlab .sl-group > b { color:#425b6e }
-.startlab .sl-options { flex:1 1 320px; gap:7px }
-.startlab .sl-editor .sl-actions { padding-top:12px; border-top:1px solid var(--sl-line) }
-.startlab table { width:100%; border-collapse:collapse; table-layout:auto; margin-bottom:0; font:inherit; line-height:1.45 }
-.startlab th, .startlab td { padding:9px 10px; color:var(--sl-ink); border:0; border-bottom:1px solid #dbe5e9; text-align:left; font:inherit; vertical-align:middle; white-space:normal }
-.startlab th { font-weight:700; background:#f1f6f9; color:#3b5262 }
-.startlab th:has(.sl-link), .startlab td:has(.sl-link) { padding:2px 3px }
-.startlab td:first-child { font-weight:680 }
-.startlab .sl-pill { display:inline-block; font-size:.92em; font-weight:750; padding:.18em .72em; border-radius:50px; white-space:nowrap }
-.startlab .sl-s0 { color:#184e7d; background:#e0f0ff }
-.startlab .sl-s1 { color:#754100; background:#fff0c6 }
-.startlab .sl-s2 { color:#00604a; background:#d9f4e7 }
-@container (max-width:610px) {
-  .startlab .sl-editor,.startlab .sl-ledger { padding:11px }
-  .startlab .sl-task { padding:10px 12px }
-  .startlab .sl-line, .startlab .sl-actions, .startlab .sl-group, .startlab .sl-value { gap:7px }
-  .startlab .sl-group > b, .startlab .sl-value > b { min-width:0 }
-  .startlab .sl-group > b { width:100% }
-  .startlab button, .startlab .sl-options label { padding:.44em .65em }
-  .startlab .sl-options input[type=checkbox] { width:17px; height:17px }
-  .startlab table, .startlab tbody, .startlab thead { display:block; width:100% }
-  .startlab tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 11px; border-bottom:1px solid #dbe5e9; padding:8px 0 }
-  .startlab thead tr { background:#f1f6f9; padding:5px 7px }
-  .startlab th, .startlab td, .startlab th:has(.sl-link), .startlab td:has(.sl-link) { border:0; padding:0; font-size:.95em }
-  .startlab td:first-child { width:100%; font-size:1em }
-  .startlab td:nth-child(n+3)::before { content:attr(data-label) ' '; color:#506978; font-size:.85em }
+.startlab .sl-arrival>div:first-child,.startlab .sl-success>div:first-child {flex:1 1 23em}
+.startlab .sl-flight {text-align:center}
+.startlab .sl-flight>span {font-size:.92em;color:#36586a}
+.startlab .sl-flight>div {display:flex;align-items:center;justify-content:center;gap:.42em;font-size:1.34em;line-height:1.36}
+.startlab .sl-flight s {color:#4d6a7a;font-size:.91em}
+.startlab .sl-flight b {font-weight:850}
+.startlab .sl-success {background:#e4f5eb}
+.startlab .sl-success h3 {color:var(--deep)}
+.startlab .sl-success svg {margin-right:.12em}
+.startlab .sl-count {color:var(--deep);font-weight:700}
+.startlab .sl-ledger,.startlab .sl-editor {padding:1em .12em .9em;display:grid;gap:.76em}
+.startlab .sl-actions {justify-content:flex-start;gap:.5em .82em}
+.startlab .sl-actions span,.startlab .sl-field span:not(.sl-pill) {font-size:.95em;color:#40586b}
+.startlab table {width:100%;border-collapse:collapse;font:inherit;table-layout:fixed}
+.startlab :is(th,td) {font:inherit;padding:.58em .78em;color:inherit;border:none;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left;white-space:normal}
+.startlab th {color:#324e61;background:#f2f6f8;font-weight:720}
+.startlab th:nth-child(2) {width:27%;min-width:5em}
+.startlab td:has(.sl-link) {padding:.34em .54em}
+.startlab td[colspan] {color:var(--muted);padding-block:1.3em;text-align:center}
+.startlab .sl-editor h4 {padding-bottom:.63em;border-bottom:1px solid var(--line)}
+.startlab .sl-editor .sl-actions {border-top:1px solid var(--line);padding-top:.84em}
+.startlab .sl-field {display:flex;align-items:center;gap:.54em .8em;flex-wrap:wrap}
+.startlab .sl-field :is(label,dt,b) {min-width:3.4em;font-weight:730;color:#325068}
+.startlab .sl-field :is(dd,div) {flex:1 1 12em;min-width:0}
+.startlab .sl-field dd {margin:0;font-weight:680}
+.startlab .sl-field+.sl-field {margin-top:.78em}
+.startlab .sl-field input {
+  color:var(--ink);background:white;min-width:0;flex:1 1 10em;
+  border:1px solid #739099;border-radius:7px;padding:.58em .7em;font:inherit;
 }
-
-.startlab .sl-text {display:grid; gap:4px}
-.startlab .sl-text input {font:inherit;color:var(--sl-ink);background:white;min-width:0;width:100%;padding:.55em;border-radius:6px;border:1px solid #7b9697}
-.startlab details summary {color:#006559;font-weight:690;cursor:pointer;min-height:36px}
-.startlab .sl-resume {margin-bottom:8px}
-.startlab .sl-resume[open] {padding:10px;border:1px solid #c7d8d3;border-radius:10px}
-.startlab details[open] p {margin:.5em 0}
-.startlab [data-sl=exampleName]{color:#00564f;font-size:.95em}
+.startlab .sl-field input[aria-invalid=true] {border-color:#ae4e01}
+.startlab .sl-field input::placeholder {color:#697f8a}
+.startlab .sl-pill {display:inline-block;color:#144f7f;font-size:.94em;line-height:1.46;font-weight:750;background:#dff0ff;white-space:nowrap;border-radius:2em;padding:.18em .65em;vertical-align:middle}
+.startlab .sl-field .sl-pill+span {margin-left:.28em}
+.startlab .sl-warning {color:#884000;font-weight:640}
+.startlab .sl-warning:empty {display:none}
+.startlab .sl-note {color:#4f6675;font-size:.91em;line-height:1.55}
+@container (max-width:620px) {
+  .startlab .sl-task {padding:.9em}
+  .startlab .sl-flight {display:flex;align-items:center;gap:.3em 1em;justify-content:space-between;flex-wrap:wrap;width:100%;text-align:left}
+  .startlab .sl-flight>div {font-size:1.14em}
+  .startlab .sl-line {gap:.4em}
+  .startlab .sl-field input {flex-basis:100%}
+  .startlab .sl-actions span {flex:1 1 9em}
+  .startlab .sl-field :is(label,dt,b) {min-width:2em}
+  .startlab .sl-field .sl-pill+span {display:block;margin:.25em 0 0}
+  .startlab .sl-field :is(dd,div) {flex-basis:8em}
+  .startlab .sl-field>button {min-height:44px}
+  .startlab button {padding:.46em .8em}
+  .startlab th:nth-child(2) {width:5em}
+  .startlab :is(th,td),.startlab td:has(.sl-link) {padding:.44em .45em}
+  .startlab .sl-pill {font-size:.91em;padding:.12em .54em}
+}

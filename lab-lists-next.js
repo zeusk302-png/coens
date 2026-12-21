@@ -46,6 +46,18 @@
       <div class="ll-bar"><strong>${title}</strong><span>${progress}</span>${button('reset','처음부터')}</div>
       <p class="ll-small">바다 07 · 2026년 12월 23일 아침을 가정한 가상 실습입니다. 회사 목록에 저장되지 않으며 교재를 새로고침하면 기록이 사라집니다.</p>`;
     const notice = '<p role="status" aria-live="polite" aria-atomic="true" class="ll-note"></p>';
+    // The comparison strip keeps source numbers fixed even when the table is sorted.
+    function filterTrace(list){
+      const active=new Set(list.map(r=>r.id));
+      const hidden=source.filter(r=>!active.has(r.id));
+      const trace=source.map(r=>`<span${active.has(r.id)?' class="ll-shown"':''}>${r.id}</span>`).join('');
+      const visible=list.length;
+      const note=hidden.length?'가려진 요청 '+hidden.length+'건 · '+ids(hidden):'모든 요청이 보입니다.';
+      return `<div class="ll-trace">
+        <p>원본 ${source.length}건 중 <strong>${visible}건 표시</strong></p>
+        <div aria-hidden="true">${trace}</div><span>${note}</span>
+      </div>`;
+    }
     const showTable=(list,canEdit)=>{
       const keys=allKeys.slice(0,editing?4+added:7);
       const part=data=>`<table><caption>업무요청_03 · ${scratch?'자유 연습용 사본':'2026년 월/일'}</caption>
@@ -54,7 +66,7 @@
            ${keys.slice(1).map(k=>`<td data-label="${labels[k]}">${esc(k==='date'?(scratch?r.date:date(r.date)):r[k]||'—')}</td>`).join('')}
            ${canEdit?`<td><button type="button" data-ll="edit-${r.id}" aria-label="${esc(r.title)} 편집">편집</button></td>`:''}</tr>`).join('')}</tbody></table>`;
       const groups=statusList.map(s=>[s,list.filter(r=>r.status===s)]).filter(([,v])=>v.length);
-      ax('.ll-result').innerHTML=`<div class="ll-count"><strong>${list.length}건</strong> ${ids(list)}</div>`+
+      ax('.ll-result').innerHTML=(editing?'':filterTrace(list))+`<div class="ll-count"><strong>${list.length}건</strong> ${ids(list)}</div>`+
         (!list.length?'<p>조건에 맞는 요청이 없습니다. ‘모든 항목’을 누르면 전체 여덟 건이 돌아옵니다.</p>':
           group?groups.map(([s,items])=>`<details open><summary>${s} · ${items.length}건</summary>${part(items)}</details>`).join(''):part(list));
     };
@@ -86,7 +98,11 @@
       const mode=def?'열 만들기 '+(added+1)+' / 3':count===8?'8건 검산':count<3?'있는 요청에 덧쓰기':count<5?'새 요청 한 줄 넣기':'여러 줄을 한꺼번에 입력하기';
       let body='';
       if(def){
-        body=`<div class="ll-task"><h3>‘${def[0]}’ 열을 만드세요</h3><p>${['이동·숙소·현장·조달 중 한 단어만 고릅니다. 처음에는 빈칸으로 둡니다.','일반·긴급 중 하나만 고릅니다. 처음에는 일반이 보이게 합니다.','바뀐 시각과 기다리는 회신을 적을 수 있게 여러 줄 텍스트로 만듭니다.'][added]}</p></div>
+        const firstLook=added===0&&activity===0;
+        body=firstLook?`<div class="ll-task"><h3>먼저 준비된 세 줄을 읽어 보세요</h3>
+          <p>첫날과 별도인 예시입니다. 1번은 업체에 문의한 뒤라 진행, 2번 숙소는 접수, 3번 안내는 완료입니다.</p></div>
+          <div class="ll-action ll-bar">${button('column','+ 열 추가')}<span>세 줄을 확인한 뒤 ‘구분’ 열을 만듭니다.</span></div>`:
+          `<div class="ll-task"><h3>‘${def[0]}’ 열을 만드세요</h3><p>${['이동·숙소·현장·조달 중 한 단어만 고릅니다. 처음에는 빈칸으로 둡니다.','일반·긴급 중 하나만 고릅니다. 처음에는 일반이 보이게 합니다.','바뀐 시각과 기다리는 회신을 적을 수 있게 여러 줄 텍스트로 만듭니다.'][added]}</p></div>
           <div class="ll-action ll-bar">${button('column','+ 열 추가','ll-primary')}<span>항목은 여전히 3건</span></div>`;
       }else if(r){
         body=`<div class="ll-task"><h3>${r.id}번 · ${esc(r.title)}</h3><p>${checks[count]}</p>
@@ -100,7 +116,7 @@
       }
       board.innerHTML=head(mode,(joined?'예시 합류 · ':'')+entries.length+'건')+joiner()+body+notice+'<div class="ll-editor"></div><div class="ll-result"></div>';
       showTable(entries.filter(r=>!checking || r.status===checking),added===3);
-      const prompt=def?'표 윗줄에서 마지막 열을 확인하고 ‘+ 열 추가’를 누르세요.':count<3?'같은 제목의 기존 요청을 찾으세요. 새로 적으면 중복됩니다.':count<5?'새 제목이므로 새 항목을 추가하세요.':count<8?'그리드는 표 안에서 여러 칸을 고칠 때 씁니다. 6~8번의 빈 줄을 채워 보세요.':'세 건 보완, 다섯 건 추가로 여덟 건입니다. 한 줄은 편집, 여러 줄은 그리드로 고칠 수 있습니다.';
+      const prompt=def?(added===0&&activity===0?'아래 표에서 제목·상태·담당자·마감일 네 열을 확인하세요.':'표 윗줄에서 마지막 열을 확인하고 ‘+ 열 추가’를 누르세요.'):count<3?'같은 제목의 기존 요청을 찾으세요. 새로 적으면 중복됩니다.':count<5?'새 제목이므로 새 항목을 추가하세요.':count<8?'그리드는 표 안에서 여러 칸을 고칠 때 씁니다. 6~8번의 빈 줄을 채워 보세요.':'세 건 보완, 다섯 건 추가로 여덟 건입니다. 한 줄은 편집, 여러 줄은 그리드로 고칠 수 있습니다.';
       feedback(message||prompt);
     }
     function columnEditor() {
@@ -115,7 +131,7 @@
        <label><input type="checkbox" data-multiple> 여러 항목 선택</label>
        <label><input type="checkbox" data-custom> 새 값 허용</label></div>`:''}
        <div class="ll-bar">${button('add-col','열 저장','ll-primary')}${button('back','취소')}</div>`;
-      feedback('열 이름과 종류를 따로 입력하세요. 선택 항목은 기본값과 허용할 값도 확인합니다.');
+      feedback(name+' 열의 종류는 '+kind+'입니다. '+(opts.length?'선택지는 '+opts.join('·')+' 순서로 적고 기본값은 '+(base||'빈칸')+'으로 둡니다.':'변경 사유와 기다리는 답을 기록하는 열입니다.'));
       ax('[data-ll-field=kind]').focus({preventScroll:true});
     }
     function fail(input,hint){
@@ -157,13 +173,23 @@
       if(key==='add' && count<3)return feedback('이미 등록한 제목입니다. 기존 요청의 편집을 누릅니다.',true);
       if(count<8 && id!==count+1)return feedback('먼저 '+(count+1)+'번 ‘'+source[count].title+'’을 처리하세요.',true);
       const row=entries[id-1]||{id,status:'접수',urgency:'일반'};
-      const keys=id<4&&count<3?allKeys.slice(4):allKeys;
+      const keys=id<4&&count<3?allKeys.slice(id===1?1:4):allKeys;
       ax('.ll-action').hidden=true;
       ax('.ll-editor').innerHTML=`<h3>${key==='add'?'새 항목':'편집'} · ${id}번</h3>
+        ${id===1&&count===0?`<div class="ll-replay">${button('replay','접수부터 다시 연습')}<p>처음 세 칸만 접수 시점으로 바꿉니다. 구분·긴급도·처리메모는 그대로 남습니다. 다시 맞춰 저장해 보세요.</p></div>`:''}
         <div class="ll-fields">${keys.map(k=>cell(row,k)).join('')}</div>
         <div class="ll-bar">${button('submit','저장','ll-primary')}${button('back','취소')}</div>`;
       feedback(scratch?'이 사본에서는 예시와 다른 값도 저장됩니다. 실제 이름이나 회사 정보는 적지 마세요.':'숫자와 시각을 눈으로 대조하세요. 메모를 직접 입력하거나 예시 문장을 복사할 수 있습니다.');
       ax('.ll-editor [data-ll-field]').focus({preventScroll:true});
+    }
+    function replayPickup(){
+      const status=ax('#row-1-status');
+      status.value='접수';
+      ax('#row-1-person').value='';
+      ax('#row-1-date').value='';
+      for(const input of board.querySelectorAll('.ll-editor [aria-invalid]'))input.removeAttribute('aria-invalid');
+      feedback('업체에 문의한 뒤에는 상태를 진행, 담당자를 본인, 마감일을 2026년 12월 22일로 맞춥니다. 23일은 실제 도착일입니다.');
+      status.focus({preventScroll:true});
     }
     function grid(){
       const editable=entries.length===8?source:source.slice(count);
@@ -231,6 +257,8 @@
     function drawViews(message=''){
       const current=views[target];
       const complete=saved.every(Boolean);
+      const taskTitle=current?current[0]:complete?'같은 대장으로 돌아왔습니다':'원본 여덟 건을 정렬하고 걸러 보세요';
+      const taskCopy=current?current[1]:complete?'공항 픽업은 여러 보기에 나와도 원본 한 건입니다. 모든 항목을 누르면 조건을 풀고 원래 순서로 돌아갑니다.':'완료만 고르면 3·8번이 보입니다. 접수와 진행을 고르면 여섯 건, 본인 담당까지 고르면 세 건입니다. ‘모든 항목’은 여덟 건을 다시 보여 줍니다.';
       const regular=`<div class="ll-fields">
        ${field('status','상태',[['','전체'],['open','접수와 진행'],['진행','진행만'],['접수','접수만'],['완료','완료만']],filters.status)}
        ${field('person','담당자',[['','전체'],['본인','본인'],['짝','짝']],filters.person)}
@@ -246,15 +274,14 @@
        <div class="ll-bar">${button('load-1','내 미완료까지')}${button('load-2','긴급까지')}${button('load-3','세 보기 모두')}</div></details>
        <div class="ll-bar ll-tabs">${button('all','모든 항목','',target===-1)}
          ${views.map(([name],i)=>button('view-'+i,(saved[i]?'✓ ':'')+name,'',target===i)).join('')}</div>
-       <div class="ll-task"><h3>${current?current[0]:complete?'같은 대장으로 돌아왔습니다':'먼저 원본 확인과 정렬을 연습하세요'}</h3>
-       <p>${current?current[1]:complete?'공항 픽업은 여러 보기에 나와도 원본 한 건입니다. 모든 항목을 누르면 조건을 풀고 원래 순서로 돌아갑니다.':'마감일을 오래된 순으로 놓은 뒤 상태를 바꿔 보세요. 상태별로 묶어 보기도 누르세요. 이 연습은 모든 항목을 누르면 풀립니다.'}</p></div>
+       <div class="ll-task"><h3>${taskTitle}</h3><p>${taskCopy}</p></div>
        ${target===2?advanced():regular}
        ${saveBar}
        ${notice}
        <div class="ll-bar ll-sort">${button('sort-1','마감일 · 오래된 순','',order===1)}${button('sort-2','마감일 · 최신순','',order===-1)}${button('group',group?'그룹 해제':'상태별로 묶어 보기','',group)}</div>
        <div class="ll-result"></div>`;
       showTable(matches(filters),false);
-      feedback(message || (current?'조건을 고르면 아래 표의 제목과 건수가 바뀝니다. 원하는 조건을 모두 정한 뒤 저장하세요.':'필터와 정렬을 풀었습니다. 저장된 보기 옆에는 ✓가 나타납니다.'));
+      feedback(message || (current?'조건을 고르면 아래 표의 제목과 건수가 바뀝니다. 원하는 조건을 모두 정한 뒤 저장하세요.':'번호의 진한 부분은 보이는 요청, 흐린 부분은 가려진 요청입니다. 보기 이름 옆 ✓는 저장했다는 뜻입니다.'));
     }
     function goal(i){
       return i===2?{...blank,op1:'ne',val1:'완료',join:'and',op2:'lt',date:'2026-12-23'}:
@@ -287,6 +314,14 @@
       if(editing) enter(-1);
       else drawViews();
     }
+    // A correction should dismiss the stale prompt pointing at the previous value.
+    board.addEventListener('input',event=>{
+      const input=event.target;
+      if(!editing||!input.hasAttribute('aria-invalid'))return;
+      input.removeAttribute('aria-invalid');
+      input.closest('.ll-gridrow')?.querySelector('.ll-inline')?.remove();
+      feedback('고친 값을 확인하고 다시 저장하세요.');
+    });
     board.addEventListener('change',event=>{
       if(editing||!event.target.matches('select[data-ll-field]')) return;
       filters[event.target.dataset.llField]=event.target.value;
@@ -299,6 +334,7 @@
       if(key==='reset') start();
       else if(editing){
         if(key==='back') drawRows('취소했습니다. 저장하기 전 상태입니다.');
+        else if(key==='replay')replayPickup();
         else if(key==='submit'){submitRow();if(ax('[aria-invalid]'))return;}
         else if(key==='column') columnEditor();
         else if(key==='add-col'){saveColumn();if(ax('[aria-invalid]'))return;}
@@ -319,7 +355,7 @@
       else if(key==='group'||key.startsWith('sort-')){
         if(key==='group') group=!group;
         else order=key==='sort-1'?1:-1;
-        drawViews('현재 '+matches(filters).length+'건입니다. 묶음 제목을 눌러 접고 펼칠 수 있습니다. 순서를 바꾸거나 묶어도 요청은 사라지지 않습니다.');
+        drawViews('현재 '+matches(filters).length+'건입니다. 번호 그림은 원문 순서, 아래 표는 선택한 순서입니다. 그룹을 접어도 요청은 그대로입니다.');
       }else{
         if(key==='all') target=-1;
         if(key==='next') target=saved.findIndex(s=>!s);

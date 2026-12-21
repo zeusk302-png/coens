@@ -1,0 +1,55 @@
+/* Company identity and two separate services share one responsive drawing. */
+.fdi .cm-figure {margin:0;container-type:inline-size;overflow:hidden;border-radius:16px;background:#eef6fa;color:#123548}
+.cm-board {position:relative;isolation:isolate;display:grid;grid-template-columns:36% 9% 55%;grid-template-rows:1fr 1fr;background:linear-gradient(110deg,#e3f4ee,#f5f9fb 52%,#e7eefb);padding-block:.4em}
+.cm-board canvas,.cm-board svg.cm-branches {position:absolute;pointer-events:none;inset:0;display:block;width:100%;height:100%}
+.cm-board canvas {visibility:hidden;z-index:2}
+.cm-board.cm-drawn canvas {visibility:visible}
+.cm-board.cm-drawn .cm-art svg {visibility:hidden}
+.cm-board .cm-art {display:grid;place-items:center;flex:none;position:relative;height:clamp(165px,17.6cqi,208px);width:100%}
+.cm-board .cm-art svg {width:80%;height:76%;color:var(--cm-tint);max-height:145px}
+.cm-board .cm-id {grid-area:1/1/3/2;display:grid;align-content:center;text-align:center;--cm-tint:#026356}
+.cm-board .cm-id .cm-art {height:clamp(178px,22cqi,246px)}
+.cm-board .cm-side {grid-column:3;display:grid;grid-template-columns:42% 1fr;gap:1em;align-items:center;padding-right:1.3em}
+.cm-board .cm-work {--cm-tint:#4b469a}
+.cm-board .cm-azure {--cm-tint:#085a9b;border-top:1px solid #c4d8e6}
+.cm-board strong {font-size:clamp(1.15em,2.32cqi,1.46em);letter-spacing:-.03em;line-height:1.22;color:var(--cm-tint);display:block;font-weight:790}
+.cm-board b {display:block;font-size:1.07em;margin-top:.3em;line-height:1.4}
+.cm-board .cm-id b {font-size:.93em;margin-top:.2em;color:#3f625e;font-weight:600}
+.cm-board p {margin-top:.34em;line-height:1.47;text-wrap:pretty}
+.cm-board .cm-id p {font-weight:660;color:#123b41}
+.cm-figure figcaption {display:flex;gap:1em;align-items:baseline;background:#12384b;color:#fff;padding:.8em 1.3em;line-height:1.5}
+.cm-figure figcaption strong {color:#95f1dd;flex:none}
+@container (max-width:970px) {
+ .cm-board {grid-template-columns:34% 6% 60%}
+ .cm-board .cm-side {gap:.45em;grid-template-columns:38% 1fr;padding:.8em .8em .8em 0}
+ .cm-board .cm-id {padding-left:.5em}
+ .cm-board .cm-id .cm-art {height:20cqi}
+ .cm-board .cm-art {height:18cqi}
+ .cm-board .cm-art svg {max-height:106px}
+}
+@container (max-width:740px) {
+ .cm-board {grid-template-columns:1fr;grid-template-rows:auto auto auto;padding:.35em .85em}
+ .cm-board .cm-id,.cm-board .cm-side {grid-area:auto;grid-template-columns:38% 1fr;gap:.6em;text-align:left;align-items:center;padding:.7em 0}
+ .cm-board .cm-side {margin-left:7cqi;grid-template-columns:33% 1fr}
+ .cm-board .cm-id .cm-art {height:27cqi}
+ .cm-board .cm-art {height:25cqi}
+ .cm-board .cm-work {border-top:1px solid #c4d8e6}
+ .cm-figure figcaption {display:block;padding:.75em 1em}
+ .cm-figure figcaption strong {display:block;margin-bottom:.18em}
+}
+@container (max-width:460px) {
+ .cm-board {padding:.2em .72em}
+ .cm-board .cm-id,.cm-board .cm-side {grid-template-columns:1fr;gap:.18em;text-align:center;padding:.66em 0 1em}
+ .cm-board .cm-id .cm-art,.cm-board .cm-art {height:43cqi}
+ .cm-board .cm-art svg {max-height:100px}
+ .cm-board .cm-side {margin-inline:6cqi}
+ .cm-board .cm-id>div:last-child {margin-inline:4cqi}
+ .cm-board b {font-size:1em}
+ .cm-board p {font-size:.96em}
+}
+@media print {
+ .cm-figure {break-inside:avoid}
+ .cm-board.cm-drawn canvas {display:none}
+ .cm-board.cm-drawn .cm-art svg {visibility:visible}
+ .cm-figure figcaption,.cm-figure figcaption strong {color:#123548}
+}

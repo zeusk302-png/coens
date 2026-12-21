@@ -3,55 +3,6 @@
 'use strict';
 const q=s=>document.querySelector(s), box=q('#explain'),content=q('#explainBody');
 const main=q('#modal'),inside=s=>main.querySelector('#inside '+s);
-const intro=[
- ['브라우저 탭','인터넷 페이지를 여는 프로그램을 브라우저라고 합니다. 맨 위 이름표 하나가 페이지 한 개입니다. 실제 창에서 ‘수업 교재’를 누르면 이 책으로, 옆의 ‘업무 대장’을 누르면 연습할 사이트로 이동합니다. 탭 이름을 한 번 누르세요. 옆의 ×는 탭을 닫습니다.'],
- ['＋ 새 탭','인터넷 페이지를 하나 더 열 때 씁니다. 교재를 닫지 않고 회사 사이트를 따로 열 수 있습니다. Teams 채널 안의 ＋는 공동으로 사용할 도구를 붙이는 버튼입니다.'],
- ['주소 표시줄','지금 열려 있는 페이지의 주소가 적힙니다. 회사 실습용 주소를 복사한 경우에만 새 탭의 이 줄을 한 번 누릅니다. Ctrl을 누른 채 V를 눌러 붙이고, 주소가 맞으면 Enter를 누릅니다.'],
- ['왼쪽 메뉴','어느 공간으로 갈지 고릅니다. ‘문서’는 파일을 모은 곳이고 ‘사이트 콘텐츠’에서는 팀이 만든 대장까지 찾을 수 있습니다.'],
- ['위쪽 도구 모음','지금 연 대장에서 할 수 있는 일을 모은 줄입니다. ‘신규’는 요청 한 건을 받는 버튼입니다. 저장하기 전까지는 표에 새 줄이 추가되지 않습니다.'],
- ['업무대장 본문','가로 한 줄이 요청 한 건이고, 같은 열을 아래로 읽으면 여러 요청의 같은 정보를 비교합니다. 제목을 한 번 누르면 해당 요청을 자세히 볼 수 있습니다.'],
- ['작은 창과 오른쪽 입력 창','큰 화면 위에 일부만 덮어 뜹니다. 지금은 새 요청을 적는 창입니다. 뒤의 대장과 앞의 입력 창을 구별하고 앞에 뜬 창의 제목부터 읽습니다.'],
- ['입력칸과 펼침 목록','흰 칸을 한 번 눌러 깜박이는 선이 보이면 글을 씁니다. 아래쪽 화살표가 있는 칸은 미리 정해 둔 값을 고릅니다. 빨간 별표는 꼭 채우라는 뜻입니다.'],
- ['저장 · 취소 · ×','저장은 입력을 반영하고, 취소는 저장 전 수정을 그만둡니다. 작은 창의 ×는 그 창을 닫습니다. 닫기 전에 입력이 저장됐는지 확인하세요. 브라우저 오른쪽 맨 위 ×는 전체 창을 닫을 수 있습니다.']
-];
-// The lesson page prints all nine explanations. The legacy help dialog shows one at a time.
-window.readFirstBasics=()=>intro.map(pair=>pair.slice());
-const makePart=(n,text)=>`<button data-basic="${n}"><i>${n}</i>${text}</button>`;
-function drawIntro(){
- return `<p class="lead-help">크롬을 열면 보이는 커다란 네모가 <b>창</b>입니다. 그 안에서 번호를 한 번씩 눌러 보세요. ‘다음’으로 하나씩 이동해도 됩니다. 아래 그림은 설명용입니다.</p>
- <p class="help-badge">처음에는 교재의 가상 실습으로 시작하세요. 회사 계정용 안내는 교육용 공간을 확인한 뒤 선택합니다.</p>
- <div class="mockBrowser" role="group" aria-label="브라우저와 목록을 그린 설명용 그림">
-  <div class="mockTabs">${makePart(1,'<span>수업 교재 <em>×</em></span><span>업무 대장 <em>×</em></span>')}${makePart(2,'＋')}</div>
-  <div class="mockUrl">${makePart(3,'교육용 사이트 주소')}</div>
-  <div class="mockDesk">
-   <div class="mockMenu">${makePart(4,'사이트 콘텐츠')}<span>문서</span><span>페이지</span></div>
-   <div class="mockBody"><b>업무요청_03</b>${makePart(5,'＋ 신규　 ···')}${makePart(6,'<span><b>제목　　　상태</b><br>공항 픽업　진행<br>숙소 입실　접수</span>')}</div>
-   <div class="mockForm">${makePart(7,'새 항목 <em>×</em>')}${makePart(8,'<span>제목 <b>*</b><em>집결지 안내</em>상태<em>접수　　 ⌄</em></span>')}${makePart(9,'<span>저장</span> 취소')}</div>
-  </div></div>
-  <div class="basicMeaning" role="status"></div><div class="basicNav"><button data-basic-step="-1" class="soft">‹ 이전</button><b></b><button class="primary" data-basic-step="1">다음 ›</button></div>
-  <details class="fix"><summary>교재와 회사 화면은 어떻게 구별하나요?</summary><p><b>교재</b>에는 위에 ‘전체 과정’과 ‘원문 8건’이 있습니다. 캡처를 누르면 설명만 열립니다. <b>가상 실습</b>에서는 값을 직접 입력하고 저장해 봅니다. 내용은 회사로 전달되지 않습니다. <b>실제 Microsoft 365</b> 탭에서는 저장이 동료에게도 보일 수 있습니다. 연습용 사이트와 계정을 확인한 뒤 사용하세요.</p></details>
-  <details class="fix"><summary>클릭, 스크롤, 체크는 어떻게 하나요?</summary><p>마우스를 움직여 화살표를 글자나 버튼 위에 놓습니다. 왼쪽 버튼을 짧게 한 번 누르는 것이 클릭입니다. 마우스 가운데 바퀴를 몸 쪽으로 돌리면 아래쪽 내용이 보입니다. 빈 네모를 눌러 ✓가 나타나면 선택한 상태입니다. 다시 누르면 해제됩니다.</p></details>
-  <details class="fix"><summary>글자 입력과 복사가 어렵다면?</summary><p>입력칸에 흐리게 보이는 예시는 아직 입력한 값이 아닙니다. 칸을 클릭하고 키보드로 씁니다. 영문이 나오면 한/영 키를 누릅니다. 왼쪽 글자 하나를 지우려면 Backspace 키를 누릅니다.</p><p>복사할 글 앞에서 마우스 왼쪽 버튼을 누른 채 글 끝까지 끌고 놓습니다. Ctrl을 누른 채 C를 누릅니다. 입력칸을 누르고 Ctrl을 누른 채 V를 누릅니다. 새로고침하면 교재의 연습값이 사라지므로 입력 중에는 누르지 마세요.</p></details>
-  <details class="fix"><summary>교재의 위쪽 버튼은 어디에 쓰나요?</summary><p>전체 과정에서 회차를 바꿉니다. 원문 8건은 가상 요청함이고, 화면 해설은 실제 메뉴를 확대하는 곳입니다. 자료실에는 실습지와 파일이 있습니다. 작은 창의 ‘이 창 설명’을 누르면 지금 하는 일의 풀이가 열립니다. 가⁺는 글자 크기를, 네 모서리 모양은 전체 화면을 바꿉니다. 활동 옆 시간은 직접 눌러 시작합니다. 시간이 끝나도 다음 화면으로 저절로 넘어가지는 않습니다.</p></details>
-  <div class="groupBtn"><button class="soft" data-show="apps">실제 앱 메뉴 보기</button><button class="soft" data-show="teams-channel">Teams의 ＋ 보기</button></div>`
-}
-function introPart(i){
- const btn=content.querySelector('[data-basic="'+i+'"]');
- if(!btn)return;
- content.querySelectorAll('[data-basic]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));
- q('.basicMeaning').innerHTML=`<h3>${i}. ${intro[i-1][0]}</h3><p>${intro[i-1][1]}</p>`;
- q('.basicNav b').textContent=i+' / '+intro.length;
- q('[data-basic-step="-1"]').disabled=i===1;
- q('[data-basic-step="1"]').disabled=i===intro.length;
- // 다음을 눌러도 그림의 강조 부분과 설명이 함께 보이도록 맞춘다.
- if(box.open){
-  const frame=content.getBoundingClientRect();
-  const top=q('.mockBrowser').getBoundingClientRect().top-frame.top-6;
-  const active=btn.getBoundingClientRect().top-frame.top-6;
-  const bottom=q('.basicNav').getBoundingClientRect().bottom-frame.bottom+6;
-  content.scrollTop+=Math.min(active,Math.max(top,bottom));
- }
-}
 const help={
  all:['과정 선택','수업 날짜와 회차를 비교하는 목차입니다.','왼쪽 숫자는 회차이고 오른쪽 숫자는 수업 날짜입니다. 제목을 누르면 해당 회차의 시간표가 열립니다.','같은 교재 탭에서 회차를 바꾸면 가상 실습은 유지됩니다. 탭을 닫거나 교재를 새로고침하면 초기화됩니다.'],
  requests:['원문 8건','대장에 옮기기 전의 가상 메일과 대화입니다.','번호와 제목을 고르세요. 큰 인용문은 처음 들어온 요청이고 아래 문단은 23일 오전 10시까지의 상황입니다.','답변과 완료 기준을 펼치면 인계 문장을, 대장 입력값을 펼치면 각 칸에 쓸 값을 볼 수 있습니다.'],
@@ -59,25 +10,14 @@ const help={
  table:['대장 입력값 대조표','연습 중인 표의 제목과 상태를 기준 예시와 비교하는 창입니다.','한 줄이 요청 한 건입니다. 번호는 교재 안의 순서입니다. 제목을 누르면 원래 요청을 읽을 수 있습니다.','화면이 좁으면 표를 가로로 움직여 오른쪽 메모를 보세요. CSV는 표를 내 컴퓨터에 저장하는 파일입니다.'],
  extras:['자료실','실습에 필요한 자료를 열거나 내려받는 곳입니다.','실습지는 작업 순서를 보며 메모하는 페이지이고 CSV는 예제 여덟 건이 든 표입니다. QR을 휴대전화 카메라로 읽으면 같은 회차가 열립니다.','웹 앱 링크로 연 회사 탭에서는 실제 변경이 생길 수 있습니다. 교재 화면으로 돌아올 때는 브라우저 맨 위에서 원래 탭을 고릅니다.'],
  gallery:['화면 해설 모음','회사 계정 없이 Microsoft 365의 실제 버튼 위치를 살펴보는 곳입니다.','목록에서 창 이름을 선택한 뒤 사진을 누르세요. 주황색 테두리가 현재 설명하는 곳입니다.','그림이나 이름을 고른 뒤 기능 설명, 업무 예시, 해보기를 차례로 누르세요. 화면에 보이는 탭이나 필터를 하나씩 골라 차이를 확인할 수 있습니다. 실제 앱은 실행되지 않습니다.'],
- blank:['빈 목록','이름과 보관할 곳을 정합니다. 아직 요청을 적는 창이 아닙니다.','이름 칸을 누릅니다. 업무요청_03을 입력하세요. 밑줄은 Shift를 누른 채 빼기 키를 누릅니다. 입력이 어려우면 ‘예시 이름 넣기’를 누릅니다.','교육용 팀 사이트를 고르세요. 만들기를 한 번 누르면 제목만 있고 요청은 0건인 표가 생깁니다. 교재의 03은 예시 번호입니다.','lists-name','sp-site'],
- join:['중간부터 합류하기','앞 단계를 예시로 채워 같은 위치에서 다시 시작합니다.','제목만 있는 빈 표, 1건, 3건 중 어디까지 마쳤는지 확인하세요. 담당자와 마감일 칸을 만들기 전후에 따라 같은 1건도 시작점이 다릅니다.','지금 적은 내용을 유지하려면 ‘중간부터 합류하기’ 제목만 다시 눌러 접으세요.'],
  joinRows:['2회차 중간부터 합류하기','연습하던 표를 예시로 바꿉니다.','열 준비는 세로 칸을 다 만든 상태입니다. 세 건 보완은 기존 세 요청의 빈칸까지 다 채운 상태입니다.','바로 그리드를 입력하려면 다섯 건을 고릅니다. 검산하려면 여덟 건을 고릅니다. 지금 값이 필요하면 제목만 눌러 접으세요.'],
  joinViews:['저장된 보기로 합류하기','이 교재 탭에 저장된 보기 조건을 예시로 바꿉니다.','하나만 만든 상태로 시작하려면 내 미완료까지, 둘을 만든 상태는 긴급까지를 고르세요.','현재 조건을 유지하려면 중간부터 합류하기 제목만 다시 눌러 접으세요.'],
- add:['열 종류 선택','모든 요청에 공통으로 적을 정보의 형식을 정합니다.','상태는 정해진 단어로 표시하므로 ‘선택 항목’, 담당자는 조직 계정을 찾으므로 ‘사용자’, 마감일은 달력으로 고르므로 ‘날짜 및 시간’입니다.','창 제목에서 지금 만들 열 이름을 읽고 그에 맞는 종류를 하나 누릅니다. 잘못 열면 취소로 돌아갑니다.','lists-choice'],
- status:['상태 열 만들기','접수한 일과 처리 중인 일, 끝난 일을 구별할 칸을 만듭니다.','이름 칸에 상태를 씁니다. 접수, 진행, 완료를 하나씩 눌러 세 개 모두 체크합니다. 기본값이 나타나면 접수를 누릅니다.','저장한 뒤 제목 옆에 상태가 생겼는지 봅니다. 새 요청을 넣으면 상태에는 접수가 미리 들어갑니다. 실제 사진에서는 세 단어를 직접 적습니다.','lists-status'],
- person:['담당자 열 만들기','누가 다음 조치를 맡을지 기록할 사람 칸입니다.','이름에 담당자라고 씁니다. 여러 명 선택 허용이 아니요라면 한 건에 한 명을 정합니다.','저장 후 표 윗줄에 담당자가 보이는지 봅니다. 여기까지는 칸만 만든 상태라 아직 이름이 없습니다.','lists-person'],
- date:['마감일 열 만들기','언제까지 답을 받아야 하는지 기록할 날짜 칸입니다.','이름에 마감일이라고 씁니다. 시간 포함이 아니요인지 확인합니다. 항공기 도착 시각과 요청 처리 기한은 다를 수 있습니다.','저장한 뒤 표에 마감일이 보이면 기존 공항 픽업 제목을 눌러 빠진 두 칸을 채웁니다.','lists-date'],
- form:['첫 요청을 한 줄로 적기','제목과 상태를 입력하면 대장에 한 줄이 생깁니다.','제목 칸을 눌러 위에 나온 제목을 그대로 적습니다. 입력이 힘들면 ‘입력이 어려우면 제목 고르기’를 펼칩니다. 처음 상태는 접수입니다.','저장을 한 번 누릅니다. 표에 제목이 한 번만 보이는지 확인합니다. 첫 건에는 담당자와 마감일 칸을 나중에 만듭니다.','lists-first','lists-save'],
- another:['숙소와 집결지 요청 추가','새 칸을 만든 뒤 처음 입력하는 요청입니다.','위쪽 예제 제목을 적으세요. 입력이 힘들면 제목 고르기를 펼치세요. 담당자는 본인과 짝 중 예제에 맞게 한 명만 누릅니다. 다음 줄에서 처리 기한을 하나 고릅니다.','접수로 저장합니다. 입력칸이 닫히면 표에서 같은 제목을 찾아 날짜와 사람을 대조합니다.'],
- edit:['공항 픽업 요청 보완','이미 받은 요청의 빈 두 칸에 사람과 날짜를 넣습니다.','담당자에서 본인을 누릅니다. 마감일은 12월 22일입니다. 23일은 도착일입니다. 사진의 담당자 칸은 실명을 가리려고 비워 두었습니다.','저장 후 표에서 공항 픽업 한 줄에 담당자와 마감일이 보이는지 확인합니다. 실제 사진에서는 제목을 열고 모두 편집을 누릅니다.','lists-editall','lists-edit','lists-calendar'],
- progress:['공항 픽업 상태 바꾸기','사람과 날짜를 그대로 두고 지금 어느 단계인지 표시합니다.','배차를 문의했지만 회신을 기다리고 있습니다. 진행을 고릅니다.','저장한 뒤 표에 여전히 세 줄이 있는지 확인합니다. 같은 일을 신규로 적으면 줄이 늘어납니다.','lists-progress'],
- done:['집결지 요청 상태 바꾸기','동문 안내문을 보낸 뒤 수신 확인까지 받았습니다.','안내문 수신은 이 요청의 완료 기준입니다. 차량 수배는 별도로 관리합니다.','완료로 바꿔 저장합니다. 접수 한 건, 진행 한 건, 완료 한 건인지 봅니다.','lists-three'],
- review:['저장된 한 건 다시 읽기','표에서 눌렀던 제목의 내용이 펼쳐졌습니다.','현재 상태를 읽습니다. 아직 만들지 않은 열은 보이지 않습니다. 열만 있고 값을 넣기 전이라면 칸이 비어 있습니다.','‘닫기’를 누르면 표로 돌아갑니다. 교재의 이 창에서는 읽기만 합니다.'],
- menu:['상태 열 메뉴','어떤 상태의 요청을 볼지 정할 차례입니다.','상태는 표 맨 위에 있는 열 이름입니다. 그 아래 접수나 진행은 각 요청에 들어간 값입니다.','필터링 기준을 눌러 남겨 볼 상태를 고릅니다.','lists-filter'],
- filter:['필터 조건 고르기','조건에 맞는 요청만 잠시 남겨 봅니다.','접수와 진행의 네모를 하나씩 눌러 체크합니다. 다시 누르면 선택이 풀립니다. 완료에는 체크하지 않습니다.','적용을 누릅니다. 공항과 숙소만 보이면 성공입니다. 필터 지우기를 누르면 집결지 요청까지 다시 보입니다.','lists-check','lists-apply','lists-filtered'],
- clear:['필터로 숨은 요청 찾기','위쪽 표시 건수와 전체 건수가 다를 때 봅니다.','표 위의 선택한 상태를 읽습니다. 완료를 빼고 걸렀다면 집결지 요청이 잠시 숨겨집니다.','필터 지우기를 눌러 세 건을 확인합니다. 혼자 해보기에서는 상태 ▾를 눌러 다시 걸러 볼 수 있습니다.','lists-clear'],
- grid:['업무 대장','제목과 옆의 상태를 가로로 읽으면 한 건의 내용입니다.','새 요청을 한 줄 더 적을 때는 ＋ 신규, 모든 요청에 공통으로 쓸 칸을 만들 때는 ＋ 열 추가를 고릅니다.','위에 나온 할 일을 먼저 읽으세요. 같은 제목이 있다면 다시 만들지 말고, 표시된 제목을 눌러 열어 보세요.','lists-empty'],
- solo:['세 건을 혼자 확인하기','표에서 아직 답이 없는 일을 다시 찾아봅니다.','제목을 누르면 한 건을 읽습니다. 닫기를 누른 뒤 상태 ▾를 누르면 여러 건을 걸러 볼 수 있습니다.','접수와 진행만 남겨 보세요. 필터를 지운 다음 아래의 ‘인수인계 예시 보기’를 펼쳐 비교합니다.','lists-three','lists-filter'],
+ grid:['공항 픽업 요청을 담을 대장','제목과 상태 두 칸이 있는 빈 대장입니다.','위쪽의 0건은 아직 요청을 적지 않았다는 뜻입니다. 대장 이름은 업무요청_03입니다.','표 위의 + 신규를 누르면 첫 요청을 적는 창이 열립니다. 회사에는 저장되지 않습니다.','lists-empty'],
+ form:['공항 픽업 요청 등록','요청의 제목을 적는 창입니다. 상태는 접수로 정해져 있습니다.','제목에 ‘공항 픽업 차량 변경’을 적습니다. 예시 제목 넣기를 누르면 같은 내용이 채워집니다.','저장을 한 번 누르세요. 표에 생긴 파란 제목을 누르면 같은 요청을 다시 열 수 있습니다.','lists-first','lists-save'],
+ another:['숙소 요청 한 건 더 연습하기','첫 요청을 확인했다면 필수 실습은 끝났습니다. 지금은 선택 실습입니다.','‘숙소 늦은 입실 확인’을 적거나 예시 제목 넣기를 누르세요. 접수는 요청을 받았다는 뜻입니다.','저장하면 숙소 요청이 두 번째 줄에 생깁니다. 취소하면 첫 번째 요청만 남습니다.'],
+ firstSaved:['저장한 요청 다시 찾기','첫 요청이 대장 한 줄에 저장됐습니다.','제목 아래에 공항 픽업 차량 변경, 상태 아래에 접수가 보입니다.','파란 제목을 눌러 내용을 확인하세요. 같은 탭에서 실습 창을 닫았다가 다시 열어도 이 한 건이 남습니다.'],
+ review:['저장한 요청 읽기','표에서 선택한 한 건의 상세 내용입니다.','제목과 접수 상태를 확인하세요. 접수는 요청을 받은 시점입니다.','요청 내용 아래의 닫기를 눌러 표로 돌아가세요. 표의 건수는 바뀌지 않습니다.'],
+ firstComplete:['첫 요청 확인을 마쳤습니다','픽업 요청을 직접 저장하고 다시 열었습니다.','저장한 제목과 접수 상태가 남아 있습니다. 숙소 요청도 연습하셨다면 두 줄이 보입니다.','실습 마치기를 누르면 교재로 돌아갑니다. 지금 연습한 값은 같은 교재 탭에서만 유지되며 교재를 새로고침하면 사라집니다.'],
  columns:['추가할 세 칸 정하기','이미 있는 세 건을 유지하면서 구분, 긴급도, 처리메모 열을 차례로 만듭니다.','구분은 어느 업무인지, 긴급도는 얼마나 급한지 표시합니다. 처리메모에는 확인한 사실과 남은 일을 씁니다.','위쪽 과제에서 만들 열의 이름을 먼저 읽습니다. ＋ 열 추가를 눌러 종류를 고르세요.','lists-choice'],
  design:['새 열 만들기','종류는 입력 방식, 열 이름은 표 윗줄에 보일 글자입니다.','구분과 긴급도는 선택 항목입니다. 흐린 예시 글자는 직접 입력해야 합니다. 구분의 기본값은 빈칸, 긴급도의 기본값은 일반입니다. 체크 두 개는 비웁니다.','처리메모는 여러 줄 텍스트로 고릅니다. 한 열씩 ‘열 저장’을 눌러 표 위에 이름이 추가됐는지 확인합니다.','lists-choice','lists-category','lists-urgency','lists-memo'],
  expand:['기존 세 건에 덧쓰기','위쪽 요청과 아래 표를 비교합니다.','제목이 이미 있는 1~3번은 편집을 눌러 새로 생긴 세 칸을 채웁니다. 신규로 적으면 중복됩니다.','과제에 표시된 번호의 편집을 누릅니다. 순서를 잘못 골랐다면 안내를 읽고 다시 고릅니다.'],
@@ -136,21 +76,7 @@ const help={
 };
 const shared=[['.gallery','gallery'],['.inbox','requests'],['.follow','follow'],['.downloads','extras'],['.courses','all'],['.overflow','table']];
 function startPage(){
- if(inside('.sl-resume[open]'))return 'join';
- if(inside('[data-sl-text=list]'))return 'blank';
- if(inside('[data-sl=type0]'))return 'add';
- if(inside('[data-sl-text=column]')){
-  return {'상태':'status','담당자':'person','마감일':'date'}[inside('[data-sl-text=column]').placeholder]||'add';
- }
- if(inside('[data-sl-text=title]'))return inside('[data-sl=person0]')?'another':'form';
- if(inside('[data-sl=person0]'))return 'edit';
- if(inside('[data-sl=state1]'))return inside('.sl-editor .sl-value')?.textContent.includes('공항 픽업')?'progress':'done';
- if(inside('[data-sl=filter]'))return 'menu';
- if(inside('[data-choice=filter0]'))return 'filter';
- if(inside('div.sl-editor h4'))return 'review';
- if(inside('[data-sl=clear]'))return 'clear';
- if(inside('details.sl-editor'))return 'solo';
- return 'grid';
+ return inside('.startlab')?.dataset.slHelp||'grid';
 }
 function listPage(){
  if(inside('.ll-join[open]'))return 'joinRows';
@@ -196,28 +122,25 @@ function locate(n){
  if(n===3)return inside('.ll-join[open]')?'joinViews':inside('.ll-rule')?'overdue':inside('[data-ll=all][aria-current=true]')?'ordering':'view';
  return n<=6?teamPage(n):flowPage(n);
 }
-function show(n=0){
- const key=n?locate(n):'intro';
+function show(n){
+ const key=locate(n);
  box.dataset.page=key;
  const [title,why,what,next,...ids]=help[key]||[];
  const pics=ids.filter(k=>window.shots?.[k]&&window.windowGuides?.[k]&&window.screenUses?.[k]);
  const extra=inside('.fl-context')&&['logs','logReview'].includes(key)?help[n===9?'soloLog':'soloRun']:null;
  const practice=n&&!shared.some(([,name])=>name===key);
- q('#explainTitle').textContent=title||'창과 탭부터 알아보기';
- content.innerHTML=!n?drawIntro():`<div class="help-reading">
+ q('#explainTitle').textContent=title||'교재 사용 안내';
+ content.innerHTML=`<div class="help-reading">
  <p class="help-badge">${practice?n+'회차 가상 실습 · 교재 안에서만 연습합니다.':'교재 도구 · 설명을 닫으면 보던 창으로 돌아갑니다.'}</p>
  <h3>어떤 창인가요?</h3><p>${why}</p><h3>무엇을 보나요?</h3><p>${what}</p><h3>그다음에는요?</h3><p>${next}</p>
  ${extra?`<h3>${extra[0]}</h3><p>${extra[1]} ${extra[2]}</p>`:''}
  ${pics.length?`<h3>실제 화면과 비교하기</h3><p class="sub">사진을 열어 버튼 위치를 살펴보세요. 사진에서는 입력하거나 저장할 수 없습니다.</p><div class="groupBtn">${pics.map(k=>`<button class="soft" data-show="${k}">${shots[k][0]} ›</button>`).join('')}</div>`:''}
  <button type="button" class="primary" data-help-close>설명 닫고 이어가기</button></div>`;
- if(!n)introPart(1);
  box.showModal();content.scrollTop=0;
 }
 content.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-help-close'))return box.close();
- if(b.dataset.basic)introPart(+b.dataset.basic);
- if(b.dataset.basicStep)introPart(+q('[data-basic][aria-pressed=true]').dataset.basic+Number(b.dataset.basicStep));
  if(b.dataset.show)windowReader.open(b.dataset.show)
 });
 q('#explainClose').onclick=()=>box.close();

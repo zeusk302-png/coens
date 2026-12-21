@@ -8,7 +8,7 @@
       <b>${app}</b> <span>${name}</span></h4>
     <p class="eo-purpose">${purpose}</p>`
 
-  function letter() {
+  function letter(brief) {
     return `<section class="eo-word">
       ${badge('Word','워드','3번 요청 → 첫 출근 안내문','M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4')}
       <div class="eo-example">
@@ -24,16 +24,16 @@
           <small>현장에서 만날 곳이 바뀌었습니다.</small>
         </div>
       </div>
-      <ul>
+      ${brief?'':`<ul>
         <li>첫 줄을 선택하고 <b>홈 → 스타일</b>에서 제목을 크게 표시합니다.</li>
         <li><b>삽입 → 표</b>에서 가로 두 칸, 세로 두 칸을 골라 시간과 장소를 나눕니다.</li>
         <li>‘동문’을 선택하고 <b>검토 → 새 메모</b>로 동료에게 위치 확인을 부탁합니다.</li>
-      </ul>
+      </ul>`}
       <p class="eo-check">안내문을 고친 뒤에는 세 분 모두 수정본을 받았는지 확인합니다.</p>
     </section>`
   }
 
-  function counts(rows, byStatus) {
+  function counts(rows, byStatus, brief) {
     const max = Math.max(1,...byStatus.map(([,count])=>count))
     const bound = rows.length+1
     return `<section class="eo-excel">
@@ -46,13 +46,13 @@
               <td><div class="eo-track" aria-hidden="true"><i style="width:${100*count/max}%"></i></div></td></tr>`).join('')}
           </tbody>
         </table>
-        <div class="eo-formula"><code>=COUNTIF(B2:B${bound},"접수")</code><span>→ ${byStatus[0][1]}건</span></div>
+        ${brief?'':`<div class="eo-formula"><code>=COUNTIF(B2:B${bound},"접수")</code><span>→ ${byStatus[0][1]}건</span></div>`}
       </div>
-      <ul>
+      ${brief?'':`<ul>
         <li>왼쪽 두 번째 세로 줄인 <b>B열</b>의 두 번째 칸(B2)부터 B${bound}까지 상태를 옮겨 적습니다.</li>
         <li>빈 칸에 위 <b>COUNTIF</b> 수식을 넣으면 ‘접수’가 몇 번 나오는지 셉니다. ‘진행’과 ‘완료’도 같은 방법으로 셉니다.</li>
         <li>상태와 건수를 함께 선택하고 <b>삽입 → 차트</b>에서 가로 막대형을 고릅니다.</li>
-      </ul>
+      </ul>`}
       <p class="eo-check">상태를 바꿀 때는 Lists에서 원래 요청을 찾아 고칩니다.</p>
     </section>`
   }
@@ -76,7 +76,7 @@
     <path d="M131 36V83" stroke="#ffc393" stroke-width="1.6" stroke-dasharray="4 4"/>
   </svg>`
 
-  function briefing(rows) {
+  function briefing(rows,brief) {
     const open = rows.filter(item=>item.status!=='완료')
     const urgent = open.filter(item=>item.urgency==='긴급'&&item.category==='이동')
     return `<section class="eo-ppt">
@@ -89,26 +89,26 @@
           ${shuttle}
         </div>
       </div>
-      <ul>
+      ${brief?'':`<ul>
         <li><b>홈 → 새 슬라이드</b>로 한 장을 만듭니다. 접수와 진행을 더한 ${open.length}건을 제목에 씁니다.</li>
         <li><b>삽입 → 그림</b>으로 차량 그림을 넣어 먼저 확인할 업무를 보여 줍니다.</li>
         <li><b>슬라이드 쇼 → 처음부터</b>를 눌러 발표합니다. <b>Esc</b> 키를 누르면 편집 화면으로 돌아옵니다.</li>
-      </ul>
+      </ul>`}
       <p class="eo-check">공항 픽업과 다음 날 출근 차량은 서로 다른 배차 요청입니다.</p>
     </section>`
   }
 
-  window.ecoOffice = () => {
+  window.ecoOffice = (brief=false) => {
     const rows = window.caseRows
     const totals = ['접수','진행','완료'].map(label=>[label,rows.filter(row=>row.status===label).length])
     return `<section class="fdi-unit eo-office">
       <h3>한 대장으로 안내문, 그래프, 발표 자료를 만듭니다</h3>
-      <p>첫날은 세 건만 입력합니다. 아래는 <b>2회차에 완성할 ${rows.length}건</b> 중 필요한 내용을 사람이 직접 옮겨 쓴 예시입니다.</p>
+      <p>오늘 직접 접수할 건은 공항 픽업 한 건입니다. 아래는 <b>2회차에 완성할 ${rows.length}건</b> 중 필요한 내용을 사람이 직접 옮겨 쓴 예시입니다.</p>
       <div class="eo-source">
         <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h2m5 0h9M4 12h2m5 0h9M4 19h2m5 0h9"/></svg>
         <b>Lists 업무 대장</b><span>12월 23일 오전 10시 기준</span>
       </div>
-      <div class="eo-outputs">${letter()}${counts(rows,totals)}${briefing(rows)}</div>
+      <div class="eo-outputs">${letter(brief)}${counts(rows,totals,brief)}${briefing(rows,brief)}</div>
       <p class="eo-update"><b>대장을 수정하면 어떻게 될까요?</b>　직접 옮겨 적은 문장과 숫자는 그대로입니다. 발표 직전에 대장의 상태를 다시 확인하고 바뀐 내용을 반영하세요.</p>
     </section>`
   }

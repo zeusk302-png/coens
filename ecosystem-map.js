@@ -18,11 +18,6 @@
   ['list','Lists','대장에 한 줄 저장','공항 픽업 차량 변경 <br>본인 · <b>진행</b>','설정 시 자동'],
   ['rule','Power Automate','긴급한 건만 문구 작성','“긴급 확인 | <br>공항 픽업 차량 변경”']
  ]
- const jump=(slug,label)=>`<a href="#1/2/${slug}">${label}</a>`
- const destinations=[
-  ['10–13분','account','계정과 권한'],['13–15분','connect','앱과 원본'],['15–17분','records','같은 대장'],
-  ['17–20분','files','파일의 위치'],['20–23분','office','문서와 그래프'],['23–25분','summary','한 줄로 정리']
- ]
  const heading=(id,html)=>`<div class="em-topic" id="eco-${id}" tabindex="-1">${html}</div>`
  const model=type=>`<span class="em-anchor" data-figure="${type}">${glyph(type)}</span>`
  function overview(){
@@ -40,8 +35,6 @@
     </div>
    </figure>
    <p class="em-key"><strong>어디까지 자동일까요?</strong> 메일을 읽고 공지 초안을 써도 대장은 비어 있습니다. 사람이 요청을 저장하면 미리 켜 둔 자동화가 긴급도를 확인합니다. 이렇게 정해 둔 작업 순서를 ‘흐름’이라 부릅니다. 여기서는 문구만 만들고 전송하지 않습니다. 긴급도는 2회차에 추가하고 흐름은 7~9회차에 배웁니다.</p>
-   <nav class="em-jumps" aria-label="생태계 그림 바로가기">${destinations.map(([time,slug,label])=>jump(slug,`<time>${time}</time>${label}`)).join('')}</nav>
-   <p class="em-reference">오늘은 그림을 따라 업무가 어디에 남는지 살펴봅니다. ${jump('apps','앱별 기능과 실제 화면')}은 필요한 기능을 다시 찾을 때 참고하세요.</p>
   </section>`
  }
  function connections(){
@@ -70,7 +63,7 @@
   ]
   return `<section class="em-same">
    <h3>세 곳에서 열어도 대장은 하나입니다</h3>
-   <p>교육용 팀 사이트에 만든 <b>업무요청_03</b>을 예로 볼게요. 5회차에는 Teams 채널 위에 이 대장을 여는 버튼인 ‘탭’을 추가합니다. 탭을 추가해도 대장을 읽거나 고칠 권한은 따로 필요합니다.</p>
+   <p>팀의 자료를 모아 두는 웹 공간을 사이트라고 합니다. 교육용 팀 사이트에 만든 <b>업무요청_03</b>을 예로 볼게요. 5회차에는 Teams 채널 위에 이 대장을 여는 버튼인 ‘탭’을 추가합니다. 탭을 추가해도 대장을 읽거나 고칠 권한은 따로 필요합니다.</p>
    <figure class="em-paths">
     <div class="em-doors">${doors.map(([g,name,route])=>`<div class="em-${g}">${glyph(g)}<div><strong>${name}</strong><span>${route}</span></div></div>`).join('')}</div>
     <svg class="em-join" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#287972" stroke-width="2.5" stroke-linecap="round"><path d="M150 2V14Q150 26 162 26H738Q750 26 750 14V2 M450 2V58 M442 49L450 58L458 49"/></svg>
@@ -83,10 +76,10 @@
    <div><h4>동료에게 한 줄이 안 보이면</h4><p>먼저 같은 사이트와 목록을 열었는지 봅니다. 그다음 ‘모든 항목’에서 필터를 지우고, 그래도 안 보이면 담당자에게 읽기 권한을 확인합니다.</p></div></div>
    </section>`
  }
- function credentials(lessons){
+ function credentials(){
   const access=[
    ['계정','누구로 들어왔나요?','오른쪽 위 사진이나 이름을 눌러 회사 이름과 로그인 주소를 확인합니다. 개인 계정으로 열렸다면 회사 계정으로 전환합니다.'],
-   ['사용권','어떤 앱을 쓸 수 있나요?','회사에서 허용한 앱은 사람마다 다를 수 있습니다. 점 아홉 개를 누르고 앱 이름을 찾습니다. 안 보이면 회사 담당자에게 확인합니다.'],
+   ['사용권','어떤 앱을 쓸 수 있나요?','회사에서 직원에게 배정한 사용권과 설정에 따라 앱 구성이 달라집니다. 앱 메뉴에 없는 도구는 담당자에게 사용 가능 여부를 확인합니다.'],
    ['권한','이 자료를 고칠 수 있나요?','같은 자료를 열어도 한 사람은 읽기만 하고 다른 사람은 편집까지 할 수 있습니다. 주소를 받고도 열리지 않으면 소유자에게 접근을 요청합니다.']
   ]
   return `<section class="em-id">
@@ -96,7 +89,7 @@
      <ol>${access.map(([short,q,a],i)=>`<li><h4><span>${short}</span>${q}</h4><p>${a}</p></li>`).join('')}</ol>
      <figure><img src="assets/classroom/apps.jpg" alt="회사 계정에서 연 앱 메뉴의 Outlook, OneDrive, Word, Excel, PowerPoint, Teams, SharePoint" width="319" height="365"><figcaption>실제 앱 메뉴 예시입니다. 앱의 위치와 순서는 다를 수 있습니다.</figcaption></figure>
     </div>
-    <div class="em-boundary">${glyph('lock')}<p><b>수업 중에는</b> 가상 실습에 연습값만 씁니다. 실제 회사 교육 사이트에서 저장하면 권한이 있는 동료도 볼 수 있습니다. ${lessons[0][3]}</p></div>
+    <div class="em-boundary">${glyph('lock')}<p><b>수업 중에는</b> 가상 실습에 연습값만 씁니다. 실제 회사 교육 사이트에서 저장하면 권한이 있는 동료도 볼 수 있습니다. 업무용 계정과 개인용 계정을 구별해 주세요.</p></div>
    </section>`
  }
  function recap(){
