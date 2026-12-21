@@ -1,0 +1,129 @@
+.flowlab {
+  --fl-ink: #122e43;
+  --fl-green: #006c61;
+  --fl-line: #ccdcd9;
+  --fl-soft: #e9f5f1;
+  --fl-mute: #435e70;
+  --fl-alert: #8b3a08;
+  container-type: inline-size;
+  color: var(--fl-ink);
+  background: #fff;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.flowlab *, .flowlab *::after, .flowlab *::before { box-sizing: border-box; }
+.flowlab h4 { font-size: 1.13em; line-height: 1.35; margin: 1em 0 .3em; color: var(--fl-ink); }
+.flowlab p { margin: 0; color: var(--fl-mute); }
+.flowlab button, .flowlab select {
+  background: #fff;
+  border: 1px solid var(--fl-line);
+  border-radius: 8px;
+  color: var(--fl-ink);
+  font: inherit;
+  min-height: 44px;
+  padding: .45em .85em;
+  line-height: 1.4;
+}
+.flowlab button { font-weight: 650; cursor: pointer; }
+.flowlab button:disabled { color: #5b7081; background: #f3f6f7; cursor: default; }
+.flowlab select { width: 100%; padding-inline: .65em; cursor: pointer; }
+.flowlab select:disabled { opacity: 1; color: var(--fl-ink); background: #f4f8f8; cursor: default; }
+.flowlab button:enabled:hover, .flowlab select:enabled:hover { border-color: var(--fl-green); }
+.flowlab button:focus-visible, .flowlab select:focus-visible { outline: 3px solid #ad6109; outline-offset: 3px; }
+.flowlab button[aria-pressed=true] { color: #00594e; border-color: var(--fl-green); background: var(--fl-soft); box-shadow: inset 0 0 0 1px var(--fl-green); }
+.flowlab button.fl-main { color: white; background: var(--fl-green); border-color: var(--fl-green); }
+.flowlab button.fl-main:enabled:hover { background: #005148; }
+.flowlab .fl-head, .flowlab .fl-bottom, .flowlab .fl-entry, .flowlab .fl-picks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55em;
+}
+.flowlab .fl-head, .flowlab .fl-entry { justify-content: space-between; }
+.flowlab .fl-head > div { display: flex; align-items: center; flex-wrap: wrap; gap: .65em; }
+.flowlab .fl-head strong { font-size: 1.2em; letter-spacing: -.025em; }
+.flowlab .fl-state { border-radius: 30px; background: #edf2f5; color: var(--fl-ink); padding: .16em .72em; font-size: .89em; font-weight: 700; }
+.flowlab .fl-state[data-on=true] { background: var(--fl-soft); color: var(--fl-green); }
+.flowlab button.fl-reset { color: var(--fl-green); padding: .3em; text-decoration: underline; text-underline-offset: .22em; border-color: transparent; font-size: .92em; }
+.flowlab .fl-caption, .flowlab small { display: block; font-size: .9em; color: var(--fl-mute); }
+.flowlab .fl-nav, .flowlab .fl-metrics, .flowlab .fl-pages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flowlab .fl-nav { gap: .4em; margin: .85em 0; }
+.flowlab .fl-nav button { display: flex; justify-content: center; align-items: center; gap: .42em; font-size: .96em; padding: .55em .3em; }
+.flowlab .fl-nav button span { font-variant-numeric: tabular-nums; color: var(--fl-green); }
+.flowlab .fl-nav button[aria-pressed=true], .flowlab .fl-pages button[aria-pressed=true] { background: var(--fl-green); color: #fff; }
+.flowlab .fl-nav button[aria-pressed=true] span { color: #fff; }
+.flowlab .fl-note, .flowlab .fl-feedback:not(:empty) {
+  color: #064f47;
+  border-left: 4px solid var(--fl-green);
+  background: var(--fl-soft);
+  margin: .85em 0;
+  padding: .62em .85em;
+}
+.flowlab .fl-note[data-alert=true], .flowlab .fl-feedback[data-alert=true]:not(:empty) { background: #fff5e5; color: var(--fl-alert); border-color: #b55714; }
+.flowlab .fl-pages { grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 1em 0; gap: .44em; }
+.flowlab .fl-pages button { padding: .3em; }
+.flowlab .fl-pages button[data-done=true] { text-decoration: underline; text-underline-offset: .2em; }
+.flowlab .fl-sample { padding: .9em 1.05em; background: #f3f7f9; border-radius: 9px; }
+.flowlab .fl-sample strong { display: block; font-size: 1.15em; }
+.flowlab .fl-picks { margin: .8em 0; }
+.flowlab .fl-picks button { flex: 1 1 auto; }
+.flowlab .fl-bottom { margin-top: 1em; padding-top: .9em; border-top: 1px solid var(--fl-line); }
+.flowlab .fl-bottom p { flex: 1 1 16em; }
+.flowlab .fl-token { display: inline-block; color: #00594e; background: var(--fl-soft); border-radius: 5px; padding: 0 .5em; }
+.flowlab .fl-chain { margin: 1.1em 0; display: grid; gap: .95em; }
+.flowlab .fl-step { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: .85em; align-items: start; position: relative; }
+.flowlab .fl-step > strong {
+  text-align: center;
+  padding: .6em .35em;
+  color: var(--fl-green);
+  border: 1px solid #a4cec4;
+  border-radius: 7px;
+  background: #f0f9f5;
+}
+.flowlab .fl-step:not(:last-child)::after {
+  content: "";
+  width: 2px;
+  position: absolute;
+  left: calc(2em - 1px);
+  top: calc(2.75em + 2px);
+  bottom: -.95em;
+  background: #a4cec4;
+}
+.flowlab .fl-choice { display: grid; gap: .23em; }
+.flowlab .fl-choice > span { font-weight: 650; }
+.flowlab .fl-step[data-alert=true] small { color: var(--fl-alert); }
+.flowlab .fl-step[data-alert=true] select { border-color: #b55714; }
+.flowlab .fl-list { margin-top: .9em; }
+.flowlab .fl-entry { padding: .78em 0; border-top: 1px solid var(--fl-line); }
+.flowlab .fl-entry strong, .flowlab .fl-results b { display: block; }
+.flowlab .fl-entry > div { flex: 1 1 13em; }
+.flowlab .fl-metrics { margin: .85em 0; gap: .55em; padding: .68em .6em; background: #f3f7f9; border-radius: 8px; }
+.flowlab .fl-metrics span { text-align: center; font-variant-numeric: tabular-nums; }
+.flowlab .fl-metrics b { color: var(--fl-green); }
+.flowlab .fl-results .fl-step > span { color: var(--fl-mute); }
+.flowlab .fl-results b { color: var(--fl-ink); }
+.flowlab .fl-diagnosis { border-top: 1px solid var(--fl-line); margin-top: 1.2em; }
+.flowlab .fl-replies { display: grid; gap: .48em; margin-top: .75em; }
+.flowlab .fl-replies button { text-align: left; }
+.flowlab button.fl-stop { border-color: var(--fl-green); color: var(--fl-green); }
+.flowlab .fl-end { margin-bottom: .5em; }
+@container (max-width: 630px) {
+  .flowlab .fl-nav, .flowlab .fl-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flowlab .fl-pages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flowlab .fl-step { grid-template-columns: 3em minmax(0, 1fr); gap: .55em; }
+  .flowlab .fl-step:not(:last-child)::after { left: calc(1.5em - 1px); }
+  .flowlab .fl-bottom button, .flowlab .fl-entry button { flex-grow: 1; }
+  .flowlab .fl-head strong { font-size: 1.06em; }
+  .flowlab .fl-picks button { padding-inline: .55em; }
+}
+@container (max-width: 420px) {
+  .flowlab .fl-step { display: block; }
+  .flowlab .fl-step > strong { display: inline-block; margin-bottom: .28em; padding: .15em .55em; }
+  .flowlab .fl-step:not(:last-child)::after { display: none; }
+  .flowlab .fl-results .fl-step > span { display: block; }
+  .flowlab .fl-nav button { font-size: .9em; gap: .2em; }
+  .flowlab .fl-picks { display: grid; }
+  .flowlab .fl-head, .flowlab .fl-head > div { gap: .28em; }
+  .flowlab .fl-entry > div { flex-basis: 100%; }
+}

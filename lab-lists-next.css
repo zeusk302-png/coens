@@ -1,0 +1,73 @@
+.listlab {
+  --ll-ink:#122e43;
+  --ll-accent:#006c61;
+  --ll-line:#cddbdc;
+  font:inherit;
+  color:var(--ll-ink);
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+  scroll-margin-top:80px;
+}
+.listlab * {box-sizing:border-box}
+.listlab :is(h3,p) {margin:0}
+.listlab [hidden] {display:none!important}
+.listlab :is(select,button) {
+  min-height:44px;
+  padding:7px 12px;
+  font:inherit;
+  line-height:1.35;
+  letter-spacing:inherit;
+  border:1px solid #a6bfbc;
+  border-radius:7px;
+  background:white;
+  color:var(--ll-ink);
+  cursor:pointer;
+}
+.listlab button {font-weight:680}
+.listlab button:hover {border-color:var(--ll-accent);background:#eef7f5}
+.listlab :is(select,button):focus-visible {outline:3px solid #bd6609;outline-offset:2px}
+.listlab button.ll-primary {color:white;background:var(--ll-accent);border-color:var(--ll-accent)}
+.listlab button.ll-primary:hover {background:#00534a}
+.listlab button[aria-current] {color:#00564e;background:#e4f3ef;border-color:var(--ll-accent);box-shadow:inset 0 -3px var(--ll-accent)}
+.listlab .ll-bar {display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap}
+.listlab .ll-bar>strong {margin-right:auto;font-size:1.08em}
+.listlab .ll-bar>span {font-weight:700;color:var(--ll-accent)}
+.listlab .ll-small {font-size:.9em;color:#4c6372;margin:5px 0 14px}
+.listlab .ll-task {background:#edf6f4;border-left:4px solid var(--ll-accent);padding:13px 16px;margin:12px 0}
+.listlab h3 {font-size:1.1em;line-height:1.35;color:var(--ll-ink)}
+.listlab .ll-task p {margin:4px 0 0}
+.listlab .ll-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));align-items:end;gap:10px;margin:12px 0}
+.listlab .ll-fields label {display:grid;gap:3px;font-weight:680;min-width:0}
+.listlab .ll-fields select {min-width:0;width:100%;font-weight:480;padding-inline:7px}
+.listlab .ll-editor .ll-fields label:last-child {grid-column:span 2}
+.listlab .ll-note {padding:12px 0;color:#005d53;font-weight:630}
+.listlab .ll-note.ll-warning {color:#823c08;background:#fff4e5;padding:10px;margin:7px 0}
+.listlab .ll-count {display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.95em;margin-bottom:6px}
+.listlab .ll-count strong {color:var(--ll-accent);font-size:1.15em}
+.listlab table {border-collapse:collapse;width:100%;min-width:0;table-layout:auto;text-align:left;font-size:max(16px,.93em);color:var(--ll-ink)}
+.listlab caption {text-align:left;font-size:.92em;color:#4c6372;margin-bottom:5px}
+.listlab :is(th,td) {border:0;padding:8px;border-bottom:1px solid var(--ll-line);text-align:left;background:white;color:inherit}
+.listlab thead th {background:#f1f5f7;white-space:nowrap}
+.listlab tbody th {font-weight:680}
+.listlab tbody th span {color:var(--ll-accent);font-variant-numeric:tabular-nums}
+.listlab td:not([data-label="처리메모"]) {white-space:nowrap}
+.listlab td[data-label="처리메모"] {max-width:13em}
+.listlab td button {color:var(--ll-accent);padding-inline:10px}
+.listlab:has(.ll-editor select) td button {display:none}
+@container (max-width:815px) {
+  .listlab :is(table,tbody,caption) {display:block}
+  .listlab thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .listlab tbody tr {display:flex;gap:3px 14px;align-items:center;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--ll-line)}
+  .listlab tbody :is(td,th) {display:block;padding:0;border:0}
+  .listlab tbody th {width:100%;font-size:1.04em;margin-bottom:5px}
+  .listlab td[data-label]::before {content:attr(data-label) " ";color:#516974;font-size:.9em}
+  .listlab td[data-label="처리메모"] {max-width:none;flex-basis:100%}
+  .listlab td button {margin-top:4px}
+}
+@container (max-width:365px) {
+  .listlab .ll-editor .ll-fields label:last-child {grid-column:auto}
+  .listlab .ll-tabs button {flex:1 1 44%}
+  .listlab .ll-bar>strong {flex-basis:100%}
+}

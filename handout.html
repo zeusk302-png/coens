@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>바다 07 · 9회 실습지 | 코엔스 Microsoft 365</title>
+<style>
+@font-face{font-family:Pretendard;src:url("assets/font/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#122e43;--green:#006c61;--rule:#c8d9d9;--paper:#fff;--pale:#ebf5f1;--muted:#445e6f;font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink);background:#f2f6f6;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}
+[hidden],.paperAnswer,.printOnly{display:none!important}
+html{scroll-padding-top:5.2rem}
+body,h1,h2,h3,p,dl,dd,ol,fieldset{margin:0}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.18em}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--rule);border-radius:8px;padding:.5em .82em;background:white;font-weight:650;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #b65b00;outline-offset:3px}
+button.action,button[aria-expanded=true]{color:white;background:var(--green);border-color:var(--green)}
+button.action:hover,button[aria-expanded=true]:hover{background:#005349}
+.frame{max-width:1100px;margin:auto;padding:0 clamp(14px,3vw,36px)}
+.top{background:white;position:sticky;top:0;border-bottom:1px solid var(--rule);z-index:2}
+.top .frame,.line,.controls,.parts,.progress,.sectionTitle,.caseHead{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.top .frame,.line,.sectionTitle,.caseHead{justify-content:space-between}
+.top .frame{min-height:4.05rem;padding-block:.48em}
+.top a{font-weight:720;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.controls{gap:.45rem;font-size:.93rem}
+header.intro{padding:2.4rem 0 1.45rem}
+.eyebrow,.partNumber,.session b{font-weight:760;color:var(--green);font-size:.93rem;letter-spacing:.02em}
+h1{font-size:clamp(1.85rem,4.8vw,3.15rem);letter-spacing:-.045em;line-height:1.18;margin:.23em 0 .36em}
+h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.03em;line-height:1.24}
+h3{font-size:1.17rem;line-height:1.4;letter-spacing:-.02em}
+.intro>p:not(.eyebrow){max-width:49em}
+.parts{gap:1.15em;margin:1em 0;color:var(--green);font-size:.95rem;font-weight:690}
+.progress{padding-block:.8em;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+progress{width:min(260px,60%);height:.7rem;accent-color:var(--green)}
+.printOptions{display:flex;gap:.7em;align-items:flex-start;background:var(--pale);padding:.72em .85em;border-radius:.55em;font-size:.94em}
+.printOptions input{margin:.26em 0 0;min-width:1.05em;width:1.05em;height:1.05em;accent-color:var(--green)}
+.sheet{background:white;border:1px solid var(--rule);border-top:4px solid var(--green);border-radius:.7rem;padding:clamp(20px,3.5vw,42px);margin-bottom:1.8rem}
+.sectionTitle{align-items:flex-start;gap:.35em}
+.sectionTitle>span,.caseHead span{color:var(--muted);font-weight:620;font-size:.9em}
+.partNumber{margin-bottom:.32rem}
+.context{color:var(--muted);margin:.55rem 0 1rem}
+.session{padding:1.15em 0;border-top:1px solid var(--rule)}
+.session h3{display:flex;gap:.75em;align-items:baseline}
+.session b{flex-shrink:0;min-width:2.8em}
+.session ol{padding:.65rem 0 0 1.6rem}
+.session li{padding-left:.1em}
+.session li+li{margin-top:.85rem}
+.session li::marker{font-size:.93em;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.session label{display:block;font-weight:565}
+textarea{display:block;resize:vertical;min-height:3.35em;border:1px solid #b8cacc;border-radius:7px;width:100%;margin-top:.35em;background:#fbfdfd;line-height:1.45;padding:.42em .65em;font-size:.98rem}
+textarea::placeholder{color:#617989;font-size:.92em}
+textarea.filled{border-left:4px solid var(--green)}
+.sheetFoot{display:flex;justify-content:space-between;gap:1em;align-items:baseline;border-top:1px solid var(--rule);padding-top:.7em;color:var(--muted);font-size:.87em}
+.sheetFoot a{flex-shrink:0}
+.gridTable{width:100%;border-collapse:collapse;font-size:.94em;margin:1em 0}
+.gridTable td,.gridTable th{padding:.63em .45em;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.4}
+.gridTable th{font-size:.92em;font-weight:650;color:var(--muted);white-space:nowrap;background:#f2f6f6}
+.gridTable td:first-child{font-weight:720;color:var(--green)}
+.gridTable td:nth-child(2){font-weight:680}
+.gridTable td:not(:nth-child(2)):not(:last-child){white-space:nowrap}
+.gridTable td:last-child{width:31%}
+.caseBox{border:1px solid var(--rule);border-radius:.7em;padding:1.05em}
+.caseBox label{font-weight:680}
+.caseBox select{max-width:100%;margin-left:.4em}
+.caseHead{margin:.9em 0 .5em}
+.caseText{line-height:1.7}
+.caseBox dl{margin-top:.7em}
+.caseBox dl div{display:grid;grid-template-columns:5.75em 1fr;gap:.6em;border-top:1px solid var(--rule);padding:.63em 0}
+.caseBox dt{font-weight:700;color:var(--green)}
+.caseBox dd{color:var(--ink)}
+.tip{font-size:.91rem;color:var(--muted);margin-top:.45em}
+.keyBlock{display:grid;grid-template-columns:5.75em 1fr;gap:.65em;padding:.85em 0;border-top:1px solid var(--rule)}
+.keyBlock h3{color:var(--green);font-size:1em}
+.keyBlock ol{padding-left:1.6em}
+.keyBlock li+li{margin-top:.23em}
+.bottom{padding-bottom:2.6em}
+@media screen and (max-width:800px){
+ .gridTable,.gridTable tbody{display:block}
+ .gridTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .gridTable tr{display:flex;flex-wrap:wrap;gap:.25em .65em;align-items:baseline;border-top:1px solid var(--rule);padding:.7em 0}
+ .gridTable td{display:block;padding:0;border:0}
+ .gridTable td:nth-child(2){flex:1 1 82%}
+ .gridTable td:last-child{width:100%;color:var(--muted)}
+ .gridTable td[data-label]::before{content:attr(data-label) " ";font-size:.87em;color:var(--muted)}
+}
+@media screen and (max-width:620px){
+ .top{position:static}.top .frame{gap:.5em}.top a{width:100%}html{scroll-padding-top:.7em}
+ .controls{width:100%;flex-wrap:nowrap}.controls button{flex:1;padding-inline:.25em}
+ header.intro{padding-top:1.35em}.sheet{padding:1.05em .9em;margin-bottom:1.15em}
+ .session ol{padding-left:1.2em}
+ .caseBox{padding:.72em}.caseBox select{display:block;margin:.45em 0 0;width:100%}
+ .caseBox dl div,.keyBlock{grid-template-columns:1fr;gap:.2em}.parts{gap:.65em 1.2em}
+ .line{align-items:flex-start}.progress{gap:.45em}
+}
+@page{size:A4 portrait;margin:12mm 14mm}
+@media print{
+ html,body{background:white;color:#122e43;font-size:10pt;line-height:1.34;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .frame{max-width:none;margin:0;padding:0}
+ .screen,.top,.intro,.bottom,textarea,.sheetFoot a,.caseBox,#references:not(.included){display:none!important}
+ .paperAnswer,.printOnly{display:block!important}
+ .sheet{border:0;border-top:1mm solid #006c61;border-radius:0;padding:3.3mm 0 0;margin:0;break-before:page}
+ #references,#references:not(.included)+.sheet{break-before:auto}
+ .partNumber{font-size:9pt;margin:0 0 1.2mm}
+ .sectionTitle{gap:1mm;align-items:center}
+ h2{font-size:16pt;line-height:1.2}
+ h3{font-size:11.5pt}
+ .context{font-size:9.5pt;line-height:1.38;margin:2.1mm 0 3.2mm}
+ .session{padding:3mm 0;break-inside:avoid}
+ .session b{font-size:10pt}
+ .session ol{padding:2mm 0 0 5.5mm}
+ .session label{font-size:10.5pt;font-weight:610}
+ .session li+li{margin-top:2.3mm}
+ .paperAnswer{border-bottom:.24mm solid #acc3c4;min-height:13mm;white-space:pre-wrap;padding:1mm 1.5mm;color:#122e43;font-size:10.2pt;line-height:1.33}
+ .sheetFoot{font-size:8.5pt;padding-top:2mm;break-inside:avoid}
+ .gridTable{font-size:9.1pt;margin:2mm 0 3mm}
+ .gridTable th,.gridTable td{padding:2mm 1.1mm;line-height:1.28}
+ .gridTable tr,.keyBlock{break-inside:avoid}
+ .printOnly h3{font-size:11pt;margin:3mm 0 1.7mm}
+ .briefs{display:grid;grid-template-columns:1fr 1fr;gap:2.1mm 4mm;font-size:10pt}
+ .briefs>div{padding-top:1.3mm;border-top:.2mm solid var(--rule)}
+ .briefs strong{display:block;color:var(--green);margin-bottom:.6mm}
+ .keyBlock{grid-template-columns:11mm 1fr;gap:1.1mm;padding:2.5mm 0;font-size:10pt;line-height:1.36}
+ .keyBlock h3{font-size:9.5pt}.keyBlock li+li{margin-top:.65mm}
+ .keyBlock ol{padding-left:5mm}
+}
+</style>
+</head>
+<body>
+<div class="top screen">
+  <div class="frame">
+    <a href="index.html">← 강의 화면으로</a>
+    <div class="controls">
+      <button id="reveal" aria-expanded="false" aria-controls="solutions" type="button">예시 답안 보기</button>
+      <button id="print" type="button" class="action">실습지 인쇄</button>
+    </div>
+  </div>
+</div>
+<main class="frame">
+  <header class="intro" id="top">
+    <p class="eyebrow">코엔스　/　Microsoft 365　/　1~9회차</p>
+    <h1>바다 07 업무 인수인계 실습지</h1>
+    <p>해외 기술자 세 분이 김해공항에 두 시간 늦게 도착합니다. 본점에서 접수한 여덟 건을 읽고, 다음 사람이 바로 확인할 수 있게 기록하세요.</p>
+    <nav class="parts" aria-label="실습지 바로 가기">
+      <a href="#references">요청 8건</a><a href="#lists">1~3회차 대장</a><a href="#teams">4~6회차 협업</a><a href="#flows">7~9회차 자동화</a><a href="#solutions" id="answerJump" hidden>예시 답안</a>
+    </nav>
+    <div class="progress">
+      <progress id="progress" max="27" value="0" aria-label="작성한 문항 수"></progress><b id="count">0 / 27문항 작성</b>
+      <span>짧은 답을 입력하거나 종이에 적으세요. 이름이나 연락처는 쓰지 마세요.</span>
+    </div>
+    <div class="printOptions">
+      <input type="checkbox" id="paperCases" autocomplete="off"><label for="paperCases">인쇄할 때 요청 자료 1쪽 추가<br><span id="pages">기본 실습지 3쪽</span> · 입력한 답은 함께 인쇄되며 길면 쪽 수가 늘어납니다. 이 페이지는 답을 저장하거나 전송하지 않습니다. 페이지를 떠나기 전에 인쇄하세요.</label>
+    </div>
+  </header>
+  <noscript>실습 문항을 불러오려면 브라우저의 자바스크립트를 켜고 같은 폴더의 case-rows.js와 case-notes.js를 함께 열 수 있게 해 주세요.</noscript>
+  <p id="warning" role="alert" hidden></p>
+  <section id="references" class="sheet" aria-labelledby="refTitle">
+    <p class="partNumber">바다 07　/　교육용 가상 사례</p>
+    <div class="sectionTitle"><h2 id="refTitle">본점에 들어온 요청 8건</h2><span>2026년 12월 23일 10시 · 한국 시간</span></div>
+    <p class="context">23일 김해공항 도착은 18시에서 20시로 변경됐습니다. 숙소에는 22시 이후 도착할 예정입니다. 24일에는 숙소에서 아침 7시에 출발해 현장 동문으로 갑니다. 모든 시각과 절차는 실습용입니다.</p>
+    <table class="gridTable" aria-label="바다 07 기준 대장">
+      <thead><tr><th>번호</th><th>요청 제목</th><th>구분</th><th>담당</th><th>마감</th><th>상태</th><th>긴급도</th><th>처리메모</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="caseBox">
+      <label for="choose">요청 원문 읽기</label><select id="choose"></select>
+      <div id="caseInfo" aria-live="polite"></div>
+    </div>
+    <div class="printOnly"><h3>인계받은 상황</h3><div class="briefs" id="briefs"></div></div>
+  </section>
+  <div id="work"></div>
+  <section id="solutions" class="sheet" hidden aria-labelledby="answerTitle">
+    <p class="partNumber">바다 07　/　스스로 확인하기</p>
+    <div class="sectionTitle"><h2 id="answerTitle" tabindex="-1">예시 답안</h2><span>실습지 각 회차의 1~3번 순서</span></div>
+    <p class="context">표현이 달라도 대상, 시각, 확인한 사실과 남은 일이 맞으면 됩니다. 실습용 순서와 시각을 실제 회사의 처리 기준으로 사용하지 않습니다.</p>
+    <div id="key"></div>
+    <div class="sheetFoot"><span>실행이 성공해도 배차와 입실 여부는 회신으로 확인합니다.</span><a href="#references">요청별 답장과 근거 확인</a></div>
+  </section>
+  <div class="bottom screen line"><a href="#top">처음으로 ↑</a><button type="button" id="bottomKey">예시 답안 보기</button></div>
+</main>
+<script src="case-rows.js"></script>
+<script src="case-notes.js"></script>
+<script>
+(() => {
+  'use strict'
+  const $ = id => document.getElementById(id)
+  const rows = window.caseRows
+  const notes = window.caseNotes
+  if (rows?.length !== 8 || notes?.length !== 8) {
+    $('warning').hidden = false
+    $('warning').textContent = '요청 자료를 불러오지 못했습니다. 실습지와 같은 폴더에 case-rows.js와 case-notes.js가 있는지 확인하세요.'
+    $('print').disabled = $('reveal').disabled = $('bottomKey').disabled = true
+    return
+  }
+  const groups = [
+    ['lists','요청을 기록하고 남은 일 찾기','12월 23일 오전 10시 기준입니다. 처음에는 1~3번만 사용합니다. 2회차부터 8건 전체를 보세요. 03은 연습용 자리 번호입니다.'],
+    ['teams','같은 원본으로 인수인계하기','팀은 ‘M365 실습’, 대장은 ‘업무요청_03’입니다. 같은 시간 변경에서 나온 일도 각각 확인합니다. 채팅·게시·권한 변경은 말과 글로만 연습합니다.'],
+    ['flows','긴급 문구를 만들고 검증하기','‘자동화연습_03’에 기준 픽업 1건을 먼저 둡니다. 흐름을 켠 뒤 시험A 픽업과 시험B 숙소를 새로 저장합니다. 실제 메시지, 배차, 예약을 실행하지 않습니다.']
+  ]
+  const lessons = [
+    ['세 요청으로 첫 대장 만들기',[
+      ['요청 1~3번의 제목, 담당자, 마감일, 상태를 적을 앱은 무엇인가요? 요청 한 건은 몇 행인가요?', '앱 이름과 행 수', 'Microsoft Lists에 한 요청을 한 행으로 기록합니다. 세 요청이면 세 행입니다.'],
+      ['1번은 배차 회신 대기, 2번은 문의 전, 3번은 수정본 수신 확인입니다. 상태 세 개를 순서대로 쓰세요.', '1번, 2번, 3번 순서', '1번 진행, 2번 접수, 3번 완료입니다. 회신을 기다리는 동안은 진행입니다.'],
+      ['세 건에서 아직 끝나지 않은 두 건의 제목을 쓰세요. 필터를 해제하면 몇 건인가요?', '제목 두 개와 전체 건수', '공항 픽업 차량 변경과 숙소 늦은 입실 확인입니다. 필터를 지우면 세 건입니다.']
+    ]],
+    ['이동·숙소·현장·조달로 확장하기',[
+      ['구분과 긴급도는 각각 한 값만 골라야 합니다. 어떤 열로 만들고 무엇을 꺼야 하나요?', '열 종류와 선택 설정', '단일 선택 열을 사용하고 복수 선택과 선택지 밖의 직접 입력을 끕니다.'],
+      ['1번과 7번에 필요한 차량의 날짜, 시각, 구간을 적으세요. 마감일과 실제 이동일을 구별하세요.', '공항 차량과 출근 차량을 한 줄씩', '1번은 22일 마감, 23일 20시 김해공항 도착 후 숙소로 이동합니다. 7번은 23일 마감, 24일 7시 숙소 출발 후 현장 동문 집결입니다.'],
+      ['무전기 3대와 조끼 3벌은 무엇이 다른가요? 어느 건을 완료로 표시할지 근거를 쓰세요.', '두 품목의 진행 단계와 증거', '무전기는 충전기 포함 견적이 필요한 접수 건입니다. 조끼는 명세와 실제 3벌을 대조하고 인수해 완료입니다.']
+    ]],
+    ['다시 쓸 보기 세 개 만들기',[
+      ['전체 8건 중 본인이 맡은 미완료 요청 번호를 쓰세요. 어떤 두 상태를 남겼나요?', '요청 번호와 상태', '본인의 미완료는 1·2·6번입니다. 접수와 진행을 남깁니다.'],
+      ['담당자 제한을 풀고 긴급인 미완료만 찾으세요. 번호와 3번이 빠진 이유를 적으세요.', '긴급 미완료 번호와 제외 이유', '1·7번입니다. 3번도 긴급이지만 동문 안내문 수신을 확인해 완료했습니다.'],
+      ['마감일이 12월 23일보다 앞선 미완료 건의 번호를 쓰세요. 오늘 마감인 숙소 건도 포함할까요?', '기한 초과 번호와 오늘 마감의 처리', '1·5번입니다. 2번 숙소 늦은 입실은 23일 마감이어서 이 보기에서는 제외합니다.']
+    ]],
+    ['Teams에서 말할 자리 정하기',[
+      ['한 명에게 숙소 확인을 부탁할 때와 팀 전체에 도착 변경을 알릴 때 각각 어디에 쓸까요?', '채팅 또는 채널과 대상', '한 명에게는 개별 채팅, 팀 구성원 전체에게는 해당 팀의 표준 채널을 사용합니다.'],
+      ['공항 픽업 원글 아래 배차 회신 대기를 남길 때와 무전기 견적을 다룰 때 각각 어떤 글로 쓸까요?', '회신과 새 글 구분', '배차 진행은 기존 공항 픽업 글에 답글로 남깁니다. 무전기 견적은 별도의 새 글로 다룹니다.'],
+      ['팀 10명 중 01·03·05번만 있는 비공개 채널입니다. 04번이 견적 대화를 볼 수 있을까요?', '볼 수 있는 인원과 이유', '비공개 채널 구성원 세 명이 볼 수 있습니다. 04번은 팀 소속이어도 해당 채널 구성원이 아닙니다.']
+    ]],
+    ['채널 탭에서 원본 확인하기',[
+      ['‘업무요청_03’을 탭으로 보려면 새 목록과 기존 목록 중 무엇을 고를까요? 저장 위치도 쓰세요.', '목록 종류와 저장 위치', '교육용 팀 SharePoint 사이트에 저장한 기존 목록을 고릅니다. 개인 ‘내 목록’은 직접 추가할 수 없습니다.'],
+      ['‘숙소’ 검색 결과 두 건을 구분하세요. 대상, 객실 수, 확인할 내용을 한 줄씩 쓰세요.', '23일 도착 인원과 후속 인원', '2번은 이번 기술자 3명의 객실 3개, 22시 이후 입실입니다. 5번은 후속 인원용 객실 1개의 이틀 연장입니다.'],
+      ['SharePoint에는 8건인데 Teams 탭에는 6건입니다. 행을 새로 넣기 전에 무엇을 대조하나요?', '원본과 화면 조건을 순서대로', '같은 사이트와 목록인지 확인하고 보기와 필터를 맞춥니다. 그래도 다르면 새로 고침과 열람 권한을 확인합니다.']
+    ]],
+    ['짝에게 숙소 확인 맡기기',[
+      ['A는 공항 픽업을 계속 맡습니다. B에게 2번 요청만 넘길 한 문장을 쓰세요.', '도착 시각, 객실 수, 질문', '오늘 김해공항 20시 도착 세 분이 22시 이후 객실 3개 모두에 들어갈 수 있는지 확인해 주세요.'],
+      ['B가 문의한 뒤 2개만 가능하다는 답을 받았다고 가정하세요. 상태와 남길 메모를 쓰세요.', '확인한 객실 수와 남은 수', '진행으로 둡니다. 객실 3개 중 2개 가능, 남은 1개와 야간 열쇠 수령 방법 확인 필요라고 기록합니다.'],
+      ['연습이 끝났습니다. 기존 2번의 담당자와 상태를 무엇으로 되돌리나요? 대장에는 몇 건이 남나요?', '원래 담당자, 상태, 건수', '원래 담당자 A와 접수 상태, 원래 입실 확인 메모로 복구합니다. 같은 항목을 편집해 전체 8건입니다.']
+    ]],
+    ['자동화할 일을 세 단계로 나누기',[
+      ['새 요청의 긴급도만 보고 문구를 만듭니다. 시작, 판단, 참일 때 할 일을 순서대로 쓰세요.', '어떤 사건 → 어떤 값 → 어떤 동작', '새 항목 생성 → 긴급도 값이 긴급과 같은지 확인 → 참 안에서 작성으로 문구와 제목을 합칩니다.'],
+      ['8건을 전부 새로 접수한다고 가정하면 몇 건에 문구가 생기나요? 완료된 긴급 건도 포함할까요?', '건수와 근거가 되는 번호', '1·3·7번 세 건입니다. 상태 조건이 없으므로 완료한 3번도 포함합니다. 기존 8건을 소급 처리하지는 않습니다.'],
+      ['기존 공항 항목의 도착 시각을 수정했습니다. 생성만 감지할 때 새 실행 수와 사람이 할 일은?', '실행 수와 별도 확인 사항', '0회입니다. 20시 도착에 맞춘 차량과 22시 이후 입실 가능 여부를 담당자가 별도로 확인합니다.']
+    ]],
+    ['긴급확인_03 두 건 시험하기',[
+      ['긴급도 Id와 긴급도 Value 중 어떤 값을 골라 무슨 글자와 비교할까요? 작성은 어디에 둘까요?', '왼쪽 값, 비교 글자, 작업 위치', '긴급도 Value를 글자 ‘긴급’과 비교합니다. 작성은 참 안에만 둡니다.'],
+      ['시험A 제목은 ‘시험A 공항 픽업 차량 변경’입니다. 고정 문구와 제목을 합친 출력 한 줄을 적으세요.', '세로줄 앞뒤는 한 칸씩', '긴급 확인 | 시험A 공항 픽업 차량 변경'],
+      ['기준 1건에 시험A 긴급과 시험B 일반을 추가했습니다. 목록 건수와 실행, 작성, 전송 횟수를 쓰세요.', '목록 건수 / 실행 횟수 / 작성 횟수 / 전송 건수', '목록 3건, 실행 2회, 작성 1회, 외부 전송 0건입니다. B는 작성만 건너뜁니다.']
+    ]],
+    ['실행 기록을 읽고 인계하기',[
+      ['시험B는 전체 성공, 작성은 건너뜀입니다. 숙소 회신이 없어도 입실 확인을 완료해도 될까요?', '실행 결과와 업무 상태를 따로', '일반이라 작성만 건너뜁니다. 흐름은 성공해도 늦은 입실 가능 여부는 숙소 회신으로 확인해야 합니다.'],
+      ['같은 픽업 제목이 두 번 보입니다. 중복과 연결 실패 401을 각각 어디서부터 확인할까요?', '항목 구분, 연결 점검, 재실행 전 확인', '같은 목록과 ID인지, 이미 성공한 작업이 있는지 봅니다. 401은 연결 계정과 인증 상태부터 확인합니다.'],
+      ['교대자가 확인할 두 역할과 연습 흐름을 끈 뒤 볼 두 가지를 적으세요.', '관리할 사람, 연결, 상태, 남은 실행', '흐름 소유자와 연결 계정을 구분합니다. 내 연습 흐름에서 끄기를 선택하고 꺼짐 상태와 진행 중인 실행을 봅니다.']
+    ]]
+  ]
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag)
+    if (text !== undefined) node.textContent = text
+    if (cls) node.className = cls
+    return node
+  }
+  rows.forEach((r, i) => {
+    const tr = el('tr')
+    const columns = [r.id,r.title,r.category,r.person,r.date.slice(5).replace('-', '/'),r.status,r.urgency,r.memo]
+    columns.forEach((value, pos) => {
+      const td = el('td',value)
+      if (pos === 3) td.dataset.label = '담당'
+      if (pos === 4) td.dataset.label = '마감'
+      tr.append(td)
+    })
+    $('rows').append(tr)
+    const opt = el('option',r.id + ' · ' + r.title)
+    opt.value = i
+    $('choose').append(opt)
+    const brief = el('div')
+    brief.append(el('strong',r.id+'　'+r.title),el('p',notes[i].detail))
+    $('briefs').append(brief)
+  })
+  const fields = []
+  groups.forEach(([id,title,intro],part) => {
+    const page = el('section',undefined,'sheet')
+    page.id = id
+    page.setAttribute('aria-labelledby',id+'Heading')
+    const top = el('div',undefined,'sectionTitle')
+    const name = el('h2',title)
+    name.id = id+'Heading'
+    top.append(name,el('span',(part*3+1)+'~'+(part*3+3)+'회차　·　'+(part+1)+' / 3'))
+    page.append(el('p','바다 07　/　코엔스 Microsoft 365 실습지','partNumber'),top,el('p',intro,'context'))
+    lessons.slice(part*3,part*3+3).forEach(([topic,qs],index) => {
+      const n = part*3+index+1
+      const section = el('section',undefined,'session')
+      section.id = 's'+n
+      const h = el('h3')
+      h.append(el('b',n+'회차'),document.createTextNode(topic))
+      const questions = el('ol')
+      const key = el('div',undefined,'keyBlock')
+      const answers = el('ol')
+      qs.forEach(([question,hint,example],j) => {
+        const line = el('li')
+        const label = el('label',question)
+        const field = el('textarea')
+        field.id = 'q'+n+'-'+(j+1)
+        field.autocomplete = 'off'
+        field.spellcheck = false
+        field.maxLength = 110
+        field.rows = 2
+        field.placeholder = hint
+        label.htmlFor = field.id
+        const paper = el('div','','paperAnswer')
+        fields.push({field,paper})
+        line.append(label,field,paper)
+        questions.append(line)
+        answers.append(el('li',example))
+      })
+      key.append(el('h3',n+'회차'),answers)
+      $('key').append(key)
+      section.append(h,questions)
+      page.append(section)
+    })
+    const foot = el('div',undefined,'sheetFoot')
+    const back = el('a','요청 8건 ↑')
+    back.href = '#references'
+    foot.append(el('span','가상 사례 · 고객 정보 없이 연습합니다. 실제 발송, 예약, 발주는 하지 않습니다.'),back)
+    page.append(foot)
+    $('work').append(page)
+  })
+  function readCase() {
+    const i = Number($('choose').value)
+    const n = notes[i]
+    const head = el('div',undefined,'caseHead')
+    head.append(el('strong',n.from),el('span',n.received))
+    const more = el('dl')
+    const details = [['현재 상황',n.detail]]
+    if (!$('solutions').hidden) details.push(['응답 예시',n.next],['완료 근거',n.proof],['주의할 점',n.risk])
+    for (const [k,v] of details) {
+      const item = el('div')
+      item.append(el('dt',k),el('dd',v))
+      more.append(item)
+    }
+    $('caseInfo').replaceChildren(head,el('p',n.message,'caseText'),more)
+    if ($('solutions').hidden) $('caseInfo').append(el('p','예시 답안을 열면 이 요청의 응답 예시와 완료 근거도 함께 볼 수 있습니다.','tip'))
+  }
+  function count() {
+    let done = 0
+    for (const {field,paper} of fields) {
+      const answer = field.value.trim()
+      field.classList.toggle('filled',!!answer)
+      paper.textContent = answer
+      if (answer) done++
+    }
+    $('count').textContent = done+' / '+fields.length+'문항 작성'
+    $('progress').value = done
+  }
+  function pages() {
+    $('references').classList.toggle('included',$('paperCases').checked)
+    $('pages').textContent = '실습지 3쪽'+($('paperCases').checked?' + 요청 자료 1쪽':'')+($('solutions').hidden?'':' + 예시 답안 1쪽')
+  }
+  function toggleKey() {
+    const show = $('solutions').hidden
+    $('solutions').hidden = $('answerJump').hidden = !show
+    for (const id of ['reveal','bottomKey']) {
+      $(id).setAttribute('aria-expanded',String(show))
+      $(id).textContent = show ? '예시 답안 숨기기' : '예시 답안 보기'
+    }
+    readCase()
+    pages()
+    if (show) $('answerTitle').focus()
+  }
+  $('work').addEventListener('input',count)
+  $('choose').addEventListener('change',readCase)
+  $('paperCases').addEventListener('change',pages)
+  $('reveal').addEventListener('click',toggleKey)
+  $('bottomKey').addEventListener('click',toggleKey)
+  $('print').addEventListener('click',() => window.print())
+  window.addEventListener('beforeprint',() => { count(); pages() })
+  count()
+  pages()
+  readCase()
+  if (/^#s[1-9]$/.test(location.hash)) {
+    const anchor = location.hash
+    document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (location.hash === anchor) $(anchor.slice(1))?.scrollIntoView({block:'start'})
+    }))
+  }
+})()
+</script>
+</body>
+</html>

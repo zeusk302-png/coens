@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" fill="none">
+<title>해질녘 부산을 향하는 항공기와 항구</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="450" rx="0"/></clipPath>
+ <linearGradient id="sky" x2=".18" y2="1"><stop stop-color="#95c7dd"/><stop offset=".63" stop-color="#ffecd1"/><stop offset="1" stop-color="#ffd099"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#46afac"/><stop offset="1" stop-color="#076d80"/></linearGradient>
+ <pattern id="lit" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 2h6v5H2z" fill="#fbe8be" opacity=".82"/></pattern>
+ <pattern id="stripe" width="7" height="18" patternUnits="userSpaceOnUse"><path stroke="#163a52" stroke-width="2" d="M2 2v14" opacity=".24"/></pattern>
+ <g id="crane"><path d="M0 4l-21 95h13L9 35l19 64h13L10 4zM-32 5h139v6H-32zM-18 64h47v5h-47z" fill="currentColor"/><path d="M-5 8L-1-27h8l3 35M4-22l85 29M-29 7L4-24m58 33v48m4-48v48" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M-21 13h25v12h-25zM56 55h16v5H56z"/></g>
+ <g id="box"><path fill="currentColor" d="M0 0h56v19H0z"/><path fill="url(#stripe)" d="M0 0h56v19H0z"/><path d="M1 1h54" stroke="#fff" opacity=".35"/></g>
+ <g id="ship"><path fill="#0b374a" d="M-6 1h275l-26 30H18L2 19z"/><path fill="#ed7958" d="M12 23h239l-8 9H18z"/><path fill="#fbf9e9" d="M12 0v-45h45V0zM7-42h55v-10H7z"/><path d="M13-47h42" stroke="#004761" stroke-width="4" stroke-dasharray="5 3"/><path d="M21-53v-17m-8 9h15m14 8v-7" stroke="#193d49" stroke-width="2"/><path d="M18-32h11m-11 8h10m-10 8h10" stroke="#33788b" stroke-width="4"/><use href="#box" x="60" y="-19" color="#f59c53"/><use href="#box" x="118" y="-19" color="#7abcaa"/><use href="#box" x="176" y="-19" color="#f4e3c2"/><use href="#box" x="60" y="-39" color="#2990a0"/><use href="#box" x="118" y="-39" color="#fce19d"/><use href="#box" x="176" y="-39" color="#e76044"/><use href="#box" x="118" y="-59" color="#b4473b"/></g>
+ <g id="plane"><path fill="#fcfcf1" stroke="#14516b" stroke-linejoin="round" stroke-width="2.4" d="M-75-6l-15-23 7-1 29 20h37l-35-51h15L16-9l48 3q33 6 9 14H18l-56 48h-15l36-49-53-4-18 12h-8l10-17z"/><path d="M40-3h17m-103-3H0" stroke="#065473" stroke-width="4" stroke-dasharray="3 4"/><path d="M-76-9l-9-17 27 17zm48-48-15 1-6-4h12zm-17 105-6 6h13l7-6z" fill="#ef643d"/></g>
+</defs>
+<g clip-path="url(#edge)">
+ <path fill="url(#sky)" d="M0 0h760v450H0z"/>
+ <circle cx="519" cy="153" r="90" fill="#fff5cf"/><circle cx="519" cy="153" r="102" stroke="#fff" opacity=".48"/>
+ <path d="M23 106h115m-88-8h126M605 48h63m-95 9h130M401 182h124M5 173h85" stroke="#fffdf5" stroke-width="5" stroke-linecap="round" opacity=".76"/>
+ <path d="M0 247l59-46 29 1 76-64 46-18 45 16 31 32 37-7 56 43 31-8 49 18 120-38 51-56 36-12 76 73 48-8v133H0z" fill="#8caeba"/>
+ <path d="M0 234l81-61 42 32 37-16 80 55 84-47 64 30 76-13 34 11 34 1 119-62 21 7 88-35v145H0z" fill="#558798"/>
+ <g fill="#32677c"><path d="M0 270v-77h20v77m7 0v-55h45v55m8 0v-40h29v40m7 0v-53h36v53m6 0v-71h18v71m5 0v-48h36v48m6 0v-29h55v29m23 0v-37h50v37m4 0v-25h33v25m155 0v-46h32v46m4 0v-33h43v33m18 0v-60h42v60"/></g>
+ <path fill="url(#sea)" d="M0 265h760v185H0z"/>
+ <g stroke-linecap="round"><path d="M457 273h99m-85 5h63m-68 11h70m-47 8h68m-91 14h49m-41 12h47m-22 18h38m-48 11h54" stroke="#f4deba" stroke-width="4" opacity=".67"/>
+ <path d="M223 313h80m23-27h88m-21 53h77m-81 25h41m91 9h141m-168 30h60m84-90h90m-36 27h59M22 391h80m47 42h152m21-13h51m-235-98h59m370 71h67" stroke="#a1ddce" stroke-width="3.5" opacity=".79"/></g>
+ <g stroke="#f7e6cd"><path d="M113 252h517" stroke-width="7"/><path d="M227 267l7-99h9l6 99m104 0 5-99h10l7 99" stroke-width="5"/><path d="M156 248q65-2 82-78 55 149 125 0 23 74 93 78" stroke-width="2.6"/><path d="M189 248v-6m14 6v-13m11 13v-21m10 21v-37m31 37v-38m11 38v-25m10 25v-15m12 15v-8m17 8v-8m13 8v-12m11 12v-21m12 21v-35m46 35v-33m12 33v-18m13 18v-12m14 12v-7" stroke-width="1.8"/></g>
+ <path d="M0 304h158v10H0zm525-31h235v20H567z" fill="#153e57"/>
+ <use href="#crane" color="#103f59" transform="translate(718 130) scale(-1.5 1.5)"/>
+ <use href="#crane" color="#ac513b" transform="translate(615 181) scale(-.95 .95)"/>
+ <use href="#box" x="644" y="253" color="#f9cf79"/><use href="#box" x="703" y="253" color="#f47753"/><use href="#box" x="702" y="233" color="#167787"/>
+ <path d="M0 300V134h44v166m9 0V166h63v134z" fill="#183f54"/><path d="M0 285V144h34v141m28 0V176h45v109z" fill="url(#lit)"/><path d="M116 241h36v60h-36z" fill="#e49263"/>
+ <use href="#ship" transform="translate(174 350) scale(.88)"/>
+ <path d="M101 378h290m-340 7h126m50 9h88" stroke="#b6e9d8" stroke-width="3" stroke-linecap="round"/>
+ <path d="M530 450l152-84h82v85z" fill="#123b51"/><use href="#box" x="693" y="343" color="#f0884c" transform="translate(0 2)"/>
+ <path d="M-23 76Q98-9 234 52q124 52 195 27" stroke="white" stroke-width="3.5" stroke-dasharray="7 9" stroke-linecap="round"/>
+ <g transform="translate(420 78) rotate(12) scale(.91)"><use href="#plane"/></g>
+</g></svg>

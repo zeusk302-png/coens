@@ -1,0 +1,82 @@
+.teamslab {
+  --tl-violet:#5148a7;
+  --tl-ink:#122e43;
+  --tl-line:#d5dfe8;
+  --tl-tint:#f0effc;
+  color:var(--tl-ink);
+  font:inherit;
+  font-size:1rem;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.teamslab *, .teamslab *::before, .teamslab *::after { box-sizing:border-box }
+.teamslab .tl-top,.teamslab .tl-listhead,.teamslab .tl-actions,.teamslab .tl-link,.teamslab .tl-tabs {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.55rem;
+}
+.teamslab .tl-top,.teamslab .tl-listhead { justify-content:space-between }
+.teamslab .tl-top { margin:0 0 1rem }
+.teamslab .tl-top span,.teamslab .tl-actions span { color:#006c61; font-size:.91em; font-weight:700 }
+.teamslab .tl-top h3 { color:var(--tl-ink); font:inherit; font-weight:800; font-size:1.4em; margin:0 }
+.teamslab p { color:#42596c; line-height:1.65; margin:.35rem 0 .75rem }
+.teamslab p:last-child { margin-bottom:0 }
+.teamslab button {
+  appearance:none; min-height:44px; width:auto; max-width:100%; margin:0;
+  padding:.5em .95em; border:1px solid #bdcbd7; background:white; color:var(--tl-ink);
+  box-shadow:none; border-radius:8px; font:inherit; font-weight:650; line-height:1.45;
+  white-space:normal; word-break:keep-all; overflow-wrap:anywhere; cursor:pointer;
+}
+.teamslab button:hover { color:#363283; background:#f7f6ff; border-color:var(--tl-violet) }
+.teamslab button[aria-pressed="true"] { color:#383083; background:var(--tl-tint); border-color:var(--tl-violet); box-shadow:inset 0 0 0 1px var(--tl-violet) }
+.teamslab button.tl-next { color:white; background:#006c61; border-color:#006c61 }
+.teamslab button.tl-next:hover { color:white; background:#004f48 }
+.teamslab :focus-visible { outline:3px solid #225fc0; outline-offset:3px }
+.teamslab .tl-task { display:flex; align-items:flex-start; gap:.85rem; margin:0 0 1rem; padding:1rem; background:#eef5f9; border-radius:10px }
+.teamslab .tl-task b { flex-shrink:0; color:#006c61; font-variant-numeric:tabular-nums }
+.teamslab .tl-task strong { font-size:1.07em }
+.teamslab .tl-label { font-weight:750; color:var(--tl-ink) }
+.teamslab .tl-actions { margin:.75rem 0 }
+.teamslab .tl-actions:last-child { margin-bottom:0 }
+.teamslab .tl-split,.teamslab .tl-list,.teamslab .tl-recap { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+.teamslab .tl-split { grid-template-columns:minmax(145px, 26%) minmax(0,1fr) }
+.teamslab .tl-recap > div { padding:.85rem; background:#f3f7fa; border-radius:8px }
+.teamslab .tl-options { display:grid; gap:.5rem }
+.teamslab .tl-options button,.teamslab .tl-rows button { text-align:left; width:100% }
+.teamslab .tl-box { min-width:0; border:1px solid var(--tl-line); border-radius:12px; padding:1rem; background:#fff }
+.teamslab .tl-people { display:grid; grid-template-columns:repeat(auto-fit,minmax(58px,1fr)); gap:.45rem; margin:1rem 0 }
+.teamslab .tl-people span { padding:.55em 0; background:#f0f4f8; color:#53677a; border-radius:.5rem; font-variant-numeric:tabular-nums; text-align:center; font-weight:700 }
+.teamslab .tl-people span:last-child { border:1px dashed #8494ac }
+.teamslab .tl-people .tl-here { background:var(--tl-violet); color:#fff }
+.teamslab .tl-path { color:#475f72; font-size:.95em; font-weight:650; margin-bottom:.8rem }
+.teamslab .tl-tabs { border-bottom:1px solid var(--tl-line); margin-bottom:1rem; gap:.3rem }
+.teamslab .tl-tabs button { border:0; border-bottom:3px solid transparent; border-radius:5px 5px 0 0; padding:.45rem .75rem }
+.teamslab .tl-tabs button[aria-pressed="true"] { border-color:var(--tl-violet); box-shadow:none }
+.teamslab .tl-link { padding:.5rem; border:1px solid var(--tl-line); border-radius:9px }
+.teamslab .tl-link span { color:#405767; flex:1 1 150px; padding-left:.4rem }
+.teamslab .tl-listhead span { color:#516a7c; font-size:.9em }
+.teamslab .tl-rows { display:grid; gap:2px; margin-top:.5rem }
+.teamslab .tl-rows button { padding:.42em .7em; border-color:transparent; border-bottom-color:var(--tl-line); border-radius:3px }
+.teamslab .tl-rows button:hover { border-color:var(--tl-violet) }
+.teamslab .tl-item { padding:1rem; border-radius:9px; margin:0 0 .9rem; background:#f4f6fb }
+.teamslab .tl-item strong { color:#312e78; font-size:1.1em }
+.teamslab .tl-item dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.6rem 1rem; padding:.85rem 0 0; margin:.5rem 0 0; border-top:1px solid var(--tl-line) }
+.teamslab .tl-item dt { color:#486072; font-weight:500 }
+.teamslab .tl-item dd { margin:0; font-weight:700 }
+.teamslab .tl-edit { padding-left:1rem; border-left:1px solid var(--tl-line) }
+.teamslab .tl-edit .tl-options { margin:.65rem 0 1rem }
+.teamslab .tl-feedback:not(:empty) { margin-bottom:.8rem; padding:.7rem 1rem; border-radius:8px; font-weight:650 }
+.teamslab .tl-try { color:#81420a; background:#fff4df }
+.teamslab .tl-good { color:#005649; background:#e3f6f1 }
+@container (max-width:610px) {
+  .teamslab .tl-split,.teamslab .tl-list,.teamslab .tl-recap { grid-template-columns:minmax(0,1fr) }
+  .teamslab .tl-split .tl-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .teamslab .tl-options button { padding:.55em .65em }
+  .teamslab .tl-edit { border-left:0; border-top:1px solid var(--tl-line); padding:1rem 0 0 }
+  .teamslab .tl-editing .tl-edit { order:-1; padding:0; border-top:0 }
+  .teamslab .tl-box,.teamslab .tl-task { padding:.75rem }
+  .teamslab .tl-tabs button { padding:.4rem .5rem }
+  .teamslab .tl-rows { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem }
+  .teamslab .tl-rows button { font-size:.94em; padding:.5em }
+  .teamslab .tl-task { gap:.6rem }
+}

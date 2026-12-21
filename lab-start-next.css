@@ -1,0 +1,78 @@
+.startlab {
+  --sl-ink:#122e43;
+  --sl-green:#006c61;
+  --sl-line:#cedcde;
+  color:var(--sl-ink);
+  container-type:inline-size;
+  font:inherit;
+  line-height:1.54;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.startlab *, .startlab *::before, .startlab *::after { box-sizing:border-box }
+.startlab :is(h3,h4,p) { font:inherit; color:inherit; margin:0 }
+.startlab h3 { font-size:1.22em; font-weight:800; line-height:1.35 }
+.startlab h4 { font-size:1.1em; font-weight:760; line-height:1.42 }
+.startlab button, .startlab .sl-options label {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  background:#fff; color:var(--sl-ink); border:1px solid #abc2c9; border-radius:8px;
+  margin:0; padding:.48em .85em; min-height:44px; max-width:100%; width:auto;
+  font:inherit; font-weight:650; line-height:1.35; letter-spacing:inherit; cursor:pointer;
+  white-space:normal; overflow-wrap:anywhere; word-break:keep-all; box-shadow:none;
+}
+.startlab button:hover, .startlab .sl-options label:hover { background:#f0f8f6; border-color:var(--sl-green) }
+.startlab :is(button,input):focus-visible { outline:3px solid #ad5600; outline-offset:2px }
+.startlab button[aria-pressed=true],.startlab .sl-options label:has(input:checked) {
+  color:#004e47; background:#e2f5ef; border-color:var(--sl-green); box-shadow:inset 0 0 0 1px var(--sl-green);
+}
+.startlab button[aria-pressed=true]::before { content:'✓'; font-weight:850 }
+.startlab button.sl-primary { color:#fff; border-color:var(--sl-green); background:var(--sl-green) }
+.startlab button.sl-primary:hover { background:#00554e }
+.startlab button.sl-link { color:#075796; padding:5px 6px; background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:3px; text-align:left; justify-content:flex-start }
+.startlab button.sl-link:hover { color:#083e6a; background:#e9f4fe }
+.startlab input[type=checkbox] { width:20px; height:20px; flex-shrink:0; accent-color:var(--sl-green); margin:0; cursor:pointer }
+.startlab .sl-line,.startlab .sl-actions,.startlab .sl-options,.startlab .sl-value,.startlab .sl-group { display:flex; gap:8px 12px; flex-wrap:wrap; align-items:center }
+.startlab .sl-line>*:first-child { margin-right:auto }
+.startlab .sl-line>b:first-child { font-size:1.1em }
+.startlab .sl-count { font-weight:750; color:var(--sl-green); font-variant-numeric:tabular-nums }
+.startlab .sl-note { color:#526975; font-size:.9em; margin:4px 0 12px }
+.startlab .sl-task { border-left:4px solid var(--sl-green); background:#edf7f5; padding:12px 16px; border-radius:0 8px 8px 0; scroll-margin:16px }
+.startlab .sl-task p { margin:.32em 0 }
+.startlab .sl-task strong { color:#00584f; display:block; font-size:1.04em; font-weight:760 }
+.startlab .sl-task:focus { outline:none }
+.startlab .sl-msg:not(:empty) { font-weight:650; margin-top:.7rem; color:#005349; padding:.48em .8em; background:#eaf5ed; border-radius:7px }
+.startlab .sl-msg.sl-warning { color:#7e3f00; background:#fff3dd }
+.startlab .sl-ledger, .startlab .sl-editor {
+  border:1px solid var(--sl-line); border-radius:12px; margin-top:12px; background:#fff; padding:16px;
+}
+.startlab .sl-editor { border-top:3px solid #4e8791 }
+.startlab .sl-editor p { color:#405968 }
+.startlab .sl-editor > * + *, .startlab .sl-ledger > * + * { margin-top:12px }
+.startlab .sl-group > b, .startlab .sl-value > b { min-width:7em }
+.startlab .sl-value > b,.startlab .sl-group > b { color:#425b6e }
+.startlab .sl-options { flex:1 1 320px; gap:7px }
+.startlab .sl-editor .sl-actions { padding-top:12px; border-top:1px solid var(--sl-line) }
+.startlab table { width:100%; border-collapse:collapse; table-layout:auto; margin-bottom:0; font:inherit; line-height:1.45 }
+.startlab th, .startlab td { padding:9px 10px; color:var(--sl-ink); border:0; border-bottom:1px solid #dbe5e9; text-align:left; font:inherit; vertical-align:middle; white-space:normal }
+.startlab th { font-weight:700; background:#f1f6f9; color:#3b5262 }
+.startlab th:has(.sl-link), .startlab td:has(.sl-link) { padding:2px 3px }
+.startlab td:first-child { font-weight:680 }
+.startlab .sl-pill { display:inline-block; font-size:.92em; font-weight:750; padding:.18em .72em; border-radius:50px; white-space:nowrap }
+.startlab .sl-s0 { color:#184e7d; background:#e0f0ff }
+.startlab .sl-s1 { color:#754100; background:#fff0c6 }
+.startlab .sl-s2 { color:#00604a; background:#d9f4e7 }
+@container (max-width:610px) {
+  .startlab .sl-editor,.startlab .sl-ledger { padding:11px }
+  .startlab .sl-task { padding:10px 12px }
+  .startlab .sl-line, .startlab .sl-actions, .startlab .sl-group, .startlab .sl-value { gap:7px }
+  .startlab .sl-group > b, .startlab .sl-value > b { min-width:0 }
+  .startlab .sl-group > b { width:100% }
+  .startlab button, .startlab .sl-options label { padding:.44em .65em }
+  .startlab .sl-options input[type=checkbox] { width:17px; height:17px }
+  .startlab table, .startlab tbody, .startlab thead { display:block; width:100% }
+  .startlab tr { display:flex; flex-wrap:wrap; align-items:center; gap:6px 11px; border-bottom:1px solid #dbe5e9; padding:8px 0 }
+  .startlab thead tr { background:#f1f6f9; padding:5px 7px }
+  .startlab th, .startlab td, .startlab th:has(.sl-link), .startlab td:has(.sl-link) { border:0; padding:0; font-size:.95em }
+  .startlab td:first-child { width:100%; font-size:1em }
+  .startlab td:nth-child(n+3)::before { content:attr(data-label) ' '; color:#506978; font-size:.85em }
+}

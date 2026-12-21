@@ -403,7 +403,8 @@ function joinPart(stage){
 function classroomClick(b,d){
  if(d.walk){
   panel.close();
-  window.openScreenWalk(Number(d.walk),lesson.route===2&&['8','11'].includes(d.walk));
+  const walk = lesson.route===2 && d.walk==='1' ? 8 : Number(d.walk);
+  window.openScreenWalk(walk,lesson.route===2 && [8,11].includes(walk));
  }else if('bridge' in d){
   panel.close();
   window.openBridge(lab,lesson.route);

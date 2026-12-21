@@ -3,189 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>업무요청대장 만들기 · 1회차 | 코엔스 Microsoft 365</title>
-<meta name="description" content="Microsoft 365 앱을 비교하고 가상 요청 세 건을 직접 등록하고 수정하며 Microsoft Lists의 작동 원리를 익히는 코엔스 첫 수업입니다.">
-<meta name="theme-color" content="#073e3f">
-<link rel="icon" href="assets/projector.webp" type="image/webp">
-<link rel="stylesheet" href="symbols.css">
-<link rel="stylesheet" href="course.css">
-<link rel="stylesheet" href="ecosystem.css">
-<link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="atlas.css">
-<link rel="stylesheet" href="screenwalk.css">
-<link rel="stylesheet" href="facilities.css">
-<link rel="stylesheet" href="shelf.css">
-<script defer src="session.js"></script>
-<script defer src="assets/vendor/three.min.js"></script>
-<script defer src="references.js"></script>
-<script defer src="guide-teams.js"></script>
-<script defer src="guide-lists.js"></script>
-<script defer src="guide-automate.js"></script>
-<script defer src="guide-apps.js"></script>
-<script defer src="atlas.js"></script>
-<script defer src="course-data.js"></script>
-<script defer src="explore.js"></script>
-<script defer src="ecosystem.js"></script>
-<script defer src="lab.js"></script>
-<script defer src="screenwalk.js"></script>
-<script defer src="shelf.js"></script>
-<script defer src="facilities.js"></script>
-<script defer src="course.js"></script>
+<title>바다 07 · 코엔스 Microsoft 365 실습실</title>
+<meta name="description" content="해외 기술진의 입국부터 현장 지원까지, 여덟 가지 가상 업무로 배우는 코엔스 Microsoft Lists·Teams·Power Automate 9회 과정">
+<meta name="theme-color" content="#0b3746">
+<link rel="icon" href="assets/port.svg">
+<script>if(location.hash.startsWith('#/lesson/1')||new URLSearchParams(location.search).has('guide'))location.replace('basics.html'+location.search+location.hash)</script>
+<link rel="stylesheet" href="classroom.css">
+<link rel="stylesheet" href="lab-start-next.css">
+<link rel="stylesheet" href="lab-lists-next.css">
+<link rel="stylesheet" href="lab-teams-next.css">
+<link rel="stylesheet" href="lab-flow-next.css">
+<script defer src="case-rows.js"></script>
+<script defer src="case-notes.js"></script>
+<script defer src="followups.js"></script>
+<script defer src="lessons-start.js"></script>
+<script defer src="lessons-lists.js"></script>
+<script defer src="lessons-teams.js"></script>
+<script defer src="lessons-flow.js"></script>
+<script defer src="lab-start-next.js"></script>
+<script defer src="lab-lists-next.js"></script>
+<script defer src="lab-teams-next.js"></script>
+<script defer src="lab-flow-next.js"></script>
+<script defer src="photos.js"></script>
+<script defer src="classroom.js"></script>
 </head>
 <body>
-<a class="skip" href="#/lesson/1/start">첫 활동으로 바로 가기</a>
-<header id="mast">
-  <div class="bar">
-    <button id="menu" class="plain mini" aria-label="수업 목차 열기" aria-expanded="false" aria-controls="toc"><i data-icon="menu"></i></button>
-    <a class="brand" href="#/lesson/1/home"><i data-icon="book-open-check"></i>코엔스 <span>M365</span></a>
-    <nav class="mastnav" aria-label="과정 메뉴">
-      <button class="now" id="agendaToggle" data-popup="agenda"><span>120분 수업</span><i data-icon="chevron-down"></i></button>
-      <button class="walkbar" data-walk="1">화면 따라가기</button>
-      <button data-guide="lists"><i data-icon="library-big"></i>앱별 기능<span>과 한계</span></button>
-      <button data-popup="resources"><i data-icon="files"></i>실습 자료</button>
-    </nav>
-    <div class="tools">
-      <button class="plain" id="leaveClass" data-popup="endSession" hidden>수업 종료</button>
-      <button id="large" aria-label="크게 보기" aria-pressed="false" title="본문 글자 확대"><i data-icon="monitor-up"></i><span>크게 보기</span></button>
-      <button class="mini" id="full" aria-label="전체 화면" title="전체 화면"><i data-icon="expand"></i></button>
-    </div>
-  </div>
-</header>
-<noscript>실습에는 자바스크립트가 필요합니다. <a href="files/lesson-01.pdf">실습지 PDF 열기</a></noscript>
-<div class="shell">
-  <div id="veil" hidden></div>
-  <aside id="toc" aria-label="오늘의 수업">
-    <div class="tocbody">
-      <div class="sidehead"><h2>오늘의 수업</h2><button data-popup="calendar" class="plain">전체 과정<i data-icon="chevron-down"></i></button><button id="closeNav" class="mini plain" aria-label="목차 닫기">×</button></div>
-      <nav id="steps" aria-label="수업 목차"></nav>
-      <button class="resourceBtn plain" data-popup="agenda"><i data-icon="clock-3"></i>120분 시간표</button>
-      <button class="resourceBtn plain" data-walk="1"><i data-icon="monitor-up"></i>화면 따라가기 15단계</button>
-      <button class="resourceBtn plain" data-popup="trouble"><i data-icon="search"></i>실습이 막혔을 때</button>
-      <div class="meterbox"><div><b>학습 확인</b><span id="ratio"></span></div><progress id="meter" max="5" value="0" aria-label="활동 완료"></progress><p id="saveinfo"></p>
-        <button id="checklist" class="plain" data-popup="progress">확인 내역 보기<i data-icon="arrow-right"></i></button>
-      </div>
-      <button class="resourceBtn plain" data-popup="resources"><i data-icon="qr-code"></i>접속 QR과 실습지</button>
-      <button class="resourceBtn plain" data-popup="rest"><i data-icon="coffee"></i>10분 휴식</button>
-    </div>
-  </aside>
-  <main id="content">
-    <div id="home" tabindex="-1">
-      <div class="hero">
-        <img src="assets/projector.webp" alt="요청서 더미를 닮은 회의실 프로젝터" width="1122" height="1402" fetchpriority="high">
-        <div class="herotext">
-
-          <h1>Microsoft 365로<br>업무요청대장 만들기</h1>
-          <p class="goal">첫 요청을 기록하고, 남은 일을 찾아 <br>다음 담당자에게 설명해 보세요.</p>
-          <p class="meta"><strong>1회차</strong><span><i data-icon="calendar-days"></i>2026. 12. 23. (수)</span><span><i data-icon="clock-3"></i>120분</span></p>
-          <div class="row"><a class="begin" id="begin" href="#/lesson/1/start">혼자 공부하기<i data-icon="arrow-right"></i></a><button id="launch" data-popup="newSession">새 수업 시작</button></div>
-        </div>
-      </div>
-      <div class="toolstrip">
-        <button class="plain" data-popup="prep"><i data-icon="clipboard-list"></i>시작 전 준비</button>
-        <button class="plain" data-popup="agenda"><i data-icon="clock-3"></i>오늘의 순서</button>
-        <button class="plain" data-popup="resources"><i data-icon="qr-code"></i>접속 QR · 실습지</button>
-        <a class="plain" id="restart" hidden href="#/lesson/1/start">첫 질문으로</a>
-      </div>
-    </div>
-    <section class="unit" id="start" tabindex="-1">
-      <p class="eyebrow">01 <span>요청 읽기</span><time>0~10분</time></p>
-      <h2>“어제까지 부탁한 프로젝터 점검, 어디까지 됐나요?”</h2>
-      <p class="intro">오늘은 12월 23일입니다. 평소라면 메일, 대화, 공유 파일 중 어디부터 찾으시겠어요? 아래 완성본에서 한 건을 먼저 읽어 봅시다.</p>
-      <div class="preview">
-        <div class="examplehead"><b><i data-icon="clipboard-list"></i>업무요청대장</b><small>완성 예시 · 3건</small></div>
-        <div id="sample"></div>
-        <div id="sampleanswer" aria-live="polite"></div>
-      </div>
-      <p class="mission">먼저 완성 예시를 읽습니다. 잠시 뒤에는 처음 접수한 시점으로 돌아가 내 대장에 세 건을 등록합니다. 남은 일을 제목으로 설명한 뒤 복습용 사본을 바꾸고, 원래 세 건을 다시 찾아보세요.</p>
-      <div id="casecheck"></div>
-      <h3>오늘 사용할 실습 환경을 고르세요</h3>
-      <p>이 웹페이지에서 연습하거나 별도 창에 회사의 교육용 사이트를 열어 두세요. 개인용 Office 구독만 있다면 가상 대장으로 전 과정을 연습할 수 있습니다.</p>
-      <div id="paths" class="routepick" role="group" aria-label="실습 환경"></div>
-      <p id="pathInfo" class="asideNote" aria-live="polite"></p>
-      <div class="actionrow"><button class="plain" data-popup="prep">계정과 권한 먼저 확인하기</button><button class="plain" data-walk="1">회사 계정으로 시작하는 화면 보기</button></div>
-      <p class="smallprint">실제 업무 내용이나 계정 정보는 이 페이지에 입력하지 마세요. 수업에는 가상 요청만 사용합니다.</p>
-      <a class="jump" href="#/lesson/1/apps">업무에 맞는 앱 고르기<i data-icon="arrow-right"></i></a>
-    </section>
-    <section class="unit" id="apps" tabindex="-1">
-      <p class="eyebrow">02 <span>Microsoft 365 생태계</span><time>10~25분</time></p>
-      <h2>같은 요청도 하는 일에 따라 앱이 달라집니다</h2>
-      <p class="intro">프로젝터가 계속 꺼집니다. 대화를 나누고, 자료를 찾고, 처리 상태를 남기려면 어떤 앱이 필요할까요?</p>
-      <div id="ecosystem"></div>
-      <a class="jump" href="#/lesson/1/structure">요청서를 한 표에 모으기<i data-icon="arrow-right"></i></a>
-    </section>
-    <section class="unit" id="structure" tabindex="-1">
-      <p class="eyebrow">03 <span>Lists 작동 원리</span><time>25~35분</time></p>
-      <h2>요청서 한 장이 목록의 한 행이 됩니다</h2>
-      <p class="intro">요청서를 표로 모아 보세요. 제목을 가로로 따라가면 한 건의 내용이, 상태를 세로로 읽으면 전체 진행 상황이 보입니다.</p>
-      <div class="modelbox">
-        <div class="modelnav" id="models" role="group" aria-label="예시 구조 바꾸기"></div>
-        <div id="stage" class="modelSurface" aria-hidden="true"></div>
-        <div id="alternate"></div>
-        <div class="modelsteps"><p id="modeltext" aria-live="polite"></p><button class="primary" id="modelnext"></button></div>
-      </div>
-      <details class="help"><summary>목록, 항목, 열, 양식, 보기를 구분해 볼까요?</summary><dl class="dictionary">
-        <dt>목록</dt><dd>요청을 모은 대장 전체입니다. 어떤 값을 기록할지 정한 열과 실제 항목을 함께 보관합니다.</dd>
-        <dt>항목</dt><dd>‘회의실 프로젝터 점검’ 한 건입니다. 새 항목을 저장하면 행이 하나 늘어납니다.</dd>
-        <dt>열</dt><dd>모든 요청에 공통으로 묻는 질문입니다. 상태는 선택지에서, 마감일은 달력에서 값을 고르게 합니다.</dd>
-        <dt>양식</dt><dd>한 건을 열어 입력하거나 수정하는 화면입니다. 기존 항목의 상태를 바꿔도 요청 수는 그대로입니다.</dd>
-        <dt>보기</dt><dd>같은 목록에서 표시할 열, 순서, 필터 조건을 정합니다. 보기에 감춘 내용도 원본에 남습니다.</dd>
-      </dl></details>
-      <div id="predict" class="question"></div>
-      <div id="fielddesign"></div>
-      <a class="jump" href="#/lesson/1/lab">내 대장 만들기<i data-icon="arrow-right"></i></a>
-    </section>
-    <section class="unit" id="lab" tabindex="-1">
-      <p class="eyebrow">04 <span>Microsoft Lists 실습</span><time>35~110분 · 휴식 포함</time></p>
-      <h2>내 대장에 요청을 기록하고 남은 일 찾기</h2>
-      <p class="intro">이제 처음 접수한 시점으로 돌아갑니다. 완성본은 그대로 두고 내 번호로 빈 대장을 만드세요. 제목과 상태를 먼저 기록하고 담당자와 마감일은 나중에 추가합니다.</p>
-      <div class="modebar"><div id="modes" class="routepick" role="group" aria-label="실습 방법 선택"></div><button class="plain" data-popup="rest"><i data-icon="coffee"></i>10분 휴식</button></div>
-      <div id="pathTitle"></div>
-      <div class="actionrow quick">
-        <button data-walk="1" id="currentWalk" class="plain">메뉴 따라가기</button>
-        <button data-popup="trouble" class="plain">막힌 문제 찾기</button>
-        <button data-popup="join" class="plain">중간부터 합류</button>
-        <button data-popup="compare" class="plain">가상과 실제 차이</button>
-      </div>
-      <div id="workbench"></div>
-      <div id="labReturn"></div>
-      <div id="manual">
-        <p class="smallprint" id="manualNote">각 단계에서 같은 요청으로 메뉴를 따라갑니다. ‘학습용 재현’은 연습용 화면입니다. 조직별로 달라지는 화면은 공식 예시와 비교하세요.</p>
-        <div class="guidehead"><h3 id="manualTitle">실제 Lists 화면 따라가기</h3><button class="plain" data-guide="lists">기능 찾기<i data-icon="search"></i></button></div>
-        <div id="directions"></div>
-      </div>
-      <a class="jump" href="#/lesson/1/review">독립 과제로 확인하기<i data-icon="arrow-right"></i></a>
-    </section>
-    <section class="unit" id="review" tabindex="-1">
-      <p class="eyebrow">05 <span>혼자 풀기와 짝 확인</span><time>110~120분</time></p>
-      <h2>계정 확인도 끝났습니다. 이제 무엇이 남았나요?</h2>
-      <p class="intro">아래 복습용 사본에서 해당 요청을 완료로 바꾸고 미완료만 골라 보세요. 다음 수업에 쓸 원래 대장에는 영향을 주지 않습니다.</p>
-      <div class="preview" id="copy">
-        <div class="examplehead"><b><i data-icon="files"></i>복습용 사본</b><button id="copyreset" class="plain"><i data-icon="rotate-ccw"></i>사본 초기화</button></div>
-        <div id="copytable"></div>
-        <div class="row copybuttons"><button id="unfinished" aria-pressed="false" class="primary">미완료만 보기</button><strong id="copynum"></strong></div>
-        <p id="copyhint" aria-live="polite"></p>
-      </div>
-      <div id="decision"></div>
-      <h3>다음 수업에서도 내 대장을 찾을 수 있나요?</h3>
-      <div id="reopen" class="asideNote"></div>
-      <p>짝과 1분씩 바꿔 가며 보여 주세요. 내 대장이 어디 있는지, 미완료 두 건만 어떻게 찾는지, 완료된 요청을 어떻게 다시 보는지 설명합니다.</p>
-      <details class="help"><summary>열을 하나 추가했는데 왜 요청 건수는 그대로일까요?</summary><p>열은 같은 요청에 대해 한 가지 정보를 더 기록할 자리입니다. 요청 수를 늘릴 때는 새 항목을 등록합니다. 예를 들어 세 요청에 ‘긴급도’ 열을 추가하면 세 칸이 생기고, 네 번째 요청을 저장하면 네 행이 됩니다.</p></details>
-      <div class="finalChecks" id="pairchecks"></div>
-      <h3>다음 시간에 어떤 열이 하나 더 필요할까요?</h3>
-      <p>예를 들어 “요청이 몰리면 먼저 처리할 일을 고르기 위해 긴급도가 필요합니다.”처럼 열 이름과 이유를 실습지에 적어 주세요.</p>
-      <div id="handoff"></div>
-      <div class="nextunit">
-        <h3>같은 대장을 2·3회차에도 사용합니다</h3>
-        <p><b>2회차</b>　기존 3건에 구분, 긴급도, 처리메모를 채우고 새 요청 5건을 추가합니다.</p>
-        <p><b>3회차</b>　내 미완료, 긴급 미완료, 기준일에 기한이 지난 미완료를 각각 보기로 저장합니다.</p>
-        <div class="row"><button class="primary" data-popup="progress">내 확인 내역 보기</button><button class="secondary" data-bridge>다음 회차 대장 열기</button><button data-popup="calendar" class="secondary">9회 과정 보기</button></div>
-      </div>
-    </section>
-    <footer><p>㈜코엔스 Microsoft 365 실습 과정 · 1회차</p><div class="row"><button data-popup="resources" class="plain">자료와 출처</button><button data-popup="reset" class="plain">현재 기록 초기화</button><a class="plain" href="#/lesson/1/home">맨 위로<i data-icon="arrow-up"></i></a></div></footer>
-  </main>
+<a class="skip" href="#main">수업 본문으로</a>
+<header id="top"><div class="inner">
+ <a href="#1" id="logo" aria-label="코엔스 1회차 홈"><svg viewBox="0 0 32 32" width="32" height="32" fill="none"><rect width="32" height="32" fill="#006c61" rx="9"/><path d="m6 17 10-12v12H6m12-9v9h8l-8-9" fill="#f6f6e5"/><path d="M5 20q3.5 4 7 1t7 0 8-1" stroke="#95e7d0" stroke-width="2.8"/></svg>코엔스 <span>Microsoft 365</span></a>
+ <nav id="actions" aria-label="교재 도구">
+  <button data-do="all"><i data-i="grid"></i>전체 과정</button>
+  <button data-do="requests"><i data-i="letter"></i>원문 8건</button>
+  <button data-do="photos" aria-label="실제 화면"><i data-i="image"></i><span>실제 화면</span></button>
+  <button data-do="extras" aria-label="자료실"><i data-i="folder"></i><span>자료실</span></button>
+  <button data-do="scale" aria-pressed="false" title="글자 크기" aria-label="본문 글자 크게">가<sup>+</sup></button>
+  <button data-do="full" title="전체 화면" aria-label="전체 화면"><i data-i="full"></i></button>
+ </nav>
+</div></header>
+<div id="class" class="inner">
+<aside id="rail"></aside>
+<main id="main" tabindex="-1"></main>
 </div>
-
-<button hidden id="ticker" class="primary" data-popup="rest"></button>
-<dialog class="courseModal" id="panel" aria-labelledby="panelTitle"><div class="panelTop"><h2 id="panelTitle"></h2><button class="mini" id="dismiss" aria-label="닫기" autofocus>×</button></div><div id="panelBody"></div></dialog>
-<dialog id="atlas" aria-label="앱별 기능과 한계"></dialog>
+<noscript>브라우저에서 JavaScript를 허용하면 자료와 실습이 열립니다. <a href="files/coens-practice.csv">실습용 가상 요청 8건 내려받기</a></noscript>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="창 닫기"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
+<dialog id="photo" aria-label="실제 화면 확대"><div class="dialogTop"><strong id="imageTitle"></strong><button data-do="zoom">두 배로 보기</button><button data-do="unzoom" aria-label="확대 화면 닫기"><i data-i="close"></i></button></div><div id="focusPhoto"></div></dialog>
 </body></html>
