@@ -9,6 +9,8 @@
 <link rel="icon" href="assets/port.svg">
 <script>if(location.hash.startsWith('#/lesson/1')||new URLSearchParams(location.search).has('guide'))location.replace('basics.html'+location.search+location.hash)</script>
 <link rel="stylesheet" href="classroom.css">
+<link rel="stylesheet" href="window-reader.css">
+<link rel="stylesheet" href="class-help.css">
 <link rel="stylesheet" href="lab-start-next.css">
 <link rel="stylesheet" href="lab-lists-next.css">
 <link rel="stylesheet" href="lab-teams-next.css">
@@ -25,6 +27,12 @@
 <script defer src="lab-teams-next.js"></script>
 <script defer src="lab-flow-next.js"></script>
 <script defer src="photos.js"></script>
+<script defer src="windows-start.js"></script>
+<script defer src="windows-lists.js"></script>
+<script defer src="windows-teams.js"></script>
+<script defer src="windows-flow.js"></script>
+<script defer src="window-reader.js"></script>
+<script defer src="class-help.js"></script>
 <script defer src="classroom.js"></script>
 </head>
 <body>
@@ -34,7 +42,7 @@
  <nav id="actions" aria-label="교재 도구">
   <button data-do="all"><i data-i="grid"></i>전체 과정</button>
   <button data-do="requests"><i data-i="letter"></i>원문 8건</button>
-  <button data-do="photos" aria-label="실제 화면"><i data-i="image"></i><span>실제 화면</span></button>
+  <button data-do="photos" aria-label="실제 화면과 창 해설"><i data-i="image"></i><span>화면 해설</span></button>
   <button data-do="extras" aria-label="자료실"><i data-i="folder"></i><span>자료실</span></button>
   <button data-do="scale" aria-pressed="false" title="글자 크기" aria-label="본문 글자 크게">가<sup>+</sup></button>
   <button data-do="full" title="전체 화면" aria-label="전체 화면"><i data-i="full"></i></button>
@@ -45,6 +53,7 @@
 <main id="main" tabindex="-1"></main>
 </div>
 <noscript>브라우저에서 JavaScript를 허용하면 자료와 실습이 열립니다. <a href="files/coens-practice.csv">실습용 가상 요청 8건 내려받기</a></noscript>
-<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="창 닫기"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
-<dialog id="photo" aria-label="실제 화면 확대"><div class="dialogTop"><strong id="imageTitle"></strong><button data-do="zoom">두 배로 보기</button><button data-do="unzoom" aria-label="확대 화면 닫기"><i data-i="close"></i></button></div><div id="focusPhoto"></div></dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogTop"><h2 id="dialogTitle"></h2><button data-do="context" class="contextBtn">이 창 설명</button><button id="close" aria-label="창 닫기"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
+<dialog id="photo" aria-labelledby="imageTitle"><div class="dialogTop"><strong id="imageTitle" tabindex="-1" autofocus></strong><button data-do="zoom">두 배로 보기</button><button data-do="unzoom" aria-label="창 해설 닫기"><i data-i="close"></i></button></div><div id="focusPhoto"></div></dialog>
+<dialog id="explain" aria-labelledby="explainTitle"><div class="dialogTop"><h2 id="explainTitle" tabindex="-1" autofocus></h2><button id="explainClose" aria-label="설명 닫고 돌아가기"><i data-i="close"></i></button></div><div id="explainBody"></div></dialog>
 </body></html>

@@ -1,0 +1,89 @@
+/* 캡처, 창 이름, 조작 결과를 한곳에서 읽는다. */
+#photo {width:min(1540px,97vw);height:min(1050px,96dvh);background:#fff}
+#photo .dialogTop {padding-block:.58rem}
+#photo .dialogTop strong {font-size:1.16rem}
+#photo .dialogTop button {font-weight:680}
+#focusPhoto {background:white;scrollbar-width:thin}
+#focusPhoto p {margin:0;padding:0;text-align:left;position:static;width:auto;max-width:none;font-size:inherit;line-height:1.57}
+.wg-layout {display:grid;height:100%;grid-template-columns:minmax(0,1.52fr) minmax(365px,1fr)}
+.wg-layout button {font-weight:660;line-height:1.35;border-radius:8px;background:white;border:1px solid #c6d9d7;padding:.45em .72em;min-height:42px;color:var(--deep)}
+.wg-layout button:hover:not(:disabled) {background:var(--soft)}
+.wg-layout button:disabled {opacity:.43;cursor:default}
+.wg-main {min-width:0;min-height:0;display:flex;flex-direction:column;gap:.76rem;padding:clamp(14px,1.65vw,24px);background:#f3f7f6}
+.wg-pick,.wg-nav,.wg-prompt {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wg-pick select {flex:1;min-width:0;border:1px solid #c5d8d7;background:white;font-weight:690;border-radius:8px;padding:.55em .66em;min-height:44px;text-overflow:ellipsis}
+.wg-pick button {width:44px;min-height:44px;flex:none;font-size:1.65rem;line-height:1;padding:0 .1em .11em}
+.wg-pick option,.wg-pick optgroup {font-size:16px}
+.wg-stage {min-height:185px;flex:1;display:flex;overflow:auto;padding:19px;scrollbar-width:thin;background:white;border:1px solid #d3e1df;border-radius:10px;overscroll-behavior:contain}
+.wg-map {position:relative;margin:auto;flex:none;width:1px;height:1px}
+#focusPhoto .wg-map img {display:block;width:100%;height:100%;padding:0}
+.wg-map .wg-area {position:absolute;padding:0;min-height:0;min-width:0;background:transparent;border:0;border-radius:3px;cursor:pointer}
+.wg-map .wg-area:hover:not(:disabled) {outline:2px dashed #00695b;background:#86eed633;z-index:2}
+.wg-map .wg-area[aria-pressed=true] {box-shadow:0 0 0 2px white,0 0 0 5px #c75b00,0 0 0 7px white;z-index:1;background:#ffa20013}
+.wg-meaning {background:#fff;padding:.85rem 1rem;border-inline-start:4px solid #c75b00;border-radius:0 10px 10px 0}
+.wg-meaning h3,.wg-list button {display:flex;align-items:center;gap:.52em}
+.wg-meaning h3 {font-size:1.15rem;margin-bottom:.26em}
+.wg-meaning span,.wg-list span {font-weight:760;display:inline-grid;place-items:center;width:1.6em;height:1.6em;flex:none;background:#e6f1ed;color:var(--green);border-radius:50%;font-size:.9em}
+.wg-meaning span,.wg-list [aria-pressed=true] span {background:#a64607;color:white}
+.wg-nav {font-size:.95rem}
+.wg-nav b {font-weight:680;font-variant-numeric:tabular-nums}
+.wg-nav .wg-next:enabled {background:var(--green);color:white}
+.wg-nav .wg-next:hover:enabled {background:#005549}
+.wg-aside {display:flex;flex-direction:column;min-height:0;overflow:auto;padding:clamp(16px,1.68vw,28px);font-size:.96rem;scrollbar-width:thin}
+.wg-aside h3 {font-size:1.16rem;margin-bottom:.39em}
+.wg-aside h4 {margin:.79em 0 .26em;font-size:.97rem;color:var(--deep)}
+.wg-aside p {color:#2d4959}
+.wg-prompt {border-top:1px solid var(--line);margin-top:.9rem;padding:.79rem 0 .5rem;font-weight:720;gap:.5rem;flex-wrap:wrap}
+.wg-prompt small {font-weight:540;font-size:.83rem;color:var(--muted)}
+.wg-list {position:relative;overflow:auto;scrollbar-width:thin;min-height:144px;flex:auto;padding:2px 6px 5px 2px}
+.wg-list button {font-size:.94rem;color:var(--ink);border:1px solid transparent;text-align:left;width:100%;padding:.45em .62em}
+.wg-list button:focus-visible {outline-offset:-3px}
+.wg-list button[aria-pressed=true] {background:#fff1df;border-color:#e9c6a5;color:#7c3000}
+.wg-finish {border-top:1px solid var(--line);margin-top:.65rem}
+.wg-finish p {font-size:.94em}
+.wg-summary {display:flex;align-items:flex-start;gap:.68rem;border-block-start:1px solid var(--line);padding:.75rem 0 0;margin-top:.74rem}
+.wg-summary strong {font-size:.87rem;color:var(--deep);white-space:nowrap;padding:.15rem 0}
+.wg-summary .wg-intent {font-size:.91rem}
+.viewer .wg-name {display:flex;align-items:center;justify-content:space-between;gap:.4em;font-size:.9rem;font-weight:670;color:var(--deep);margin:.75rem 0 .48rem;flex-wrap:wrap}
+.viewer .wg-name button {background:var(--soft);color:var(--deep);border:0;border-radius:7px;font-size:.87rem;min-height:40px;padding:.44rem .67rem;font-weight:690}
+.viewer .wg-name button:hover {background:#d5efe4}
+.viewer .wg-name+h3 {margin-top:.45rem}
+.viewer .wg-name span {flex:1;min-width:9em}
+.wg-more {margin-top:.9rem}
+.wg-more>button {font-size:.93rem}
+#actions .wg-photos {white-space:nowrap}
+@media (min-width:921px) and (max-height:810px){
+ .wg-aside {padding:16px 20px;font-size:.92rem}
+ .wg-aside h4 {margin:.55em 0 .14em}
+ .wg-meaning {padding:.65em .85em}
+ .wg-list {min-height:138px}
+ .wg-list button {padding:.32em .55em}
+ .wg-main {gap:10px;padding:14px 18px}
+ .wg-prompt {margin-top:.57rem;padding:.58rem 0 .28rem}
+}
+@media (max-width:920px),(max-height:520px){
+ .wg-layout {display:block;height:auto}
+ #photo .dialogTop {padding:8px 12px;gap:8px}
+ #photo .dialogTop strong {font-size:1rem}
+ #photo .dialogTop button[data-do=zoom] {font-size:.84rem;padding:.4em .55em}
+ .wg-stage {flex:none;height:clamp(170px,32dvh,345px);min-height:0}
+ .wg-list {overflow:visible}
+ .wg-aside {overflow:visible;padding:18px;font-size:1rem}
+ .wg-main {padding:12px;gap:.65rem}
+ .wg-pick {gap:.35rem}
+ .wg-pick select {font-size:.95rem}
+ .wg-meaning {padding:.65rem .76rem}
+ .wg-meaning h3 {font-size:1.07rem}
+ .wg-nav button {padding:.42em .61em}
+ .wg-nav {gap:4px}
+ .wg-layout .wg-meaning p {font-size:.95rem}
+}
+@media(max-width:480px){
+ #photo {height:98dvh;width:98vw;max-height:98dvh}
+ .wg-list button {min-height:46px}
+ .wg-summary {display:block}
+ .wg-main {padding:10px}
+ .wg-nav {font-size:.87rem}
+ .wg-pick button {width:37px}
+ .wg-layout .wg-pick select {padding:.45rem}
+}

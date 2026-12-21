@@ -67,18 +67,21 @@ const timeline=()=>`<div class="route">${pair[n-1].map((j,k)=>`<button data-do="
 function home(){
  const curr=outline[n-1];
  return `<div class="flag">${cats[Math.floor((n-1)/3)]} <em></em> ${n}회차 <em></em> ${n<=2?2026:2027}. ${curr[0].replace('/','. ')}. 수요일 <em></em> 120분</div>
- <section class="cover"><div class="lead"><div class="tiny">가상 프로젝트　바다 07</div><h1>${curr[2]}</h1><p>${data.goal}</p><div class="groupBtn">${link('#'+n+'/1','수업 시작 '+icon('go'),'primary')}${btn('lab',icon('practice')+'가상 실습')}</div></div>
+ <section class="cover"><div class="lead"><div class="tiny">가상 프로젝트　바다 07</div><h1>${curr[2]}</h1><p>${data.goal}</p><div class="groupBtn">${link('#'+n+'/1','수업 시작 '+icon('go'),'primary')}${btn('lab',icon('practice')+'가상 실습')}</div>${btn('intro','창과 탭부터 알아보기 '+icon('right'),'readFirst')}</div>
  <div class="art"><img src="assets/port.svg" alt="부산 항구 위로 도착하는 항공기와 부두의 화물선"><span>${lines[n-1]}</span></div></section>
  <div class="lineHead"><h2>오늘 다룰 요청</h2><div class="groupBtn">${btn('requests','원문 8건 보기','quiet')}${btn('follow-'+pair[n-1][0],'후속 회신 연습 '+icon('right'),'quiet')}</div></div>${timeline()}
  <div class="twoCol"><section><div class="lineHead"><h2>120분 수업 순서</h2>${btn('all','일정표','quiet')}</div>${schedule()}</section>
- <aside class="prep"><h3>시작하기 전에</h3><p>${data.bring}</p><div class="groupBtn">${btn('photos',icon('image')+'실제 화면')}${link('handout.html','실습지 ↗')}</div><h3>마칠 때 확인할 것</h3><p>${data.finish}</p>${warning}${refs(src)}</aside></div>
+ <aside class="prep"><h3>시작하기 전에</h3><p>${data.bring}</p><div class="groupBtn">${btn('photos',icon('image')+'화면 해설')}${link('handout.html','실습지 ↗')}</div><h3>마칠 때 확인할 것</h3><p>${data.finish}</p>${warning}${refs(src)}</aside></div>
  <div class="stepbar">${n>1?link('#'+(n-1),icon('left')+'이전 회차'):btn('extras','자료실')}${link('#'+n+'/1','첫 활동으로 '+icon('go'),'primary')}</div>`
 }
 
 function shotBox(list,idx,action){
- const key=list[idx],s=shots[key];
- return `<div class="viewer"><div class="between"><span class="shotLabel">실제 화면　${idx+1} / ${list.length}</span>${btn('zoom-'+key,icon('zoom')+'화면 확대','quiet')}</div>
- <button class="shot" data-do="zoom-${key}"><img src="assets/classroom/${key}.jpg" alt="${s[0]}"></button><h3>${s[0]}</h3><p>${s[1]}</p>
+ const key=list[idx],s=shots[key],guide=windowGuides[key];
+ return `<div class="viewer"><div class="between"><span class="shotLabel">실제 화면　${idx+1} / ${list.length}</span>${btn('zoom-'+key,icon('zoom')+'화면 확대 · 해설','quiet')}</div>
+ <button class="shot" aria-haspopup="dialog" data-do="zoom-${key}"><img src="assets/classroom/${key}.jpg" alt="${s[0]} 해설 열기"></button>
+ <div class="wg-name"><span>${guide.where}</span>${btn('zoom-'+key,guide.parts.length+'곳 하나씩 보기 ›','soft')}</div>
+ <p class="wg-intent">${guide.purpose}</p>
+ <div class="wg-summary"><strong>사용 예시</strong><p class="wg-intent">${s[1]}</p></div>
  ${list.length>1&&action==='slide'?`<div class="slide"><button data-do="${action}-${(idx-1+list.length)%list.length}" aria-label="이전 화면">${icon('left')}</button>${list.map((v,i)=>`<button data-do="${action}-${i}" title="${shots[v][0]}" aria-label="${i+1}번 ${shots[v][0]}" ${i===idx?'aria-current="true"':''}>${i+1}</button>`).join('')}<button data-do="${action}-${(idx+1)%list.length}" aria-label="다음 화면">${icon('right')}</button></div>`:''}</div>`
 }
 function quizBox(){
@@ -90,6 +93,7 @@ function lessonPage(){
  const intro=`<div class="between"><div class="flag">${link('#'+n,n+'회차','quiet')}<em></em>${step.t}~${step.end}분 <em></em>${step.end-step.t}분 활동</div>${btn('timer',icon('clock')+'<span id="time"></span>','timer')}</div>`;
  if(step.rest)return `${intro}<div class="restBlock"><h1>10분 뒤에 다시 만나요</h1><p>열어 둔 목록과 교재 탭은 그대로 두세요. 돌아오면 ‘${slots[u].title}’부터 이어갑니다.</p>${btn('timer','10분 타이머 시작','primary restTimer')}</div>${navigation()}`;
  return `${intro}<h1 class="lessonH">${step.title}</h1><p class="question">${step.why}</p>
+ ${n===1&&u<=2?btn('intro','창과 탭부터 알아보기 '+icon('right'),'readFirst'):''}
  <div class="activity"><div><div class="between"><h2>하나씩 따라 하기</h2>${btn('lab',icon('practice')+'가상 실습','soft')}</div>
  <p class="sub">${guidePics[n+'/'+u]?'따라 한 문장을 누르면 체크 표시와 함께 관련 화면이 나옵니다.':'마친 문장을 누르면 체크됩니다. 다시 누르면 표시가 사라집니다.'}</p>
  <ol class="steps">${step.steps.map((s,i)=>`<li><button data-do="tick-${i}" aria-pressed="${!!checks[location.hash+'-'+i]}"><i>${i+1}</i><span>${s}</span></button></li>`).join('')}</ol>
@@ -97,7 +101,7 @@ function lessonPage(){
  <p class="result"><strong>${icon('check')}여기까지 됐나요?</strong>${step.check}</p>
  <details class="fix"><summary>화면이 다르거나 막혔을 때</summary><p>${step.fix}</p></details>
  </div><div class="evidence"><div id="shots">${shotBox(step.pics,slides[location.hash]||0,'slide')}</div>
- <p class="sub">${n>=7?'편집 화면은 연결 전 예시입니다. 실행 기록과 결과는 가상 실습에서 확인하세요.':'실습용 Microsoft 365 웹 화면입니다. 조직 설정과 버전에 따라 메뉴가 다를 수 있습니다.'}</p><div class="groupBtn">${labBtn()}${btn('requests',icon('letter')+'원문 8건')}</div></div></div>
+ <p class="sub">${n>=7?'편집 화면은 연결 전 예시입니다. 실행 기록과 결과는 가상 실습에서 확인하세요.':'교육용 계정에서 찍은 예시입니다. 사진을 누르면 설명이 열립니다. 회사의 화면은 다를 수 있습니다.'}</p><div class="groupBtn">${labBtn()}${btn('requests',icon('letter')+'원문 8건')}</div></div></div>
  <section class="quiz" id="quiz">${quizBox()}</section>
  ${u===slots.length?`<div class="review"><h2>${n}회차 마무리</h2><p>${data.finish}</p>${link('handout.html#s'+n,'실습지에서 다시 풀기 ↗')}</div>`:''}
  <details class="fix"><summary>이번 회차 참고 자료</summary>${refs(data.sources)}</details>${navigation()}`
@@ -110,7 +114,7 @@ function tick(){
  if($('.restTimer'))$('.restTimer').textContent=start?'일시 정지':left&&elapsed?'계속 쉬기':'10분 타이머 시작'
 }
 function render(){
- if(modal.open)modal.close();if(photo.open)photo.close();
+ if(modal.open)modal.close();if(photo.open)photo.close();if($('#explain').open)$('#explain').close();
  const m=location.hash.match(/^#([1-9])(?:[/](\d+))?$/);
  n=Number(m?.[1]||1);data=classroom[n];slots=agenda(n);u=Math.min(Number(m?.[2]||0),slots.length);step=slots[u-1];
  elapsed=0;start=0;document.title=`${n}회차 ${step?.title||outline[n-1][1]} · 코엔스 Microsoft 365`;
@@ -155,16 +159,17 @@ function sheet(){
 function resources(){
  popup('실습 자료와 접속 안내',`<div class="downloads"><div><h3>수업용 자료</h3><div class="groupBtn">${link('handout.html','9회 실습지와 정답 ↗','primary')}${csv()}${btn('table','대장 입력값 대조표')}</div><p>QR은 현재 회차 첫 화면으로 연결됩니다. 교육용 계정이 준비되지 않았다면 가상 실습부터 시작하세요. 실습은 교재를 새로고침하면 초기화됩니다.</p></div><figure><img width="156" height="156" src="assets/qr/${n}.png" alt="${n}회차 공개 교재 QR"><figcaption>${n}회차 접속</figcaption></figure></div>
  <h3>회사 계정으로 실습할 때</h3><p>팀의 교육용 SharePoint 사이트와 목록 편집 권한을 먼저 확인합니다. 웹 브라우저 탭 두 개를 열어 한쪽에는 교재를, 다른 쪽에는 실습 화면을 둡니다. 권한 요청이나 추가 구매 창이 뜨면 가상 실습을 엽니다.</p>
- <div class="groupBtn">${link('https://teams.microsoft.com/','Teams 웹 ↗')}${link('https://make.powerautomate.com/','Power Automate 웹 ↗')}${btn('photos','화면 모음')}</div>
+ <div class="groupBtn">${link('https://teams.microsoft.com/','Teams 웹 ↗')}${link('https://make.powerautomate.com/','Power Automate 웹 ↗')}${btn('photos','화면 해설')}</div>
  <h3>앱별 기능과 한계</h3><p>앱을 고르면 기능 검색과 한계 사례가 새 탭에 열립니다. 현재 수업으로 돌아오려면 새 탭을 닫으세요.</p>
  <div class="groupBtn">${link('basics.html?guide=lists','Lists ↗')}${link('basics.html?guide=teams','Teams ↗')}${link('basics.html?guide=automate','Power Automate ↗')}${link('basics.html?guide=apps','Microsoft 365 ↗')}</div>
- <h3>기초 보충</h3><p>컴퓨터가 낯설면 사무실 예제로 한 번 더 연습할 수 있습니다. 별도 교재에는 앱별 기능과 한계, 입체 모형, 메뉴 따라 하기가 있습니다. 바다 07 대장과 구별하세요.</p>
+ <h3>기초 보충</h3>${btn('intro','창과 탭부터 알아보기 '+icon('right'),'readFirst')}<p>컴퓨터가 낯설면 사무실 예제로 한 번 더 연습할 수 있습니다. 별도 교재에는 앱별 기능과 한계, 입체 모형, 메뉴 따라 하기가 있습니다. 바다 07 대장과 구별하세요.</p>
  <div class="groupBtn">${link('basics.html#/lesson/1/apps','앱의 역할과 한계')}${link('basics.html#/lesson/1/structure','행과 열 모형')}${link('basics.html#/lesson/1/start','사무실 예제')}</div>
  <h3>출처와 사례 범위</h3>${warning}${refs(src)}${refs(data.sources)}`);
  tray.querySelectorAll('a[href^=https]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
 }
+const galleryGroups={0:'Microsoft 365',1:'SharePoint',3:'Microsoft Lists',24:'Teams',29:'Power Automate'};
 function gallery(idx){
- popup('Microsoft 365 실제 화면',`<div class="gallery"><div>${shotBox(keys,idx,'gallery')}</div><div class="picker">${keys.map((k,i)=>`<button aria-pressed="${i===idx}" data-do="gallery-${i}">${pad(i+1)}　${shots[k][0]}</button>`).join('')}</div></div>`);
+ popup('화면 해설 · 39장',`<div class="gallery"><div>${shotBox(keys,idx,'gallery')}</div><div class="picker">${keys.map((k,i)=>`${galleryGroups[i]?`<h4>${galleryGroups[i]}</h4>`:''}<button aria-pressed="${i===idx}" data-do="gallery-${i}">${pad(i+1)}　${shots[k][0]}</button>`).join('')}</div></div>`);
  const el=tray.querySelector('.picker [aria-pressed=true]');el.parentElement.scrollTop=el.offsetTop-el.parentElement.offsetTop-65
 }
 function lab(){
@@ -178,6 +183,8 @@ function act(cmd,button){
  const [a,...tail]=cmd.split('-'),v=tail.join('-'),i=Number(v);
  switch(a){
   case 'all':popup('전체 과정 · 수요일 9회',courses()+`<p>2026년 12월부터 2027년 3월까지 회당 120분입니다. 오전 10~12시 또는 오후 2~4시로 조율 예정입니다.</p><p>12월 30일이 어려우면 1월 20일로 대체합니다. 이 경우 1월 13일에 입력을 확장하고 1월 20일에 보기를 저장하는 순서를 권합니다. 2월 10일에는 쉽니다.</p>`);break;
+  case 'intro':showClassHelp();break;
+  case 'context':showClassHelp(n);break;
   case 'requests':inbox(record);break;
   case 'note':inbox(i);break;
   case 'table':sheet();break;
@@ -188,7 +195,7 @@ function act(cmd,button){
   case 'photos':gallery(keys.indexOf(step?.pics?.[slides[location.hash]||0]||photos[n-1][0].split(' ')[0]));break;
   case 'gallery':gallery(i);break;
   case 'slide':slides[location.hash]=i;$('#shots').innerHTML=shotBox(step.pics,i,'slide');break;
-  case 'zoom':if(v){$('#focusPhoto').innerHTML=`<img src="assets/classroom/${v}.jpg" alt="${shots[v][0]}"><p>${shots[v][1]}</p>`;$('#imageTitle').textContent=shots[v][0];$('#focusPhoto').classList.remove('double');$('#photo [data-do="zoom"]').textContent='두 배로 보기';photo.showModal()}else{button.textContent=$('#focusPhoto').classList.toggle('double')?'맞춰 보기':'두 배로 보기'}break;
+  case 'zoom':v?windowReader.open(v):windowReader.enlarge();break;
   case 'unzoom':photo.close();break;
   case 'timer':if(start){elapsed+=Date.now()-start;start=0}else{if(elapsed>=(step.end-step.t)*60000)elapsed=0;start=Date.now()}tick();break;
   case 'tick':{const on=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(on));checks[location.hash+'-'+i]=on;
@@ -207,11 +214,13 @@ $('#close').onclick=()=>modal.close();
 for(const d of [modal,photo])d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)d.close()}});
 window.addEventListener('hashchange',render);
 window.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||modal.open||photo.open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||modal.open||photo.open||$('#explain').open||!['ArrowRight','ArrowLeft'].includes(e.key))return;
  if(e.key==='ArrowRight'&&u<slots.length)location.hash=n+'/'+(u+1);
  if(e.key==='ArrowLeft'&&u)location.hash=u===1?''+n:n+'/'+(u-1)
 });
 setInterval(tick,1000);render();
-const reply=new URLSearchParams(location.search).get('reply');
-if(/^[1-8]$/.test(reply))follow(Number(reply)-1);
+const query=new URLSearchParams(location.search),reply=query.get('reply');
+if(query.has('screen'))windowReader.open(query.get('screen'),Math.max(0,(Number(query.get('part'))||1)-1));
+else if(query.has('intro'))showClassHelp();
+else if(/^[1-8]$/.test(reply))follow(Number(reply)-1);
 })();
