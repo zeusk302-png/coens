@@ -111,6 +111,9 @@
 }
 .listlab .ll-replay {display:flex;flex-wrap:wrap;align-items:center;gap:.5em .8em;margin-block:.8em}
 .listlab .ll-replay button {color:#005d53}
+.listlab .ll-write {margin:.45em 0 .8em}
+.listlab .ll-example {color:#005d53}
+.listlab .ll-example-tip {flex:1 1 17em;color:#385367;font-size:.95em}
 .listlab .ll-replay p {flex:1 1 17em;color:#385367;font-size:.95em}
 .listlab .ll-trace {display:flex;align-items:center;gap:.5em 1em;flex-wrap:wrap;margin:.45em 0 .8em;padding-block:.68em;border-block:1px solid var(--ll-line)}
 .listlab .ll-trace>div {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.2em;width:min(100%,21em);font-variant-numeric:tabular-nums}

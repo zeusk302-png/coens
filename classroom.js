@@ -36,11 +36,10 @@ const warning='<p class="note">코엔스가 공개한 사업 분야를 참고한
 const labs={};
 let n,u,data,slots,step,record=0;
 function agenda(n){
- const mins=[10,15,20,15,20,20,10];
  let t=0,r=[];
  classroom[n].blocks.forEach((b,i)=>{
   if(t===60){r.push({title:'잠시 쉬어 가기',rest:true,t,end:70});t=70}
-  const duration=b.minutes??mins[i];
+  const duration=b.minutes;
   r.push({...b,i,t,end:t+duration,pics:b.pics??photos[n-1][i].split(' ')});
   t+=duration
  });
@@ -61,7 +60,7 @@ const covers=[
  ['남은 일만 골라 보는<br>세 가지 방법','교대까지 5분 남았습니다. 미완료 여섯 건에서 내 일, 긴급한 일, 기한이 지난 일을 각각 찾아 보기로 저장합니다.'],
  ['Teams에서 소식을<br>전할 곳 고르기','도착 변경 소식은 기존 글에 답하고, 새 무전기 견적은 글을 새로 씁니다. 개인 채팅과 채널에서 볼 수 있는 사람도 비교합니다.'],
  ['팀 채널에서 여는<br>하나의 업무 대장','두 사람이 같은 대장을 열어 봅니다. 원래 목록의 주소를 찾아 Teams에 연결하고, 두 화면에서 같은 요청을 찾습니다.'],
- ['늦은 입실 요청을<br>야간 담당자에게','밤 10시 이후 입실이 가능한 객실은 세 개 중 두 개입니다. 담당자와 회신 내용을 바꾸고 다음 사람이 확인할 일을 남깁니다.'],
+ ['늦은 입실 요청을<br>야간 담당자에게','객실 세 개의 늦은 입실 확인을 B에게 넘기고 문의 기록을 남깁니다. 두 개만 가능하다는 답이 온 경우도 살펴봅니다.'],
  ['자동화를 시작하는<br>세 가지 기준','여덟 건 중 어떤 요청에 긴급 표시를 붙일까요? 시작 시점과 조건, 컴퓨터에 맡길 일을 정하고 연습용 목록을 따로 만듭니다.'],
  ['긴급 요청에만<br>확인 문구 만들기','Power Automate에서 새 요청의 긴급도를 확인하는 흐름을 만듭니다. 픽업과 숙소 요청을 한 건씩 넣고 두 결과를 비교합니다.'],
  ['실행 기록을 읽고<br>다음 사람에게 인계','흐름이 성공해도 차량 배정은 남아 있습니다. 두 건의 기록에서 실행된 작업과 건너뛴 작업을 구별하고 연습 흐름을 끕니다.']
@@ -69,25 +68,25 @@ const covers=[
 const special={
  2:'12월 30일 수업이 어려우면 2027년 1월 20일로 대체합니다. 1월 13일에 썼던 예시와 구별해 준비된 예시 세 건부터 시작하세요.',
  3:'2회차가 1월 20일로 미뤄지면 오늘은 가상 실습의 여덟 건을 사용합니다. 2회차는 세 건이 준비된 대장에서 따로 시작합니다.',
- 6:'2월 10일은 설 연휴 주간이라 쉽니다. 2월 17일에 5회차에서 연결한 대장을 다시 엽니다.'
+ 6:'2월 10일은 설 연휴 주간이라 쉽니다. 2월 17일에는 조별 가상 대장에서 두 사람의 역할을 연습합니다.'
 };
 const photoSizes={"apps":[319,365],"flow-add":[387,208],"flow-branch":[600,367],"flow-compare":[602,320],"flow-compose":[550,232],"flow-home":[227,383],"flow-input":[610,218],"flow-params":[626,519],"flow-search":[550,233],"flow-trigger":[419,291],"flow-true":[600,485],"flow-type":[765,261],"lists-apply":[333,76],"lists-calendar":[332,367],"lists-category":[328,587],"lists-cell":[920,230],"lists-check":[339,253],"lists-choice":[603,441],"lists-clear":[272,131],"lists-date":[339,527],"lists-edit":[670,414],"lists-editall":[531,217],"lists-eight":[1137,673],"lists-empty":[900,204],"lists-filter":[224,281],"lists-filtered":[884,250],"lists-first":[818,277],"lists-five":[1148,638],"lists-lodge":[680,695],"lists-memo":[328,465],"lists-name":[500,425],"lists-person":[339,490],"lists-private":[600,242],"lists-progress":[478,388],"lists-save":[252,90],"lists-start":[954,415],"lists-status":[339,669],"lists-three":[862,277],"lists-two":[465,362],"lists-urgency":[328,575],"lists-view":[360,412],"sp-menu":[236,203],"sp-site":[560,315],"teams-channel":[435,171],"teams-chat":[427,290],"teams-compose":[926,275],"teams-existing":[890,200],"teams-menu":[470,222],"teams-post":[465,104],"teams-sharepoint":[425,265]};
 // Lesson anchors are shortcuts inside one uninterrupted document.
-const modelAt=[7,3,2,2,4,3,3,4,2];
+const libraryLink=()=>n===1?'#1/2/apps':dayLink(1)+'/library';
 const dayLink=i=>'#'+n+'/'+i;
 const chapterTag=(slot)=>pad(slot.t)+'–'+pad(slot.end)+'분';
-const dayList=()=>`<ol class="chapterIndex">${slots.map((item,i)=>`<li class="${item.rest?'recess':''}"><a href="${dayLink(i+1)}"><time>${chapterTag(item)}</time><span>${item.title}</span></a></li>`).join('')}</ol>`;
+const dayList=()=>`<ol class="chapterIndex">${slots.map((item,i)=>`<li class="${item.rest?'recess':''}"><a href="${dayLink(i+1)}"><time>${chapterTag(item)}</time><span>${item.title}</span>${item.mode?workshop.modeTag(item):''}</a></li>`).join('')}</ol>`;
 const readingBar=()=>`<div class="readingBar">
  <div class="barInner">
  <a class="nowDate" href="${dateHref(n)}" aria-label="날짜 선택으로 돌아가기">${outline[n-1][0]}<span> · ${n}회차</span></a>
- <label class="seek"><select id="chapterSeek" aria-label="시간별 수업 위치로 이동">${slots.map((item,i)=>`<option value="${i+1}">${chapterTag(item)}　${item.title}</option>`).join('')}${n===1?'<option value="reference">수업 후　앱별 기능과 예시</option>':''}</select>${icon('right')}</label>
+ <label class="seek"><select id="chapterSeek" aria-label="시간별 수업 위치로 이동">${slots.map((item,i)=>`<option value="${i+1}">${chapterTag(item)}　${item.title}</option>`).join('')}${n===1?'<option value="reference">수업 후　앱별 기능과 예시</option>':'<option value="reference">수업 후　상세 순서와 사례</option>'}</select>${icon('right')}</label>
  ${btn('timer',icon('clock')+'<span id="time"></span>','flowClock')}
  ${btn('scale','가<sup>+</sup>','flowType')}
  </div><div class="readTrack"><i></i></div>
  </div>`;
 function home(){
  const [title,copy]=covers[n-1], [year,month,day]=dates[n-1].split('-').map(Number);
- return `<div class="dayView stream${Math.ceil(n/3)}${n===1?' openingDay':''}">
+ return `<div class="dayView stream${Math.ceil(n/3)}${n===1?' openingDay':' workshop'}">
  ${dateRail()}
  <section class="dayHero">
  <div class="heroCopy"><h1>${title}</h1>
@@ -102,7 +101,7 @@ function home(){
  <section class="readPlan">
  <div><h2>오늘의 수업 순서</h2>${dayList()}</div>
  <div class="getReady"><h2>시작하기 전에</h2><p>${data.bring}</p>
- ${n===1?`<div class="d1-route"><h3>오늘의 핵심 구간</h3><a href="#1/2"><b>05–35분</b> Azure와 M365 생태계</a><a href="#1/10"><b>80–100분</b> 첫 요청 직접 접수</a><a href="#1/2/apps"><b>복습용</b> 앱별 기능과 화면</a></div><p>아래로 내리면 수업이 이어집니다. 사진과 그림은 보면서 설명을 듣고, ‘직접 실습’에서만 가상 대장을 엽니다.</p>`:`<p class="readGuide">아래로 스크롤하면 오늘 수업이 끝까지 이어집니다. <b>실제 화면</b>은 버튼 위치를 살펴보는 사진입니다. 회사에서 쓸 연습 공간이 없다면 <b>교재에서 연습하기</b>를 따라가세요.</p>`}
+ ${n===1?`<div class="d1-route"><h3>오늘의 핵심 구간</h3><a href="#1/2"><b>05–35분</b> Azure와 M365 생태계</a><a href="#1/10"><b>80–100분</b> 첫 요청 직접 접수</a><a href="#1/2/apps"><b>복습용</b> 앱별 기능과 화면</a></div><p>아래로 내리면 수업이 이어집니다. 사진과 그림은 보면서 설명을 듣고, ‘직접 실습’에서만 가상 대장을 엽니다.</p>`:workshop.schedule(n,slots,chapterTag)}
  <p>가상의 요청만 사용합니다. 실명이나 예약 번호 등은 입력하지 마세요.</p>
  </div></section>
  ${readingBar()}
@@ -110,7 +109,7 @@ function home(){
  <footer class="courseClose"><h2>${n}회차를 마치며</h2><p>${data.finish}</p>
  <div class="groupBtn">${link('handout.html#s'+n,'실습지에 기록하기 ↗')}${btn('table','예제 8건 대조표')}${link(dateHref(n),'맨 위로','quiet')}</div>
  <div class="stepbar">${n>1?link(dateHref(n-1),icon('left')+outline[n-2][0]+'　이전 수업'):btn('all','전체 일정')}${n<9?link(dateHref(n+1),outline[n][0]+'　'+outline[n][1]+icon('right'),'primary'):link(dateHref(1),'첫 수업으로')}</div>
- <details class="fix"><summary>참고 자료와 Microsoft 공식 문서</summary>${warning}${refs(src)}${refs(data.sources)}</details></footer>${n===1?firstDayLibrary(readScene):''}</div>`
+ <details class="fix"><summary>참고 자료와 Microsoft 공식 문서</summary>${warning}${refs(src)}${refs(data.sources)}</details></footer>${n===1?firstDayLibrary(readScene):workshop.library(n,slots,{lessonNotes,stepsOf,chapterTag,icon,btn})}</div>`
 }
 function prose(s){
  return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/‘([^’]{1,32})’/g,'<b>‘$1’</b>');
@@ -183,22 +182,14 @@ function tryIt(s){
 function renderChapter(s,ix){
  const num=ix+1;
  const start=`<section class="chapter${s.rest?' breakChapter':''}" id="chapter-${num}" data-order="${num}" aria-labelledby="label-${num}">
- <div class="chapterHead"><time>${chapterTag(s)}</time><h2 id="label-${num}" tabindex="-1">${s.title}</h2></div>`;
- if(s.rest)return start+`<p>${n===1?'교재를 열어 두세요.':'교재와 실습 탭을 열어 두세요.'} 10분 뒤 ‘${slots[ix+1].title}’부터 이어갑니다.</p>${btn('timer',icon('clock')+'<span>10분 타이머 시작</span>','restTimer primary')}</section>`;
+ <div class="chapterHead">${s.mode?workshop.timeline(s):`<time>${chapterTag(s)}</time>`}<h2 id="label-${num}" tabindex="-1">${s.title}</h2></div>`;
+ if(s.rest)return start+`<p>${n===1?'교재를 열어 두세요.':'실습 창을 닫아도 기록은 남습니다. 이 탭은 새로고침하지 말고 그대로 두세요.'} 10분 뒤 ‘${slots[ix+1].title}’부터 이어갑니다.</p>${btn('timer',icon('clock')+'<span>10분 타이머 시작</span>','restTimer primary')}</section>`;
  if(n===1){
    const tools={photoFigure,inlineTable,tryIt,stepsOf,mails};
-   const graphic=num===modelAt[0]?`<div id="lesson3d">${lessonModel(1)}</div>`:'';
+   const graphic=num===7?`<div id="lesson3d">${lessonModel(1)}</div>`:'';
    return start+`<p class="readWhy">${prose(s.why)}</p>${graphic}${firstDayBody(s,tools)}</section>`
  }
- const ref=scenePlan(n).map((index,k)=>s.i===index?readScene(n,k):'').join('');
- return start+`<p class="readWhy">${prose(s.why)}</p>
- ${num===modelAt[n-1]?`<div id="lesson3d">${lessonModel(n)}</div>`:''}
- ${lessonNotes(s,num)}
- ${tryIt(s)}
- ${ref}
- <div class="readEnd"><h3>여기까지 마치면</h3><p>${prose(s.check)}</p>
- <h3>화면이 다르면</h3><p>${prose(s.fix)}</p></div>
- </section>`
+ return start+workshop.body(n,s,num,{photoFigure,prose,stepsOf,btn,icon,mails,inlineTable})+'</section>'
 }
 
 function shotBox(list,idx){
@@ -274,7 +265,7 @@ function pauseClock(){
 function syncReader(){
  frame=0;
  const y=nav.offsetHeight+Math.min(118,innerHeight*.2);
- const inLibrary=n===1&&$('.d1-library').getBoundingClientRect().top<=y;
+ const inLibrary=$('.d1-library').getBoundingClientRect().top<=y;
  if(inLibrary!==nav.classList.contains('d1-review')){
   nav.classList.toggle('d1-review',inLibrary);
   $('#chapterSeek').value=inLibrary?'reference':String(u)
@@ -289,8 +280,8 @@ function syncReader(){
 }
 function queueSync(){if(!frame)frame=requestAnimationFrame(syncReader)}
 function seek(i,focus){
- const part=i&&n===1&&location.hash.match(/^#1[/]\d+[/]([a-z]+)$/)?.[1];
- const topic=part&&document.getElementById('eco-'+part);
+ const part=i&&location.hash.match(/^#[1-9][/]\d+[/]([a-z]+)$/)?.[1];
+ const topic=part&&document.getElementById(n===1?'eco-'+part:part==='manual'?'ws-guide-'+i:'ws-'+part);
  const target=topic||chapters[i-1];
  if(target){
   if(focus)(topic||target.querySelector('h2')).focus({preventScroll:true});
@@ -336,7 +327,7 @@ function render(event){
 document.addEventListener('change',event=>{
  if(event.target.id==='chapterSeek'){
   if(event.target.value==='reference'){
-   if(location.hash==='#1/2/apps')seek(2,true);else location.hash='#1/2/apps'
+   if(location.hash===libraryLink())seek(n===1?2:1,true);else location.hash=libraryLink()
    return
   }
   const i=Number(event.target.value);
@@ -397,6 +388,11 @@ function lab(activity){
   (n===1?window.makeStartLab:n<=3?window.makeListsLab:n<=6?window.makeTeamsLab:window.makeFlowLab)(el,n,caseRows,activity?.i)
  }
  popup(`${n}회차 가상 실습`,labs[n]);
+ if(n>1&&activity){
+  const target=activity.action||activity.virtual;
+  labs[n].dataset.instructions=stepsOf(target);
+  labs[n].dataset.subject=activity.title
+ }
 
 }
 function act(cmd,button){
@@ -411,7 +407,7 @@ function act(cmd,button){
   case 'follow':follow(i);break;
   case 'extras':resources();break;
   case 'lab':{
-   const block=Number(button.closest('.chapter')?.dataset.order);
+   const block=Number(button.closest('.chapter')?.dataset.order||button.closest('.ws-guide')?.id.split('-').at(-1));
    lab(block?slots[block-1]:undefined);break
   }
   case 'photos':gallery(keys.indexOf(step?.pics?.[0]||photos[n-1][0]?.split(' ')[0]||'apps'));break;
@@ -421,7 +417,9 @@ function act(cmd,button){
   case 'unzoom':photo.close();break;
   case 'timer':timeActivity(Number(button.closest('.chapter')?.dataset.order)||clockIndex||u);break;
   case 'scale':{
-    const anchor=nav.classList.contains('d1-review')?$('.d1-library'):chapters[u-1],offset=anchor.getBoundingClientRect().top;
+    const anchor=nav.classList.contains('d1-review')?
+        Array.from(page.querySelectorAll('.ws-guide,#ws-examples,.sr-example')).findLast(el=>el.getBoundingClientRect().top<=nav.offsetHeight+105)||$('.d1-library'):chapters[u-1],
+        offset=anchor.getBoundingClientRect().top;
     const big=document.documentElement.classList.toggle('big');
     document.querySelectorAll('[data-do=scale]').forEach(b=>b.setAttribute('aria-pressed',big));
     if(scrollY>nav.offsetTop-1)window.scrollBy(0,anchor.getBoundingClientRect().top-offset);

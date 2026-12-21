@@ -543,7 +543,8 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
     }
     render(focus)
   })
-  const from=({7:[0,0,0,0,1,3,4],8:[5,5,6,7,8,10,11]})[session]?.[activity];
+  // The first hands-on activity in lesson 8 covers both naming and connecting the flow.
+  const from=({7:[0,0,0,0,1,3,4],8:[5,5,5,7,8,10,11]})[session]?.[activity];
   if(from)resume(from)
   else initialize()
   render()

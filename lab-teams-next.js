@@ -120,7 +120,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     const editor = data.mode==='reply'?
       field('reply','도착 변경 글에 달 답글','배차 회신 대기 중입니다.'):
       field('subject','새 글 제목','무전기 견적 요청',48)+field('message','새 글 내용','무전기 3대와 충전기 포함 견적 요청');
-    const editing = `<div class="tl-editor">${editor}<div class="tl-actions">${go('preview','교재에서만 미리 보기')}${act('cancel','작성 칸 접기')}</div></div>`;
+    const editing = `<div class="tl-editor">${editor}<div class="tl-actions">${act('samplePost','예문 넣기')}${go('preview','교재에서만 미리 보기')}${act('cancel','작성 칸 접기')}</div></div>`;
     const hint = !data.reply?'공항 도착 변경 글에 배차 회신 대기를 남겨 보세요.':!data.post?'무전기 3대와 충전기 견적은 별개 업무입니다. 새 글을 써 보세요.':'완료한 두 초안을 비교하세요. 실제로 게시된 글은 없습니다.';
     return task(hint)+`<div class="tl-box">
       <div class="tl-listhead"><b>업무요청 연습　·　게시물</b>${act('newPost','＋ 새 게시물 시작')}</div>
@@ -144,7 +144,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
       ${data.file&&data.under==='공유'?info('팀 SharePoint · 동문 공지','12월 24일 오전 7시 숙소 출발, 현장 동문 집결. 세 분의 안내문 수신 확인 완료.')+
         `<p>3번 안내문은 수신 확인을 마쳤습니다. 다음 날 출근 차량은 7번에서 따로 확인합니다.</p>
         ${act('openCar','7번 차량 기록 열기')}
-        ${data.fileDone?item(rows[6])+jump(4):''}`:''}</div>`;
+        ${data.fileDone?item(rows[6])+'<p>필수 연습은 여기까지입니다. 실습 창을 닫고 교재로 돌아가세요.</p>'+jump(4,'선택 · 통역 요청 →'):''}`:''}</div>`;
   }
   function interpreter(){
     return task('별도 목록에 현장 통역 한 건을 넣습니다. 통역은 24일 아침, 답변은 23일까지 필요합니다.')+`
@@ -171,6 +171,13 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     if(k==='newPost')data.mode='new';
     if(k==='reply')data.mode='reply';
     if(k==='cancel')data.mode='';
+    if(k==='samplePost'){
+      if(data.mode==='reply')input.reply='배차 회신 대기 중입니다.';
+      else if(data.mode==='new'){
+        input.subject='무전기 견적 요청';
+        input.message='무전기 3대와 충전기 포함 견적 요청';
+      }
+    }
     if(k==='restartPosts'){data.mode='';data.reply='';data.post=null;input.reply=input.subject=input.message='';}
     if(k==='preview'){
       if(data.mode==='reply'){
@@ -321,14 +328,14 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     if(page===2&&!data.noted)return both('B가 문의했습니다. 답을 기다리는 상태와 새 메모를 직접 기록하세요.',
       choice('status','상태',['접수','진행','완료'])+field('memo','처리메모')+
       `<p>원래 글자를 모두 지운 뒤 다음처럼 씁니다.</p><p><b>${waitMemo}</b></p>
-      <div class="tl-actions">${go('save','B가 변경 내용 저장')}${act('undoMemo','메모 되돌리기')}</div>`);
+      <div class="tl-actions">${act('fillWait','문의 예문 넣기')}${go('save','B가 변경 내용 저장')}${act('undoMemo','메모 되돌리기')}</div>`);
     if(page===2)return both('저장한 값과 건수 확인 · A가 읽을 차례입니다.',
       info('확인할 세 값','B, 진행, 회신 대기입니다. 접수 2건과 진행 4건을 합하면 미완료 6건입니다.')+
       go('readA','A가 다시 열기')+(data.checked?info('기준 8건과 별도인 다음 상황','두 객실만 가능하다는 답이 오면 한 객실은 여전히 미정입니다. 이 가정은 값에 반영하지 않습니다.')+jump(3):''));
     return both('이번 연습에서 바꾼 세 값만 처음처럼 되돌리세요.',
       info('처음 적어 둔 값',role(true)+' · 접수 · '+origin.memo)+
       choice('restoreOwner','담당자',['A','B'])+choice('restoreStatus','상태',['접수','진행','완료'])+
-      field('restoreMemo','처리메모')+go('restore','복구한 값 확인'));
+      field('restoreMemo','처리메모')+`<div class="tl-actions">${act('fillOrigin','처음 메모 넣기')}${go('restore','복구한 값 확인')}</div>`);
   }
   function doSix(k){
     if(k.startsWith('pair')){
@@ -349,6 +356,8 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     }
     if(k==='readB'){data.reopened=true;tell('B와 접수를 확인했습니다. 아직 숙소에 문의하기 전입니다.',true);}
     if(k==='undoMemo')input.memo=origin.memo;
+    if(k==='fillWait')input.memo=waitMemo;
+    if(k==='fillOrigin')input.restoreMemo=origin.memo;
     if(k==='save'){
       if(input.status!=='진행')return tell('문의는 했지만 답을 받지 못했습니다. 진행으로 바꾸세요.');
       if(compact(input.memo)!==compact(waitMemo))return tell('문의한 사실과 회신 대기가 드러나도록 아래의 굵은 예문과 같은 내용으로 적으세요.');
@@ -397,6 +406,9 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     draw();
     const next = lab.querySelector(`button[data-tl="${key}"]`) || body;
     next.focus({preventScroll:true});
+    if(key==='samplePost'||key==='fillWait'||key==='fillOrigin'){
+      next.closest('.tl-editor,.tl-edit')?.scrollIntoView({block:'center'});return;
+    }
     if(key==='reply'||key==='newPost'){
       const writer=lab.querySelector('.tl-editor input');writer.focus({preventScroll:true});writer.scrollIntoView({block:'center'});return;
     }
@@ -405,7 +417,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
   });
   reset();
   const lessonStep=activity===undefined?1:activity+1+(activity>=4?1:0);
-  const start={4:[0,1,0,1,2,2,3,0],5:[0,0,1,2,3,3,4,2],6:[0,0,0,1,2,2,3,4]}[n][lessonStep-1];
+  const start={4:[0,1,0,1,2,2,3,0],5:[0,0,0,2,3,3,4,2],6:[0,0,0,1,2,2,3,4]}[n][lessonStep-1];
   if(start)enter(start);
   draw();
 };

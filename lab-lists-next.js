@@ -98,7 +98,7 @@
       const mode=def?'열 만들기 '+(added+1)+' / 3':count===8?'8건 검산':count<3?'있는 요청에 덧쓰기':count<5?'새 요청 한 줄 넣기':'여러 줄을 한꺼번에 입력하기';
       let body='';
       if(def){
-        const firstLook=added===0&&activity===0;
+        const firstLook=added===0&&(!activity||activity===1);
         body=firstLook?`<div class="ll-task"><h3>먼저 준비된 세 줄을 읽어 보세요</h3>
           <p>첫날과 별도인 예시입니다. 1번은 업체에 문의한 뒤라 진행, 2번 숙소는 접수, 3번 안내는 완료입니다.</p></div>
           <div class="ll-action ll-bar">${button('column','+ 열 추가')}<span>세 줄을 확인한 뒤 ‘구분’ 열을 만듭니다.</span></div>`:
@@ -168,6 +168,23 @@
         `<input type="${k==='date'?'date':'text'}" ${attrs} maxlength="75" value="${esc(value)}" autocomplete="off">`;
       return `<label>${labels[k]}${control}</label>`;
     }
+    // Leave the learner's decisions (status, owner, date, category, urgency) untouched.
+    const exampleButton=(id,hasTitle)=>scratch?'':button('text-'+id,hasTitle?'예시 제목·메모 넣기':'예시 메모 넣기','ll-example');
+    function insertExample(id,trigger){
+      const row=source[id-1];
+      let inserted=false;
+      for(const k of ['title','memo']){
+        const input=ax('#row-'+id+'-'+k);
+        if(!input||input.value.trim())continue;
+        input.value=row[k];
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        inserted=true;
+      }
+      const message=inserted?'비어 있던 글 칸만 채웠습니다. 나머지 칸은 직접 골라 주세요.':'입력한 글을 유지했습니다. 예시로 바꾸고 싶은 칸만 비운 뒤 다시 누르세요.';
+      const hint=trigger.parentElement.querySelector('.ll-example-tip');
+      hint.textContent=message;
+    }
+    const exampleTools=(id,hasTitle)=>scratch?'':`<div class="ll-bar ll-write">${exampleButton(id,hasTitle)}<span role="status" class="ll-example-tip">빈칸만 채웁니다. 넣은 뒤에도 고칠 수 있습니다.</span></div>`;
     function openItem(key){
       const id=key==='add'?count+1:Number(key.slice(5));
       if(key==='add' && count<3)return feedback('이미 등록한 제목입니다. 기존 요청의 편집을 누릅니다.',true);
@@ -177,6 +194,7 @@
       ax('.ll-action').hidden=true;
       ax('.ll-editor').innerHTML=`<h3>${key==='add'?'새 항목':'편집'} · ${id}번</h3>
         ${id===1&&count===0?`<div class="ll-replay">${button('replay','접수부터 다시 연습')}<p>처음 세 칸만 접수 시점으로 바꿉니다. 구분·긴급도·처리메모는 그대로 남습니다. 다시 맞춰 저장해 보세요.</p></div>`:''}
+        ${exampleTools(id,keys.includes('title'))}
         <div class="ll-fields">${keys.map(k=>cell(row,k)).join('')}</div>
         <div class="ll-bar">${button('submit','저장','ll-primary')}${button('back','취소')}</div>`;
       feedback(scratch?'이 사본에서는 예시와 다른 값도 저장됩니다. 실제 이름이나 회사 정보는 적지 마세요.':'숫자와 시각을 눈으로 대조하세요. 메모를 직접 입력하거나 예시 문장을 복사할 수 있습니다.');
@@ -200,9 +218,10 @@
         <div class="ll-grid">${editable.map(r=>`<div class="ll-gridrow"><div class="ll-caption">
         <strong>${r.id}번</strong><details${r.id===6?' open':''}><summary>입력할 내용 확인</summary>
         <p>${allKeys.map(k=>r[k]).join('　·　')}</p></details></div>
+        ${exampleTools(r.id,true)}
         <div class="ll-cells">${allKeys.map(k=>cell(entries[r.id-1]||{id:r.id},k)).join('')}</div></div>`).join('')}</div>
         ${button('submit','그리드 보기 종료','ll-primary')}`;
-      feedback(scratch?'바꾸고 싶은 칸을 눌러 고칩니다. 다른 연습 화면과 회사 대장에는 반영되지 않습니다.':'6~8번의 제목과 처리메모는 직접 입력합니다. 날짜 입력 칸의 달력 모양을 누르면 날짜를 고를 수 있습니다.');
+      feedback(scratch?'바꾸고 싶은 칸을 눌러 고칩니다. 다른 연습 화면과 회사 대장에는 반영되지 않습니다.':'제목과 처리메모는 직접 쓰거나 예시로 넣습니다. 나머지는 각 줄의 ‘입력할 내용 확인’을 보고 고르세요.');
     }
     function submitRow(){
       const inGrid=!!ax('.ll-grid');
@@ -333,6 +352,7 @@
       if(!key) return;
       if(key==='reset') start();
       else if(editing){
+        if(key.startsWith('text-'))return insertExample(Number(key.slice(5)),event.target.closest('button[data-ll]'));
         if(key==='back') drawRows('취소했습니다. 저장하기 전 상태입니다.');
         else if(key==='replay')replayPickup();
         else if(key==='submit'){submitRow();if(ax('[aria-invalid]'))return;}

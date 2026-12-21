@@ -129,10 +129,12 @@ function show(n){
  const pics=ids.filter(k=>window.shots?.[k]&&window.windowGuides?.[k]&&window.screenUses?.[k]);
  const extra=inside('.fl-context')&&['logs','logReview'].includes(key)?help[n===9?'soloLog':'soloRun']:null;
  const practice=n&&!shared.some(([,name])=>name===key);
+ const instructions=practice&&n>1?inside('[data-instructions]')?.dataset:null;
  q('#explainTitle').textContent=title||'교재 사용 안내';
  content.innerHTML=`<div class="help-reading">
  <p class="help-badge">${practice?n+'회차 가상 실습 · 교재 안에서만 연습합니다.':'교재 도구 · 설명을 닫으면 보던 창으로 돌아갑니다.'}</p>
  <h3>어떤 창인가요?</h3><p>${why}</p><h3>무엇을 보나요?</h3><p>${what}</p><h3>그다음에는요?</h3><p>${next}</p>
+ ${instructions?`<h3>${instructions.subject} · 실습 순서</h3>${instructions.instructions}`:''}
  ${extra?`<h3>${extra[0]}</h3><p>${extra[1]} ${extra[2]}</p>`:''}
  ${pics.length?`<h3>실제 화면과 비교하기</h3><p class="sub">사진을 열어 버튼 위치를 살펴보세요. 사진에서는 입력하거나 저장할 수 없습니다.</p><div class="groupBtn">${pics.map(k=>`<button class="soft" data-show="${k}">${shots[k][0]} ›</button>`).join('')}</div>`:''}
  <button type="button" class="primary" data-help-close>설명 닫고 이어가기</button></div>`;
