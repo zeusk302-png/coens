@@ -10,10 +10,13 @@
 | 4~6 | [Teams에서 알릴 곳 고르기](https://zeusk302-png.github.io/coens/#4) | 원본 목록 연결, 늦은 입실에 관한 교대 인계 문장 |
 | 7~9 | [긴급 업무 판단](https://zeusk302-png.github.io/coens/#7) | 연습 목록에서 시작하는 조건과 작성, 두 실행의 결과 비교 |
 
-- 회당 120분으로 60분에 10분간 쉽니다. 회차를 고르고 **수업 시작**을 누릅니다. 활동 사이를 이동할 때 화살표 키도 쓸 수 있습니다.
+- 회당 120분으로 60분에 10분간 쉽니다. 첫날은 **처음부터 시작하기**, 2~9회차는 **수업 시작**을 누릅니다. 양쪽 화살표 키로 단계를 넘길 수 있습니다.
+- 첫 10분에 [9회 과정 지도](https://zeusk302-png.github.io/coens/?map=0#1/1)와 창 사용법을 익히고, 10~25분에는 [회사 계정과 앱 소개](https://zeusk302-png.github.io/coens/?map=1#1/2)에서 핵심 앱 6개, 도착 변경 예시, 추가 앱 12개와 확인 문제를 엽니다. 이 과정의 첫 실습은 35~50분 대장 만들기, 50~57분 첫 등록, 57~60분 다시 열기 순서입니다.
+- **교재에서 연습**은 별도 계정 없이 진행합니다. **M365 교육 계정**은 승인된 교육 공간이 있을 때만 고릅니다. 실습 위의 **다음 설명**은 안내 문장만 바꿉니다. 직접 입력한 정보는 같은 교재 탭을 열어 둔 동안 유지됩니다. 다른 활동으로 이동하면 사용하던 타이머가 일시 정지합니다.
+- 마무리의 **혼자 풀어 보기**에는 회차별 추가 과제와 풀이가 있습니다. [첫날 과제](handout.html#solo1)와 [마지막 날 과제](handout.html#solo9)를 예로 볼 수 있습니다.
 - **원문 8건**은 12월 23일 10시 기준입니다. **후속 회신 연습**에서는 그 이후 상황을 각각 따로 판단합니다. 답이 기준 대장에 반영되지는 않습니다.
 - **[창과 탭부터 알아보기](https://zeusk302-png.github.io/coens/?intro=1#1)**에서 브라우저 탭, 주소 표시줄, 메뉴, 입력 칸 등을 9개의 번호로 익힙니다.
-- **화면 해설**에서 한국어 웹 화면 39장을 확대해 봅니다. 그림 또는 이름을 누르면 290개 영역 중 해당 부분이 강조됩니다. 여는 순서, 기능, 조작 결과와 돌아오는 방법을 같이 읽을 수 있습니다. [Lists 열 종류](https://zeusk302-png.github.io/coens/?screen=lists-choice#1/4), [Teams 탭](https://zeusk302-png.github.io/coens/?screen=teams-channel&part=4#5/3), [Power Automate 조건](https://zeusk302-png.github.io/coens/?screen=flow-branch#8/4)을 예로 볼 수 있습니다.
+- **화면 해설**에서 한국어 웹 화면 50장을 확대해 봅니다. 그림 또는 이름을 누르면 342개 영역 중 해당 부분이 강조됩니다. 여는 순서, 기능, 조작 결과와 돌아오는 방법을 같이 읽을 수 있습니다. [Lists 열 종류](https://zeusk302-png.github.io/coens/?screen=lists-choice#1/4), [Teams 탭](https://zeusk302-png.github.io/coens/?screen=teams-channel&part=4#5/3), [Power Automate 조건](https://zeusk302-png.github.io/coens/?screen=flow-branch#8/4)을 예로 볼 수 있습니다.
 - 각 부분에서 **기능 설명**, **업무 예시**, **해보기**를 번갈아 누르세요. [조건 카드의 네 탭](https://zeusk302-png.github.io/coens/?screen=flow-compare&part=10&mode=example#8/4)처럼 사진에 보이는 탭과 검색 필터를 골라 비교할 수 있습니다. 주황색은 설명할 위치를 표시하며 원래 캡처 속 선택 표시는 바뀌지 않습니다.
 - **회차별 업무 예시**는 9회차의 기존 시간표 안에서 골라 볼 수 있는 36개 상황입니다. 질문에 답하거나 [달력](https://zeusk302-png.github.io/coens/?example=3#4), [검토 결과](https://zeusk302-png.github.io/coens/?example=3#8), [교대 알림](https://zeusk302-png.github.io/coens/?example=2#9)의 조건을 바꾸며 비교할 수 있습니다. 예시마다 별도 연습 데이터가 있으며 승인, 게시, 예약은 교재 안에서만 가정합니다.
 - **이 창 설명**을 누르면 자료실, 요청 원문, 각 회차의 가상 실습 등 현재 창에 맞는 도움말이 열립니다. 위에 뜬 창부터 닫으면 입력하던 곳으로 돌아갑니다. Power Automate 편집기는 연결 전 화면입니다. **가상 실습**의 실행 기록은 연습용입니다. 교재는 Microsoft 계정에 접속하거나 업무를 전송하지 않습니다.

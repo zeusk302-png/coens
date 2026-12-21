@@ -71,3 +71,41 @@
   .listlab .ll-tabs button {flex:1 1 44%}
   .listlab .ll-bar>strong {flex-basis:100%}
 }
+
+.listlab .ll-fields>label:last-child:nth-child(odd) {grid-column:1/-1}
+.listlab .ll-editor .ll-opts label:last-child,.listlab .ll-editor .ll-fields label:last-child:nth-child(even){grid-column:auto}
+.listlab :is(input:not([type=checkbox]),textarea){width:100%;min-width:0;padding:7px 9px;min-height:44px;border-radius:6px;border:1px solid #9ab6b4;background:white;color:var(--ll-ink);font:inherit;font-weight:500;line-height:1.4}
+.listlab input[type=checkbox]{accent-color:var(--ll-accent);width:20px;height:20px;vertical-align:middle}
+.listlab :is(input,textarea):focus-visible,.listlab [aria-invalid=true]{outline:3px solid #ad5600;outline-offset:2px}
+.listlab summary{color:#005d53;font-weight:700;padding:5px 0;cursor:pointer}
+.listlab details[open]>p{margin-bottom:9px}
+.listlab .ll-editor>.ll-bar,.listlab .ll-editor>.ll-grid,.listlab .ll-sort{margin:10px 0}
+.listlab .ll-result table{overflow-wrap:anywhere}
+.listlab .ll-join[open],.listlab .ll-gridrow,.listlab .ll-rule{padding:12px;border-radius:9px;border:1px solid #bdd6d0;margin:10px 0}
+.listlab .ll-gridrow:focus-within {background:#f3faf8;border-color:var(--ll-accent)}
+.listlab .ll-cells{display:grid;grid-template-columns:minmax(125px,1.65fr) 90px 89px minmax(148px,1.2fr) 90px 90px minmax(155px,1.6fr);gap:7px}
+.listlab .ll-cells label,.listlab .ll-rule label{min-width:0;display:grid;gap:3px;align-content:start;font-size:.94em;font-weight:670}
+.listlab .ll-cells :is(input,select,textarea),.listlab .ll-rule select{min-width:0;max-width:100%;padding:6px 4px;font-weight:510;width:100%}
+.listlab .ll-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;margin-bottom:8px}
+.listlab .ll-caption details{flex:1}
+.listlab .ll-caption details p{margin:0}
+.listlab .ll-inline{color:#8b4600;font-weight:680;background:#fff1dc;padding:7px;margin-bottom:8px}
+.listlab .ll-rule-row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:center;margin:10px 0}
+.listlab .ll-rule>label{max-width:245px;border-left:4px solid var(--ll-accent);padding-left:12px}
+.listlab .ll-rule p{font-size:.94em;color:#435969;margin-top:5px}
+@container(max-width:995px){
+ .listlab .ll-cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .listlab .ll-cells label:first-child,.listlab .ll-cells label:last-child{grid-column:1/-1}
+}
+@container(max-width:610px){
+ .listlab .ll-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .listlab .ll-cells label:nth-child(4){grid-column:1/-1}
+ .listlab .ll-rule-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .listlab .ll-rule-row>b{grid-column:1/-1}
+ .listlab :is(.ll-rule,.ll-gridrow){padding:9px}
+ .listlab .ll-small{font-size:.9em}
+}
+@container(max-width:360px){
+ .listlab .ll-rule-row{grid-template-columns:1fr}
+ .listlab button{padding-inline:8px}
+}

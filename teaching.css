@@ -1,0 +1,99 @@
+/* 교재와 실습을 한 자리에서 따라가기 */
+.welcome-tip,.first-plan p,.photoTip,.guideFooter>span,.doNow small{font-size:.91rem;line-height:1.52;color:var(--muted)}
+.welcome-tip{margin-top:.65em}
+.first-plan{margin:1.85rem 0 2rem;border-top:1px solid var(--line);padding-top:1.35rem}
+.first-plan>div{margin:.85rem 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #bfd7d3;border-radius:14px;overflow:hidden;background:white}
+.planCard{text-decoration:none;text-align:left;display:flex;flex-direction:column;padding:1rem;gap:.4rem;color:var(--ink);min-width:0}
+.planCard+.planCard{border-left:1px solid var(--line)}
+.planCard b{color:var(--green);font-size:.92rem}
+.planCard strong{line-height:1.38;font-size:1.1rem}
+.planCard span{font-size:.9rem;color:var(--muted);line-height:1.5}
+.planCard:hover,.planCard:focus-visible{background:var(--soft);outline-offset:-3px}
+.altdate{border-left:4px solid #c48228;padding:.6em 1em;margin:0 0 1em;background:#fff7e4}
+#main:has(.lessonHead){padding-top:16px}
+.lessonH{margin:.38em 0 .28em}
+.question{font-size:1.01rem;line-height:1.56;max-width:none}
+.coachCard{margin-top:1.05rem;background:white;border:1px solid #bfd4d3;border-radius:16px;overflow:hidden}
+.coachTop,.nextLine,.modeBtns,.movePhoto,.guideFooter,.doNow,#labCue,.appQuick{display:flex;gap:.5rem;align-items:center}
+.coachTop{justify-content:space-between;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:#f0f6f3}
+.coachTop>b{color:var(--deep)}
+.coachTop label{color:var(--muted);font-size:.94rem;font-weight:630}
+#cueIndex{background:white;color:var(--deep);border:1px solid #b2cfca;border-radius:7px;min-height:40px;font-weight:700;padding:0 .35em;cursor:pointer;margin-left:.3em}
+.modeBtns{background:#dcebe6;border-radius:10px;padding:4px;gap:0;font-size:.94rem}
+.modeBtns button{padding:.41em 1em;font-weight:650;border-radius:7px;color:#36584e}
+.modeBtns [aria-pressed=true]{color:white;background:var(--deep)}
+.coachBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,47%);gap:1.35rem;padding:1.1rem 1.25rem}
+.say{display:flex;flex-direction:column;justify-content:space-between;gap:1.05rem}
+.instruction{font-weight:690;line-height:1.5;font-size:1.31rem;letter-spacing:-.022em}
+.doNow{margin-top:1rem;flex-wrap:wrap}
+.doNow small{width:100%}
+.nextLine{flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:.9rem}
+.nextLine button:disabled,#labCue button:disabled{opacity:.48;cursor:default}
+#shots .refView{background:none;padding:0;border:0;border-radius:0}
+#shots .refView .between{padding:0;margin-bottom:.34rem}
+#shots .refView .quiet{padding:0;min-height:32px}
+#shots .refView .shot{height:clamp(153px,24vh,310px);min-height:0}
+#shots .refView img{height:100%;max-height:clamp(153px,24vh,310px)}
+#shots .refView .bottomPic{margin:.5em 0 .4em;flex-wrap:nowrap;gap:.5em;font-size:.94rem;line-height:1.4}
+.movePhoto{gap:.35em;white-space:nowrap;color:#385c61}
+.movePhoto button,#labCue>button:first-child{display:grid;place-items:center;padding:0;background:var(--soft);color:var(--deep);border-radius:50%;height:36px;width:36px}
+.movePhoto button:hover,#labCue>button:first-child:hover{background:#d0ebe1}
+.appQuick,.guideFooter{margin-top:1rem;gap:.6rem 1rem;flex-wrap:wrap}
+.appQuick b{color:var(--muted);font-weight:650}
+.appQuick .groupBtn,.guideFooter .groupBtn{margin:0;gap:.44rem}
+.appQuick button,.guideFooter button{font-size:.92rem;min-height:41px;padding:.4em .7em}
+.guideFooter{margin-bottom:.5em}
+.steps [aria-current=step]{background:var(--soft)}
+.quiz:focus{outline-offset:6px}
+#labCue{background:#eef6f4;padding:.6rem .75rem;margin-bottom:.9rem;color:#164947;line-height:1.48;border-radius:10px;gap:.7rem}
+#labCue p{flex:1;font-weight:600}
+#labCue b{font-size:.93em}
+#labCue button:last-child{background:var(--deep);color:white;padding:.4em .7em}
+@media(min-width:891px) and (max-height:800px){
+ #main:has(.lessonHead){padding-top:9px}
+ .lessonH{font-size:1.78rem;margin:.23em 0}
+ .coachCard{margin-top:.75rem}
+ .coachTop{padding:.39rem 1rem}
+ .coachBody{padding:.7rem 1rem;gap:1rem}
+ .instruction{font-size:1.22rem}
+ .nextLine{padding-top:.6rem}
+ .say{gap:.6rem}
+ .doNow{margin-top:.65rem}
+ #shots .refView .shot,#shots .refView img{max-height:22vh}
+}
+@media(max-width:1150px){
+ .first-plan>div{grid-template-columns:repeat(2,1fr)}
+ .planCard:nth-child(odd){border-left:none}
+ .planCard:nth-child(n+3){border-top:1px solid var(--line)}
+ .coachBody{gap:.85rem;padding:1rem}
+ .nextLine button{padding:.52em .65em}
+}
+@media(max-width:805px){
+ .coachBody{grid-template-columns:1fr}
+ .coachTop{padding:.55rem .8rem}
+ .instruction{font-size:1.18rem}
+ .nextLine{gap:.3rem}
+ #labCue{flex-wrap:wrap;font-size:.94rem}
+ #labCue p{order:3;flex-basis:100%}
+ #labCue button:last-child{margin-left:auto}
+ #shots .refView .shot,#shots .refView img{height:clamp(145px,40vw,260px);max-height:260px}
+}
+@media(max-width:540px){
+ .planCard{padding:.8rem}
+ .planCard strong{font-size:1rem}
+ .coachCard{border-radius:12px}
+ .coachBody{padding:.85rem}
+ .modeBtns{width:100%;font-size:.88rem}
+ .modeBtns button{padding:.5em .35em;flex:1}
+ .coachTop label:only-child{margin-left:auto}
+ .nextLine button{font-size:.92rem;gap:.3em}
+ #shots .refView .between{gap:0}
+ #shots .refView .bottomPic{gap:.55em;flex-wrap:wrap}
+ #shots .shotLabel,#shots .refView .quiet{font-size:.84rem}
+ .lessonH{font-size:1.59rem}
+}
+@media(max-width:365px){
+ .planCard{padding:.52rem}
+ .nextLine button{padding:.5em;font-size:.89rem}
+ .nextLine svg{display:none}
+}

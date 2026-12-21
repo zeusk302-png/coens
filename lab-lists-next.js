@@ -12,7 +12,7 @@
   const ids = rows => rows.length ? rows.map(r => r.id).join('·') + '번' : '해당 없음';
   const date = value => value.slice(5).replace('-', '/');
 
-  window.makeListsLab = (root, lesson, rows) => {
+  window.makeListsLab = (root, lesson, rows, activity) => {
     const board = document.createElement('section');
     board.className = 'listlab';
     board.setAttribute('aria-label', '바다 07 · 업무요청_03 가상 실습');
@@ -30,13 +30,12 @@
       '24일 7시 숙소 출발용 대체 차량을 오늘 확인합니다. 김해공항에서 데려올 차량과 구분하세요.',
       '조끼 세 벌을 세고 인수까지 확인했습니다. 견적만 요청한 무전기와 진행 상태를 구분하세요.'
     ];
-    const original = {status:'', person:'', urgency:'', date:''};
     const views = [
       ['내 미완료', '본인이 맡은 접수와 진행을 찾으세요. 김해공항 배차 회신 외에 무엇을 확인해야 할까요?', {person:'본인'}],
       ['긴급 미완료', '모든 담당자의 긴급한 접수와 진행을 찾으세요. 오늘 밤 픽업과 내일 아침 출근을 각각 누가 맡았나요?', {urgency:'긴급'}],
       ['기한 초과 미완료', '2026년 12월 23일 전까지 확인하기로 한 접수와 진행을 찾으세요. 숙소 두 요청 중 어느 것이 기한을 넘겼나요?', {date:'2026-12-23'}]
     ];
-    let count, saved, target, filters;
+    let count, saved, target, filters, order, group;
     const ax = selector => board.querySelector(selector);
     const feedback = (text, warning = false) => {
       const el = ax('.ll-note');
@@ -47,158 +46,311 @@
       <div class="ll-bar"><strong>${title}</strong><span>${progress}</span>${button('reset','처음부터')}</div>
       <p class="ll-small">바다 07 · 2026년 12월 23일 아침을 가정한 가상 실습입니다. 회사 목록에 저장되지 않으며 교재를 새로고침하면 기록이 사라집니다.</p>`;
     const notice = '<p role="status" aria-live="polite" aria-atomic="true" class="ll-note"></p>';
-    const showTable = (list, canEdit) => {
-      const columns = ['번호와 제목','상태','담당자','마감일','구분','긴급도'];
-      if (editing) columns.push('처리메모');
-      if (canEdit) columns.push('작업');
-      ax('.ll-result').innerHTML = `
-        <div class="ll-count"><strong>${list.length}건</strong> ${ids(list)}</div>
-        ${list.length ? `<table><caption>업무요청_03 · 날짜는 2026년 월/일</caption>
-          <thead><tr>${columns.map(c => '<th scope="col">'+c+'</th>').join('')}</tr></thead>
-          <tbody>${list.map(r => {
-            const cells = [r.status, r.person, date(r.date), r.category, r.urgency];
-            if (editing) cells.push(r.memo);
-            return `<tr><th scope="row"><span>${r.id}</span> ${esc(r.title)}</th>
-              ${cells.map((v,i) => `<td data-label="${columns[i+1]}">${esc(v || '—')}</td>`).join('')}
-              ${canEdit ? `<td><button type="button" data-ll="edit-${r.id}" aria-label="${esc(r.title)} 편집">편집</button></td>` : ''}</tr>`;
-          }).join('')}</tbody></table>` : '<p>조건에 맞는 요청이 없습니다. ‘모든 항목’을 눌러 여덟 건으로 돌아오세요.</p>'}`;
+    const showTable=(list,canEdit)=>{
+      const keys=allKeys.slice(0,editing?4+added:7);
+      const part=data=>`<table><caption>업무요청_03 · ${scratch?'자유 연습용 사본':'2026년 월/일'}</caption>
+        <thead><tr>${keys.map(k=>'<th scope="col">'+(k==='title'?'번호와 제목':labels[k])+'</th>').join('')}${canEdit?'<th scope="col">작업</th>':''}</tr></thead>
+        <tbody>${data.map(r=>`<tr><th scope="row"><span>${r.id}</span> ${esc(r.title)}</th>
+           ${keys.slice(1).map(k=>`<td data-label="${labels[k]}">${esc(k==='date'?(scratch?r.date:date(r.date)):r[k]||'—')}</td>`).join('')}
+           ${canEdit?`<td><button type="button" data-ll="edit-${r.id}" aria-label="${esc(r.title)} 편집">편집</button></td>`:''}</tr>`).join('')}</tbody></table>`;
+      const groups=statusList.map(s=>[s,list.filter(r=>r.status===s)]).filter(([,v])=>v.length);
+      ax('.ll-result').innerHTML=`<div class="ll-count"><strong>${list.length}건</strong> ${ids(list)}</div>`+
+        (!list.length?'<p>조건에 맞는 요청이 없습니다. ‘모든 항목’을 누르면 전체 여덟 건이 돌아옵니다.</p>':
+          group?groups.map(([s,items])=>`<details open><summary>${s} · ${items.length}건</summary>${part(items)}</details>`).join(''):part(list));
     };
-    function drawRows(message = '') {
-      const r = source[count];
-      const list = source.slice(0, Math.max(3, count)).map((item,i) =>
-        i < count ? item : {...item, category:'', urgency:'', memo:''});
-      board.innerHTML = head('해외 기술자 입국과 현장 준비', `${count} / 8건 확인`) +
-        (r ? `<div class="ll-task"><h3>${r.id}번 · ${esc(r.title)}</h3>
-          <p>${checks[count]}</p>
-          <p>${[r.person, date(r.date)+' 마감', r.status, r.category, r.urgency].map(esc).join(' · ')}</p>
-          <p>처리메모에서 ‘${esc(r.memo)}’를 고르세요.</p></div>
-          <div class="ll-bar ll-action"><strong>표에 같은 제목이 있나요?</strong>${button('add','＋ 새 항목 추가','ll-primary')}</div>
-          <div class="ll-editor"></div>` :
-          '<div class="ll-task"><h3>세 건 편집과 다섯 건 추가를 마쳤습니다.</h3><p>접수 3건, 진행 3건, 완료 2건입니다. 짝에게 23일 20시 김해공항 도착과 24일 7시 숙소 출발 차량의 담당자와 회신 여부를 각각 말해 보세요.</p></div>') +
-        notice + '<div class="ll-result"></div>';
-      showTable(list, !!r);
-      feedback(message || '아래 표의 제목을 먼저 읽고, 해당 줄의 편집과 새 항목 추가 중 하나를 고르세요.');
+    const labels={title:'제목',status:'상태',person:'담당자',date:'마감일',category:'구분',urgency:'긴급도',memo:'처리메모'};
+    const statusList=['접수','진행','완료'];
+    const definitions=[
+      ['구분','선택 항목',categories,''],
+      ['긴급도','선택 항목',['일반','긴급'],'일반'],
+      ['처리메모','여러 줄 텍스트',[],'']
+    ];
+    const clean=str=>String(str||'').replace(/[\s,·.→➜\-]/g,'');
+    const same=(k,value,expected)=>k==='memo'?clean(value)===clean(expected):value.trim().replace(/\s+/g,' ')===expected;
+    const option=(key,label,opts,value='')=>field(key,label,[['','선택하세요'],...opts.map(v=>[v,v])],value);
+    let added, entries, joined, checking, scratch;
+    function enter(at,withCategory=false) {
+      joined=at>=0; scratch=false;
+      added=withCategory?1:at<0?0:3;
+      count=Math.max(0,at);
+      entries=source.slice(0,Math.max(3,count)).map((r,i)=>i<count?{...r}:{...r,category:'',urgency:'',memo:''});
+      checking='';
+      drawRows(joined?'위 단계까지 예시로 채웠습니다. 지금부터 직접 연습해 보세요.':'');
     }
-    function openItem(key) {
-      const r = source[count];
-      if (!r) return;
-      if (key === 'add' && count < 3) {
-        feedback(`‘${r.title}’은 이미 있습니다. 표에서 같은 제목 오른쪽의 ‘편집’을 누르세요.`,true);
-        return;
+    const joiner=()=>`<details class="ll-join"><summary>중간부터 합류하기　·　3건 / 5건 / 8건</summary>
+      <p>이 창의 표를 예시로 바꿉니다. 지금까지 직접 입력한 값은 사라집니다.</p>
+      <div class="ll-bar">${[[0,'열 준비 · 첫 편집'],[3,'세 건 보완 · 4번부터'],[5,'다섯 건 · 그리드부터'],[8,'여덟 건 · 검산부터']].map(([n,label])=>button('jump-'+n,label)).join('')}</div></details>`;
+    const listStatus=()=>`<div class="ll-bar ll-tabs">${['',...statusList].map((s,i)=>button('only-'+i,s||'모든 항목','',checking===s)).join('')}${button('grid','그리드 보기에서 편집')}${button('scratch',scratch?'기준 8건 복원':'혼자 해보기 · 사본 수정')}</div>`;
+    function drawRows(message='') {
+      const r=source[count], def=definitions[added];
+      const mode=def?'열 만들기 '+(added+1)+' / 3':count===8?'8건 검산':count<3?'있는 요청에 덧쓰기':count<5?'새 요청 한 줄 넣기':'여러 줄을 한꺼번에 입력하기';
+      let body='';
+      if(def){
+        body=`<div class="ll-task"><h3>‘${def[0]}’ 열을 만드세요</h3><p>${['이동·숙소·현장·조달 중 한 단어만 고릅니다. 처음에는 빈칸으로 둡니다.','일반·긴급 중 하나만 고릅니다. 처음에는 일반이 보이게 합니다.','바뀐 시각과 기다리는 회신을 적을 수 있게 여러 줄 텍스트로 만듭니다.'][added]}</p></div>
+          <div class="ll-action ll-bar">${button('column','+ 열 추가','ll-primary')}<span>항목은 여전히 3건</span></div>`;
+      }else if(r){
+        body=`<div class="ll-task"><h3>${r.id}번 · ${esc(r.title)}</h3><p>${checks[count]}</p>
+          <p>${r.person}　·　${date(r.date)} 마감　·　${r.status}　·　${r.category}　·　${r.urgency}</p><p>메모　${r.memo}</p></div>
+          <div class="ll-bar ll-action">${count<3?button('edit-'+r.id,'예제 '+r.id+'번 편집','ll-primary'):''}
+          ${button('add','＋ 새 항목 추가',count>=3 && count<5?'ll-primary':'')}
+          ${count>=5?button('grid','그리드 보기에서 편집','ll-primary'):''}</div>`;
+      }else{
+        body=`<div class="ll-task">${scratch?`<h3>자유 연습용 사본 · 8건</h3><p>짝과 7번 차량의 배정이 끝났다고 가정하세요. 편집에서 상태와 메모를 고친 뒤 완료만 걸러 확인해 보세요. 가상 값만 적습니다. ‘기준 8건 복원’을 누르면 연습 변경분이 사라집니다.</p>`:'<h3>상태별로 확인하세요</h3><p>접수와 진행은 각각 몇 건일까요? 같은 조달 요청 중 입고를 확인한 한 건을 찾으세요. 아래 상태를 하나씩 누른 뒤 모든 항목으로 돌아오세요.</p>'}</div>
+          <div class="ll-action">${listStatus()}</div>`;
       }
-      if (key !== 'add' && count >= 3) {
-        feedback('이번 요청은 아직 표에 없습니다. 기존 제목을 유지하고 ‘＋ 새 항목 추가’를 누르세요.',true);
-        return;
+      board.innerHTML=head(mode,(joined?'예시 합류 · ':'')+entries.length+'건')+joiner()+body+notice+'<div class="ll-editor"></div><div class="ll-result"></div>';
+      showTable(entries.filter(r=>!checking || r.status===checking),added===3);
+      const prompt=def?'표 윗줄에서 마지막 열을 확인하고 ‘+ 열 추가’를 누르세요.':count<3?'같은 제목의 기존 요청을 찾으세요. 새로 적으면 중복됩니다.':count<5?'새 제목이므로 새 항목을 추가하세요.':count<8?'그리드는 표 안에서 여러 칸을 고칠 때 씁니다. 6~8번의 빈 줄을 채워 보세요.':'세 건 보완, 다섯 건 추가로 여덟 건입니다. 한 줄은 편집, 여러 줄은 그리드로 고칠 수 있습니다.';
+      feedback(message||prompt);
+    }
+    function columnEditor() {
+      const [name,kind,opts,base]=definitions[added];
+      ax('.ll-action').hidden=true;
+      ax('.ll-editor').innerHTML=`<h3>새 열 만들기</h3><div class="ll-fields">
+       ${pick('kind','종류',['한 줄 텍스트','선택 항목','여러 줄 텍스트'])}
+       <label>열 이름<input data-name autocomplete="off" maxlength="20" placeholder="${name}"></label></div>
+       ${opts.length?`<p>한 칸에 한 단어씩 넣으세요. Tab 키로 다음 칸으로 이동할 수 있습니다.</p><div class="ll-fields ll-opts">
+       ${opts.map((v,i)=>`<label>선택지 ${i+1}<input data-opt autocomplete="off" maxlength="25" placeholder="${v}"></label>`).join('')}
+       ${field('initial','기본값',[['','빈칸'],...opts.map(v=>[v,v])],'')}</div><div class="ll-bar">
+       <label><input type="checkbox" data-multiple> 여러 항목 선택</label>
+       <label><input type="checkbox" data-custom> 새 값 허용</label></div>`:''}
+       <div class="ll-bar">${button('add-col','열 저장','ll-primary')}${button('back','취소')}</div>`;
+      feedback('열 이름과 종류를 따로 입력하세요. 선택 항목은 기본값과 허용할 값도 확인합니다.');
+      ax('[data-ll-field=kind]').focus({preventScroll:true});
+    }
+    function fail(input,hint){
+      input.focus({preventScroll:true});
+      feedback(hint,true);
+      input.setAttribute('aria-invalid','true');
+      input.scrollIntoView({block:'nearest'});
+      if(ax('.ll-note').getBoundingClientRect().top<0) ax('.ll-note').scrollIntoView({block:'nearest'});
+    }
+    function saveColumn(){
+      const [name,kind,opts,base]=definitions[added], nameInput=ax('[data-name]'), type=ax('[data-ll-field=kind]');
+      if(type.value!==kind) return fail(type,name+' 열에는 '+kind+'를 고르세요.');
+      if(nameInput.value.trim()!==name)return fail(nameInput,'열 이름은 '+name+'입니다. 선택지와 구분하세요.');
+      const inputs=Array.from(board.querySelectorAll('[data-opt]'));
+      for(const [i,v] of opts.entries()){
+        if(inputs[i].value.trim()!==v)return fail(inputs[i],(i+1)+'번 칸에는 ‘'+v+'’ 한 단어만 넣으세요.');
       }
-      if (key !== 'add' && key !== 'edit-'+r.id) {
-        feedback(`지금 처리할 제목은 ‘${r.title}’입니다. 제목을 다시 대조하세요.`,true);
-        return;
+      if(opts.length){
+        const init=ax('[data-ll-field=initial]');
+        if(init.value!==base) return fail(init,base?'새 항목의 기본값을 일반으로 정합니다.':'구분의 기본값은 빈칸으로 둡니다.');
+        if(ax('.ll-editor input:checked')) return fail(ax('.ll-editor input:checked'),'여러 항목 선택과 새 값 허용을 모두 꺼야 한 값만 고릅니다.');
       }
-      ax('.ll-action').hidden = true;
-      ax('.ll-editor').innerHTML = `<h3>${count<3?'항목 편집':'새 항목'} · ${esc(r.title)}</h3>
-        <div class="ll-fields">${count<3 ? '' : pick('person','담당자',['본인','짝'])}
-        ${pick('category','구분',categories)}${pick('urgency','긴급도',['일반','긴급'])}
-        ${pick('memo','처리메모',[source[(count+1)%8].memo, source[(count+2)%8].memo, r.memo].sort((a,b) => a.localeCompare(b,'ko')))}</div>
+      added++;
+      drawRows(name+' 열을 추가했습니다. 열이 늘어도 요청은 세 건입니다.');
+    }
+    const allKeys=Object.keys(labels);
+    function cell(r,k){
+      const id='row-'+r.id+'-'+k;
+      const opt={status:statusList,person:['본인','짝'],category:categories,urgency:['일반','긴급']}[k];
+      const attrs=`aria-label="${r.id}번 ${labels[k]}" id="${id}" data-ll-field="${k}" data-row="${r.id}"`;
+      const value=r[k]||'';
+      const control=opt?`<select ${attrs}>${['',...opt].map(x=>`<option value="${x}"${value===x?' selected':''}>${x||'선택'}</option>`).join('')}</select>`:
+        k==='memo'?`<textarea ${attrs} rows="2" maxlength="160">${esc(value)}</textarea>`:
+        `<input type="${k==='date'?'date':'text'}" ${attrs} maxlength="75" value="${esc(value)}" autocomplete="off">`;
+      return `<label>${labels[k]}${control}</label>`;
+    }
+    function openItem(key){
+      const id=key==='add'?count+1:Number(key.slice(5));
+      if(key==='add' && count<3)return feedback('이미 등록한 제목입니다. 기존 요청의 편집을 누릅니다.',true);
+      if(count<8 && id!==count+1)return feedback('먼저 '+(count+1)+'번 ‘'+source[count].title+'’을 처리하세요.',true);
+      const row=entries[id-1]||{id,status:'접수',urgency:'일반'};
+      const keys=id<4&&count<3?allKeys.slice(4):allKeys;
+      ax('.ll-action').hidden=true;
+      ax('.ll-editor').innerHTML=`<h3>${key==='add'?'새 항목':'편집'} · ${id}번</h3>
+        <div class="ll-fields">${keys.map(k=>cell(row,k)).join('')}</div>
         <div class="ll-bar">${button('submit','저장','ll-primary')}${button('back','취소')}</div>`;
-      feedback('위의 요청을 보고 빈칸을 채우세요. 제목과 마감일, 상태는 연습용으로 미리 넣었습니다.');
-      ax('select').focus({preventScroll:true});
+      feedback(scratch?'이 사본에서는 예시와 다른 값도 저장됩니다. 실제 이름이나 회사 정보는 적지 마세요.':'숫자와 시각을 눈으로 대조하세요. 메모를 직접 입력하거나 예시 문장을 복사할 수 있습니다.');
+      ax('.ll-editor [data-ll-field]').focus({preventScroll:true});
     }
-    function submitRow() {
-      const r = source[count];
-      for (const select of board.querySelectorAll('select')) {
-        if (r[select.dataset.llField] !== select.value) {
-          feedback(`${select.parentElement.firstChild.textContent} 칸을 위의 요청과 맞춰 보세요. 아직 저장하지 않았습니다.`,true);
-          select.focus({preventScroll:true});
-          return;
+    function grid(){
+      const editable=entries.length===8?source:source.slice(count);
+      ax('.ll-action').hidden=true;
+      ax('.ll-result').innerHTML='';
+      ax('.ll-editor').innerHTML=`<div class="ll-bar"><h3>그리드 보기　·　${editable.length}줄</h3>${button('submit','그리드 보기 종료','ll-primary')}${button('back','취소')}</div>
+        <p>빈칸을 눌러 입력하세요. Tab 키는 다음 칸, Shift와 Tab은 앞 칸입니다. 날짜는 2026년 12월입니다. 종료를 누르면 이 교재에서만 답을 확인합니다.</p>
+        <div class="ll-grid">${editable.map(r=>`<div class="ll-gridrow"><div class="ll-caption">
+        <strong>${r.id}번</strong><details${r.id===6?' open':''}><summary>입력할 내용 확인</summary>
+        <p>${allKeys.map(k=>r[k]).join('　·　')}</p></details></div>
+        <div class="ll-cells">${allKeys.map(k=>cell(entries[r.id-1]||{id:r.id},k)).join('')}</div></div>`).join('')}</div>
+        ${button('submit','그리드 보기 종료','ll-primary')}`;
+      feedback(scratch?'바꾸고 싶은 칸을 눌러 고칩니다. 다른 연습 화면과 회사 대장에는 반영되지 않습니다.':'6~8번의 제목과 처리메모는 직접 입력합니다. 날짜 입력 칸의 달력 모양을 누르면 날짜를 고를 수 있습니다.');
+    }
+    function submitRow(){
+      const inGrid=!!ax('.ll-grid');
+      const next=entries.map(r=>({...r}));
+      let max=count;
+      for(const input of board.querySelectorAll('.ll-editor [data-ll-field]')){
+        const id=Number(input.dataset.row),k=input.dataset.llField,expected=source[id-1][k];
+        input.removeAttribute('aria-invalid');
+        if(scratch&&!input.value.trim())return fail(input,id+'번 '+labels[k]+' 칸에 가상 값을 넣어 주세요.');
+        if(!scratch&&!same(k,input.value,expected)){
+          const msg=id+'번의 ‘'+labels[k]+'’ 칸을 확인하세요. 연습값은 ‘'+expected+'’입니다. 입력 중인 다른 값은 그대로 남아 있습니다.';
+          if(inGrid){
+            let tip=input.closest('.ll-gridrow').querySelector('.ll-inline');
+            board.querySelectorAll('.ll-inline').forEach(el=>el.remove());
+            tip=document.createElement('p');tip.className='ll-inline';tip.setAttribute('role','alert');tip.textContent=msg;
+            input.closest('.ll-gridrow').querySelector('.ll-caption').after(tip);
+            input.setAttribute('aria-invalid','true');input.focus({preventScroll:true});input.scrollIntoView({block:'center'});
+            feedback(msg,true);return;
+          }
+          return fail(input,msg);
         }
+        if(!next[id-1]) next[id-1]={id};
+        next[id-1][k]=input.value.trim();max=Math.max(max,id);
       }
-      count++;
-      drawRows(count === 8 ? '공항 픽업은 본인, 현장 출근은 짝이 회신을 기다립니다. 동문 안내는 수신 확인까지 끝났습니다.' :
-        count < 4 ? `${r.id}번을 편집했습니다. 요청은 여전히 세 건입니다. 다음 제목을 찾아보세요.` :
-        `${r.id}번을 추가해 총 ${count}건입니다. 다음 요청으로 넘어가세요.`);
+      entries=next;count=max;checking='';
+      drawRows(scratch?'자유 연습용 표를 수정했습니다. 고친 줄을 다시 찾아 상태와 메모를 대조하세요.':count===8?'모두 8건입니다. 상태 버튼으로 확인한 뒤 필요하면 다시 편집하세요.':count<4?'같은 줄에 저장했습니다. 전체 3건입니다.':'저장했습니다. 전체 '+entries.length+'건입니다.');
     }
-    function matches(rule) {
-      return source.filter(r =>
-        (!rule.status || (rule.status === 'open' ? ['접수','진행'].includes(r.status) : r.status === rule.status)) &&
-        (!rule.person || r.person === rule.person) && (!rule.urgency || r.urgency === rule.urgency) &&
-        (!rule.date || r.date < rule.date));
+    const blank={status:'',person:'',urgency:'',date:'',op1:'',val1:'',join:'',op2:''};
+    function matches(rule){
+      let list=source.filter(r=>{
+        if(target===2){
+          const left=!rule.op1||!rule.val1||(rule.op1==='ne'?r.status!==rule.val1:r.status===rule.val1);
+          const right=!rule.op2||!rule.date||(rule.op2==='lt'?r.date<rule.date:r.date<=rule.date);
+          return rule.join==='or'?left||right:left&&right;
+        }
+        return (!rule.status || (rule.status==='open'?r.status!=='완료':r.status===rule.status))
+          && (!rule.person || rule.person===r.person) && (!rule.urgency || rule.urgency===r.urgency);
+      });
+      if(order) list.sort((a,b)=>order*a.date.localeCompare(b.date));
+      return list;
     }
-    function drawViews(message = '') {
-      const current = views[target];
-      const complete = saved.every(Boolean);
-      board.innerHTML = head('교대할 때 열어 볼 개인 보기 만들기', `${saved.filter(Boolean).length} / 3개 저장`) +
-        `<div class="ll-bar ll-tabs">${button('all','모든 항목','',target===-1)}
-         ${views.map(([label],i) => button('view-'+i,(saved[i]?'✓ ':'')+label,'',target===i)).join('')}</div>
-         <div class="ll-task"><h3>${current ? current[0] : complete ? '여덟 건으로 돌아왔습니다' : '연습할 보기 이름을 누르세요'}</h3>
-         <p>${current ? current[1] : complete ? '세 보기에 모두 나온 공항 픽업은 한 요청입니다. 22일이 배차 확인 마감이고 23일 20시가 도착 예정입니다.' : '아직 저장하지 않은 이름을 누르면 조건을 처음부터 맞춰 볼 수 있습니다.'}</p></div>
-         ${current ? `<div class="ll-fields">
-           ${field('status','상태',[['','전체'],['open','접수와 진행'],['진행','진행만'],['접수','접수만'],['완료','완료만']],filters.status)}
-           ${field('person','담당자',[['','전체'],['본인','본인'],['짝','짝']],filters.person)}
-           ${field('urgency','긴급도',[['','전체'],['긴급','긴급'],['일반','일반']],filters.urgency)}
-           ${field('date','마감일',[['','제한 없음'],['2026-12-23','2026. 12. 23. 전'],['2027-01-13','2027. 1. 13. 전']],filters.date)}
-          </div><div class="ll-bar">${button('save',saved[target]?'조건 다시 확인':'개인 보기 저장','ll-primary')}
-          ${button('restore',saved[target]?'저장한 조건 복원':'조건 지우기')}
-          ${saved[target] && !complete ? button('next','다음 보기 연습') : ''}</div>` : ''}` +
-        notice + '<div class="ll-result"></div>';
-      showTable(matches(filters), false);
-      feedback(message || (current ? '조건을 고르면 아래 표가 곧바로 바뀝니다. 제목과 건수를 확인하고 저장하세요.' :
-        '필터를 모두 풀었습니다. 저장한 보기는 그대로 남습니다.'));
+    function advanced(){
+      return `<div class="ll-rule"><h3>현재 보기 편집　·　필터</h3>
+      <p>완료를 제외하고 12월 23일 아침보다 일찍 마감된 요청을 찾습니다. 빈 조건은 전체로 표시합니다.</p>
+      <div class="ll-rule-row"><b>① 상태</b>${field('op1','비교 방식',[['','선택하세요'],['eq','같음'],['ne','같지 않음']],filters.op1)}
+      ${option('val1','상태 값',statusList,filters.val1)}</div>
+      ${field('join','두 줄을 잇는 말',[['','선택하세요'],['and','그리고'],['or','또는']],filters.join)}
+      <div class="ll-rule-row"><b>② 마감일</b>${field('op2','비교 방식',[['','선택하세요'],['lt','보다 작음'],['le','작거나 같음']],filters.op2)}
+      ${field('date','기준일',[['','선택하세요'],['2026-12-23','2026. 12. 23.'],['2027-01-13','2027. 1. 13.']],filters.date)}</div>
+      <p>‘그리고’는 두 조건을 모두 만족해야 남깁니다. ‘또는’은 하나만 맞아도 남깁니다. 잇는 말을 정하기 전에는 두 조건을 함께 적용합니다.</p></div>`;
     }
-    function saveView() {
-      const [name,,specific] = views[target];
-      const rule = {...original, status:'open', ...specific};
-      const wrong = Object.keys(rule).find(key => filters[key] !== rule[key]);
-      if (wrong) {
-        const hints = {
-          status:'상태를 ‘접수와 진행’으로 맞추세요. 지금은 건수가 같아도 새 접수가 들어오면 결과가 달라집니다.',
-          person:rule.person ? '담당자를 본인으로 골라 보세요.' : '짝의 일도 포함하려면 담당자를 전체로 돌리세요.',
-          urgency:rule.urgency ? '긴급도에서 긴급을 골라 보세요.' : '긴급도를 전체로 돌려 일반 요청도 포함하세요.',
-          date:rule.date ? '기준일은 2026년 12월 23일입니다. 1월 기준으로 보면 미완료 여섯 건이 모두 기한을 넘깁니다.' : '이 보기에서는 마감일을 제한하지 않습니다.'
+    function drawViews(message=''){
+      const current=views[target];
+      const complete=saved.every(Boolean);
+      const regular=`<div class="ll-fields">
+       ${field('status','상태',[['','전체'],['open','접수와 진행'],['진행','진행만'],['접수','접수만'],['완료','완료만']],filters.status)}
+       ${field('person','담당자',[['','전체'],['본인','본인'],['짝','짝']],filters.person)}
+       ${field('urgency','긴급도',[['','전체'],['긴급','긴급'],['일반','일반']],filters.urgency)}
+      </div>`;
+      const saveBar=current?`<div class="ll-bar">
+        ${button('save',saved[target]?'조건 다시 확인':'개인 보기 저장','ll-primary')}
+        ${button('restore',saved[target]?'저장한 조건 복원':'조건 지우기')}
+        ${saved[target]&&!complete?button('next','다음 보기 연습'):''}
+      </div>`:'';
+      board.innerHTML=head('한 대장에 보기 세 개',saved.filter(Boolean).length+' / 3개 저장')+
+       `<details class="ll-join"><summary>중간부터 합류하기 · 저장된 보기 예시</summary><p>이 탭의 보기를 선택한 예시로 바꿉니다. 개인 보기는 수업 중인 이 창에서만 유지됩니다.</p>
+       <div class="ll-bar">${button('load-1','내 미완료까지')}${button('load-2','긴급까지')}${button('load-3','세 보기 모두')}</div></details>
+       <div class="ll-bar ll-tabs">${button('all','모든 항목','',target===-1)}
+         ${views.map(([name],i)=>button('view-'+i,(saved[i]?'✓ ':'')+name,'',target===i)).join('')}</div>
+       <div class="ll-task"><h3>${current?current[0]:complete?'같은 대장으로 돌아왔습니다':'먼저 원본 확인과 정렬을 연습하세요'}</h3>
+       <p>${current?current[1]:complete?'공항 픽업은 여러 보기에 나와도 원본 한 건입니다. 모든 항목을 누르면 조건을 풀고 원래 순서로 돌아갑니다.':'마감일을 오래된 순으로 놓은 뒤 상태를 바꿔 보세요. 상태별로 묶어 보기도 누르세요. 이 연습은 모든 항목을 누르면 풀립니다.'}</p></div>
+       ${target===2?advanced():regular}
+       ${saveBar}
+       ${notice}
+       <div class="ll-bar ll-sort">${button('sort-1','마감일 · 오래된 순','',order===1)}${button('sort-2','마감일 · 최신순','',order===-1)}${button('group',group?'그룹 해제':'상태별로 묶어 보기','',group)}</div>
+       <div class="ll-result"></div>`;
+      showTable(matches(filters),false);
+      feedback(message || (current?'조건을 고르면 아래 표의 제목과 건수가 바뀝니다. 원하는 조건을 모두 정한 뒤 저장하세요.':'필터와 정렬을 풀었습니다. 저장된 보기 옆에는 ✓가 나타납니다.'));
+    }
+    function goal(i){
+      return i===2?{...blank,op1:'ne',val1:'완료',join:'and',op2:'lt',date:'2026-12-23'}:
+        {...blank,status:'open',...views[i][2]};
+    }
+    function saveView(){
+      const rule=goal(target), wrong=Object.keys(rule).find(k=>rule[k]!==filters[k]);
+      if(wrong){
+        const hints={
+          status:'상태를 접수와 진행으로 맞추세요. 지금은 건수가 같아도 새 접수가 들어오면 결과가 달라집니다.',
+          person:rule.person?'담당자를 본인으로 골라 보세요.':'짝의 일도 포함하려면 담당자를 전체로 돌리세요.',
+          urgency:rule.urgency?'긴급도에서 긴급을 골라 보세요.':'긴급도를 전체로 돌려 일반 요청도 포함하세요.',
+          op1:'첫 줄은 끝난 일을 제외합니다. 같지 않음을 고르세요.',val1:'첫 줄의 상태 값은 제외할 상태인 완료입니다.',
+          join:'두 조건을 모두 만족해야 합니다. 그리고를 고르세요. 또는을 쓰면 이미 끝난 일이나 내일 마감인 일도 남습니다.',
+          op2:'23일 당일 마감은 아직 늦지 않았습니다. 마감일은 보다 작음으로 맞추세요.',
+          date:'기준일은 2026년 12월 23일입니다. 1월 기준으로 보면 미완료 여섯 건이 모두 기한을 넘깁니다.'
         };
-        feedback(hints[wrong] + ' 저장한 조건은 바뀌지 않았습니다.',true);
+        feedback(hints[wrong]+' 저장한 조건은 바뀌지 않았습니다.',true);
+        ax('[data-ll-field="'+wrong+'"]').focus({preventScroll:true});
         return;
       }
-      saved[target] = {...filters};
-      const list = matches(filters);
-      const report = ['공항 픽업, 22시 이후 입실, 방문 일정표를 확인합니다.','공항 차량과 출근 차량은 모두 회신 대기 중입니다.','기한이 지난 숙소 요청은 후속 인원의 객실 한 개 연장입니다.'];
-      drawViews(`‘${name}’ ${list.length}건을 저장했습니다. ${ids(list)}입니다. ${report[target]} ` +
-        (target === 2 ? '마감일을 1월 13일 전으로 바꿔 여섯 건을 확인한 뒤 ‘저장한 조건 복원’을 눌러 보세요.' :
-          saved.every(Boolean) ? '모든 항목을 눌러 여덟 건으로 돌아가세요.' : '체크 표시가 없는 다음 보기를 열어 보세요.'));
+      saved[target]={...filters};
+      const list=matches(filters);
+      const report=['배차 회신, 늦은 입실, 방문 날짜를 확인합니다.','공항 차량과 출근 차량은 모두 회신 대기 중입니다.','기한이 지난 숙소 건은 후속 인원의 객실 한 개 연장입니다.'];
+      drawViews('‘'+views[target][0]+'’ 조건을 저장했습니다. '+list.length+'건 · '+ids(list)+'입니다. '+report[target]+
+        (target===2?' 기준일만 1월 13일로 바꾸어 여섯 건을 확인한 뒤 저장한 조건 복원을 누르세요.':' 다른 보기로 이동했다가 다시 열어 보세요.'));
     }
-    function start() {
-      count = 0;
-      target = 0;
-      saved = [null,null,null];
-      filters = {...original};
-      if (editing) drawRows();
+    function start(){
+      target=-1; order=0;group=false;saved=[null,null,null];filters={...blank};
+      if(editing) enter(-1);
       else drawViews();
     }
-    board.addEventListener('change', event => {
-      if (editing || !event.target.matches('select[data-ll-field]')) return;
-      filters[event.target.dataset.llField] = event.target.value;
-      const list = matches(filters);
-      showTable(list,false);
-      feedback(`현재 ${list.length}건 · ${ids(list)}. ` + (saved[target] ?
-        '비교 중입니다. 저장한 보기에는 영향을 주지 않습니다.' : '원하는 조건을 모두 맞췄다면 개인 보기를 저장하세요.'));
+    board.addEventListener('change',event=>{
+      if(editing||!event.target.matches('select[data-ll-field]')) return;
+      filters[event.target.dataset.llField]=event.target.value;
+      const list=matches(filters);showTable(list,false);
+      feedback('현재 '+list.length+'건 · '+ids(list)+'. '+(saved[target]?'비교 중입니다. 저장한 조건은 그대로입니다.':target===-1?'임시로 봅니다. 모든 항목을 누르면 풀립니다.':'조건이 맞으면 개인 보기를 저장하세요.'));
     });
-    board.addEventListener('click', event => {
-      const key = event.target.closest('button[data-ll]')?.dataset.ll;
-      if (!key) return;
-      if (key==='reset') start();
-      else if (editing) {
-        if (key==='back') drawRows('입력을 취소했습니다. 표는 그대로입니다.');
-        else if (key==='submit') submitRow();
+    board.addEventListener('click',event=>{
+      const key=event.target.closest('button[data-ll]')?.dataset.ll;
+      if(!key) return;
+      if(key==='reset') start();
+      else if(editing){
+        if(key==='back') drawRows('취소했습니다. 저장하기 전 상태입니다.');
+        else if(key==='submit'){submitRow();if(ax('[aria-invalid]'))return;}
+        else if(key==='column') columnEditor();
+        else if(key==='add-col'){saveColumn();if(ax('[aria-invalid]'))return;}
+        else if(key.startsWith('jump-')) enter(Number(key.slice(5)));
+        else if(key==='grid')grid();
+        else if(key==='scratch'){
+          scratch=!scratch;checking='';
+          if(!scratch) entries=source.map(r=>({...r}));
+          drawRows(scratch?'사본을 열었습니다. 다른 값도 저장할 수 있습니다.':'표를 연습 전 기준 8건으로 복원했습니다.');
+        }
+        else if(key.startsWith('only-')){
+          checking=['',...statusList][Number(key.slice(5))];
+          const list=entries.filter(r=>!checking||r.status===checking);
+          drawRows((checking||'모든 항목')+' '+list.length+'건 · '+ids(list)+'. 필터를 바꿔도 원래 여덟 건이 남아 있습니다.');
+        }
         else openItem(key);
-      } else if (key==='save') saveView();
-      else {
-        if (key==='all') target = -1;
-        if (key==='next') target = saved.findIndex(s => !s);
-        if (key.startsWith('view-')) target = Number(key.slice(5));
-        filters = {...(saved[target] || original)};
-        drawViews(saved[target] ? '저장한 조건으로 다시 열었습니다. 아래 제목과 건수를 대조하세요.' : '');
+      }else if(key==='save') saveView();
+      else if(key==='group'||key.startsWith('sort-')){
+        if(key==='group') group=!group;
+        else order=key==='sort-1'?1:-1;
+        drawViews('현재 '+matches(filters).length+'건입니다. 묶음 제목을 눌러 접고 펼칠 수 있습니다. 순서를 바꾸거나 묶어도 요청은 사라지지 않습니다.');
+      }else{
+        if(key==='all') target=-1;
+        if(key==='next') target=saved.findIndex(s=>!s);
+        if(key.startsWith('view-'))target=Number(key.slice(5));
+        if(key.startsWith('load-')){
+          const at=Number(key.slice(5));saved=views.map((_,i)=>i<at?goal(i):null);
+          target=at-1;
+        }
+        order=0;group=false;filters={...(saved[target]||blank)};
+        drawViews(saved[target]?(key.startsWith('load-')?'저장된 예시를 불러왔습니다.':'저장한 조건으로 돌아왔습니다.'):key==='restore'?'연습 중인 조건을 지웠습니다.':'');
       }
-      if (board.getBoundingClientRect().top < 0) board.scrollIntoView({block:'start'});
+      const wrap=board.closest('#inside');
+      if(!wrap)return;
+      if(editing && ax('.ll-editor').children.length){
+        const cue=ax('.ll-task');
+        if(cue)cue.scrollIntoView({block:'start'});
+      }else if(!editing && ['save','group','sort-1','sort-2','restore'].includes(key)){
+        ax('.ll-note').scrollIntoView({block:'center'});
+      }else if(!editing && key==='view-2'){
+        ax('.ll-rule').scrollIntoView({block:'start'});
+      }else wrap.scrollTop=0;
     });
-    start();
+    // 처음 들어온 활동의 앞부분만 예시로 제공한다. 재방문하면 기존 DOM을 유지한다.
+    if(editing&&activity>=2)enter([0,0,0,0,3,5,8][activity],activity===2);
+    else if(!editing&&activity>=3){
+      const count=[0,0,0,1,1,2,3][activity];
+      order=0;group=false;
+      saved=views.map((_,i)=>i<count?goal(i):null);
+      target=[-1,-1,-1,0,1,2,2][activity];
+      filters={...(saved[target]||blank)};
+      drawViews('앞에서 만들었던 보기 '+count+'개를 예시로 준비했습니다.');
+    }else start();
   };
 })();

@@ -78,6 +78,34 @@ textarea.filled{border-left:4px solid var(--green)}
 .keyBlock ol{padding-left:1.6em}
 .keyBlock li+li{margin-top:.23em}
 .bottom{padding-bottom:2.6em}
+
+.session .extraLink{display:inline-block;margin-top:.95rem;padding:.55em .9em;background:var(--pale);font-size:.94em;border-radius:7px;text-decoration:none;font-weight:680}
+.extraLink:hover{text-decoration:underline}
+#solo summary{cursor:pointer;font-size:1.12rem;font-weight:760;color:var(--green);list-style-position:inside}
+#solo summary:focus-visible{outline:3px solid #b65b00;outline-offset:3px}
+#solo{padding:1.1rem clamp(15px,3vw,32px)}
+#solo .picker{display:flex;gap:.45rem;flex-wrap:wrap;margin:1em 0}
+#solo .picker button{flex:1 1 4em;padding:.45em .3em;font-size:.94rem}
+#solo .picker button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#solo .test{margin-top:.8em;border-top:1px solid var(--rule);padding-top:1.05em}
+#solo .prompt{margin:.7em 0;background:#f0f5fa;padding:1em;border-left:4px solid #335d86;border-radius:0 8px 8px 0;line-height:1.7}
+#solo .prompt p+p{margin-top:.45em}
+#solo .answer{display:block;margin:.85em 0;font-weight:650}
+#solo .answer input{display:block;border:1px solid #a4babe;border-radius:.4em;background:#fbfdfd;margin-top:.35em;width:100%;padding:.55em .65em;min-height:44px;font-weight:450;min-width:0}
+#solo .answer input[inputmode=numeric]{max-width:10em}
+#solo .answer input:read-only{background:#f1f5f5;color:#243d52}
+#solo .review{background:var(--pale);margin:1em 0 0;border-radius:10px;padding:1em}
+#solo .review .mark{display:flex;gap:.65em;align-items:flex-start;margin:.65em 0;cursor:pointer;border-top:1px solid #bad4cd;padding-top:.65em}
+#solo .mark input{width:1.3em;height:1.3em;flex-shrink:0;accent-color:var(--green);margin:.14em 0 0}
+#solo .review .right{color:#005b49;font-weight:720}
+#solo .review .wrong,#solo .ask{color:#8b3a0b;font-weight:660}
+#solo .result{display:flex;gap:.55em 1em;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:.7em}
+#solo .result output{font-size:1.11em;font-weight:720;color:#005548}
+#solo .goBack{display:inline-block;margin-top:1.1em}
+#solo .ask{margin-top:.5em}
+@media screen and (max-width:530px){#solo .picker{display:grid;grid-template-columns:repeat(3,1fr)}#solo .review,#solo .prompt{padding:.75em}}
+
+
 @media screen and (max-width:800px){
  .gridTable,.gridTable tbody{display:block}
  .gridTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -146,10 +174,10 @@ textarea.filled{border-left:4px solid var(--green)}
     <p>해외 기술자 세 분이 김해공항에 두 시간 늦게 도착합니다. 본점에서 접수한 여덟 건을 읽고, 다음 사람이 바로 확인할 수 있게 기록하세요.</p>
     <details class="screen" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">실습지 창은 어떻게 쓰나요?</summary>
       <p>아래의 회차 이름을 누르면 그 회차로 내려갑니다. 요청 8건은 참고할 자료입니다. 답을 적는 흰 칸을 한 번 누른 뒤 글을 씁니다. 위쪽 숫자는 답을 적은 문항 수이며 점수는 아닙니다.</p>
-      <p>‘예시 답안 보기’를 누르면 아래에 비교할 답이 열립니다. ‘실습지 인쇄’는 인쇄 미리 보기를 엽니다. 답안을 숨기면 정답을 빼고 출력할 수 있습니다. 답을 보관하려면 이 창을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p>
+      <p>‘예시 답안 보기’는 기본 27문항의 답안을 엽니다. ‘혼자 해 보기’에는 회차별로 독립 과제와 채점 버튼이 한 개씩 있습니다. ‘실습지 인쇄’는 인쇄 미리 보기를 엽니다. 답안을 숨기면 정답을 빼고 출력할 수 있습니다. 답을 보관하려면 이 창을 닫기 전에 인쇄하거나 PDF로 저장하세요.</p>
     </details>
     <nav class="parts" aria-label="실습지 바로 가기">
-      <a href="#references">요청 8건</a><a href="#lists">1~3회차 대장</a><a href="#teams">4~6회차 협업</a><a href="#flows">7~9회차 자동화</a><a href="#solutions" id="answerJump" hidden>예시 답안</a>
+      <a href="#references">요청 8건</a><a href="#lists">1~3회차 대장</a><a href="#teams">4~6회차 협업</a><a href="#flows">7~9회차 자동화</a><a href="#solo">혼자 해 보기 9개</a><a href="#solutions" id="answerJump" hidden>예시 답안</a>
     </nav>
     <div class="progress">
       <progress id="progress" max="27" value="0" aria-label="작성한 문항 수"></progress><b id="count">0 / 27문항 작성</b>
@@ -161,6 +189,14 @@ textarea.filled{border-left:4px solid var(--green)}
   </header>
   <noscript>실습 문항을 불러오려면 브라우저의 자바스크립트를 켜고 같은 폴더의 case-rows.js와 case-notes.js를 함께 열 수 있게 해 주세요.</noscript>
   <p id="warning" role="alert" hidden></p>
+  <details id="solo" class="sheet screen">
+    <summary>혼자 해 보기　·　선택 과제 9개</summary>
+    <p class="context">회차를 고른 뒤 가상 상황을 혼자 풀어 보세요. 입력 칸 세 개를 채우고 ‘채점 기준과 답 보기’를 누르면 숫자는 자동으로 채점됩니다. 나머지 두 답은 기준에 맞으면 직접 표시하세요.</p>
+    <p class="tip">이 화면만으로 풀 수 있습니다. 회사 계정이나 실제 실행 기록은 필요 없습니다. 사람은 A·B로 적고 이름이나 연락처는 쓰지 마세요. 추가 과제는 기본 27문항과 별개입니다. 저장·전송·인쇄하지 않으며 새로고침하면 지워집니다.</p>
+    <div id="soloPicker" class="picker" role="group" aria-label="혼자 해 볼 회차 선택"></div>
+    <div id="soloTests"></div>
+  </details>
+
   <section id="references" class="sheet" aria-labelledby="refTitle">
     <p class="partNumber">바다 07　/　교육용 가상 사례</p>
     <div class="sectionTitle"><h2 id="refTitle">본점에 들어온 요청 8건</h2><span>2026년 12월 23일 10시 · 한국 시간</span></div>
@@ -322,6 +358,252 @@ textarea.filled{border-left:4px solid var(--green)}
     page.append(foot)
     $('work').append(page)
   })
+  // Each exercise starts from an independent fictional situation. Only the numeric answer is marked automatically.
+  const challenges = [
+    {
+      name:'인원수가 달라진 날',
+      story:['새 교육용 대장에 ① 기술자 두 명 공항 픽업, ② 같은 두 명의 늦은 입실 확인, ③ 다음 날 출입증 준비를 접수했습니다.',
+        '팀에서 픽업 인원을 세 명으로 바꿨습니다. 같은 차량으로 계속 진행하고, ③만 출입증 수령까지 마쳤습니다.'],
+      number:['전체 대장에 몇 줄이 남아야 하나요?',3,'①의 인원수만 바뀌었습니다. 완료된 ③도 원래 대장에 남습니다.'],
+      notes:[
+        ['팀에 알릴 곳과 다음 교대자가 찾을 기록을 각각 어디에 둘까요?','Teams로 변경을 알리고 Lists의 원래 ①을 수정한다는 두 가지를 모두 썼습니다.'],
+        ['미완료만 보여 주면 어떤 요청이 남나요? 그 뒤 전체는 어떻게 볼까요?','① 픽업과 ② 입실이 남고 필터를 풀면 ③ 출입증도 다시 보인다고 설명했습니다.']
+      ]
+    },
+    {
+      name:'새 소식과 새 요청 분리하기',
+      story:['교육용 대장에는 무전기 견적 한 줄이 있고 아직 문의 전입니다. 12월 26일에 견적을 문의했고 답은 아직 없습니다.',
+        '별도로 28일 현장 출근 차량을 준비해 달라는 긴급 요청이 들어왔습니다. 담당은 B, 답변 기한은 27일입니다. 차량은 아직 문의 전입니다.'],
+      number:['두 소식을 모두 기록한 뒤 대장은 몇 줄인가요?',2,'견적은 기존 줄의 진행 소식이고 차량은 별개의 요청입니다.'],
+      notes:[
+        ['무전기 건의 상태와 처리메모를 적으세요.','기존 건은 진행으로 두고 26일 견적 문의와 회신 대기를 모두 남겼습니다.'],
+        ['차량의 구분, 담당, 상태, 긴급도, 마감일을 순서대로 쓰세요.','이동, B, 접수, 긴급, 12월 27일로 구별했습니다. 28일은 차량이 필요한 날입니다.']
+      ]
+    },
+    {
+      name:'한 교대자의 작업만 찾기',
+      story:['12월 26일 오전의 연습 대장입니다. 각 줄의 순서는 담당자, 마감일, 상태, 긴급도입니다.',
+        '① A · 24일 · 진행 · 긴급　② A · 25일 · 완료 · 긴급',
+        '③ B · 25일 · 접수 · 일반　④ A · 26일 · 접수 · 긴급',
+        '긴급도와 무관하게 오늘보다 먼저 기한이 지난 미완료만 모으고 담당자별로 묶습니다.'],
+      number:['두 사람의 결과를 합치면 몇 건인가요?',2,'①과 ③입니다. 오늘 마감과 완료한 건은 제외합니다.'],
+      notes:[
+        ['어떤 두 조건을 어떻게 연결해야 할까요?','상태가 완료가 아니면서 마감일이 12월 26일보다 앞서야 합니다. 두 조건을 그리고로 묶었습니다.'],
+        ['가장 오래된 것부터 두 요청의 번호와 담당자를 쓰세요.','마감일이 더 이른 ① A를 먼저, 다음에 ③ B를 적었습니다.']
+      ]
+    },
+    {
+      name:'양식 한 번으로 어느 날에 표시될까요?',
+      story:['기술자 네 명의 12월 29일 통역 요청을 양식으로 한 번 접수했습니다. 답변 기한은 27일이고 긴급으로 표시했습니다.',
+        '달력은 마감일을 기준으로 합니다. 교육용 대장에서는 긴급한 줄만 주황색으로 강조합니다. Teams에는 이 통역 건에 관한 첫 글이 있습니다.'],
+      number:['달력의 12월 며칠에 요청이 보이나요?',27,'달력의 기준은 답변 마감일입니다. 통역 당일은 29일입니다.'],
+      notes:[
+        ['대장에 추가되는 줄 수와 색을 쓰고, 그 색으로 알 수 없는 사실을 한 가지 적으세요.','한 줄이 주황색으로 보입니다. 긴급을 뜻할 뿐 통역사 배정이나 예약이 완료됐다는 근거는 아닙니다.'],
+        ['통역사 회신 대기 소식과 별개의 노트북 조달 요청을 각각 어디에 쓸까요?','통역 진행 상황은 원래 글에 회신하고 노트북 조달은 별도 새 글로 구분했습니다.']
+      ]
+    },
+    {
+      name:'서로 같은 대장인지 검증하기',
+      story:['A가 여는 원본은 /sites/Blue/Lists/Requests07/AllItems.aspx 이고 8건입니다.',
+        'Teams 후보 ① /sites/Green/Lists/Requests07/AllItems.aspx 에도 같은 제목 8건이 있습니다.',
+        '후보 ② /sites/Blue/Lists/Requests07/AllItems.aspx?view=Open 에는 미완료 6건이 보입니다. 이 예시에서 물음표 뒤는 보기 조건입니다.'],
+      number:['원본과 같은 대장의 후보 번호를 쓰세요.',2,'사이트 Blue와 목록 Requests07이 모두 같고 보기만 다릅니다.'],
+      notes:[
+        ['두 건이 사라졌다는 말을 들었습니다. 어떤 조작을 먼저 하고 몇 건을 기대할까요?','같은 원본에서 모든 항목으로 돌아가 임시 필터를 지우고 8건을 확인합니다. 새로 입력하지 않습니다.'],
+        ['아직 연결하지 않은 채널에 탭을 붙이는 방법과, 동료가 못 열 때 확인할 점을 적으세요.','기존 목록을 연결합니다. 탭을 붙인 뒤에도 동료의 원본 접근 권한과 계정은 따로 확인합니다.']
+      ]
+    },
+    {
+      name:'담당자와 실제 수정자 구별하기',
+      story:['대체 숙소 검토 건의 기록입니다. A는 편집이 가능하고 B는 읽기 전용입니다. 상태가 진행으로 바뀔 때만 담당자에게 알리는 규칙을 가정합니다.',
+        '① 14시 A가 등록 · 담당 A · 접수　② 15시 A가 인계 · 담당 B · 접수',
+        '③ 16시 A가 B의 문의를 기록 · 담당 B · 진행　④ 17시 A가 메모 수정 · 담당 B · 진행',
+        '남은 방 하나의 대체 숙소 검토는 내부 승인을 받았습니다. 숙소에서 예약 확답은 아직 오지 않았습니다.'],
+      number:['어느 기록에서 알림 조건이 맞나요? 번호를 쓰세요.',3,'담당자 변경과 메모 수정은 제외됩니다. ③에서만 접수가 진행으로 바뀌었습니다.'],
+      notes:[
+        ['누가 기록을 수정했고, 누가 알림을 받을까요? 이유도 적으세요.','A가 편집했고 해당 시점의 담당자 B가 알림 대상입니다. B는 읽기만 가능합니다.'],
+        ['승인 내용을 인수인계할 때 상태와 남은 일을 어떻게 적을까요?','진행으로 두고 대체 숙소 검토 승인과 남은 한 객실의 실제 예약 확답 대기를 구분했습니다.']
+      ]
+    },
+    {
+      name:'한 번의 등록에 한 번의 안내',
+      story:['4조는 새 항목이 등록될 때만 자기 조 채널에 안내 글 하나를 남기는 가상 흐름을 정했습니다. 별도 조건은 없습니다.',
+        '09시 51번 ‘작업복 수령’을 등록했습니다. 09시 05분에 상태를, 09시 10분에 담당자를 수정했습니다. 09시 15분에는 52번 ‘통역 문의’를 새로 등록했습니다.'],
+      number:['채널에 생길 새 안내 글은 모두 몇 개인가요?',2,'51번과 52번의 최초 등록에 한 번씩입니다. 기존 행 수정은 시작 조건 밖입니다.'],
+      notes:[
+        ['어떤 시작 조건을 쓰며, 수정도 감지하면 왜 곤란할까요?','항목이 만들어진 경우에만 시작합니다. 수정에도 시작하면 51번에 대해 불필요한 글 두 개가 더 생길 수 있습니다.'],
+        ['마지막 글을 조 이름, 요청 번호와 제목이 들어가게 한 줄로 쓰세요.','[4조] 52번 · 통역 문의처럼 새로 등록한 항목의 번호와 제목을 사용했습니다. 실제 채널로 보내지 않습니다.']
+      ]
+    },
+    {
+      name:'어느 요청에 거부 사유를 남길까요?',
+      story:['2조 대장에서 61번 ‘버스 배차’는 긴급, 62번 ‘숙소 입실’은 일반입니다. 3조에도 같은 번호 61번이 있습니다.',
+        '이 예시 흐름은 2조의 새 긴급 건만 검토합니다. 검토자는 승차 인원 누락을 이유로 방금 올린 변경안을 거부했습니다.'],
+      number:['2조 대장에 결과를 반영할 원래 항목의 ID는 몇 번인가요?',61,'검토를 시작한 2조 61번 항목입니다. 다른 조의 같은 번호는 별개입니다.'],
+      notes:[
+        ['검토할 건을 정하는 비교식과 답을 받았을 때의 판단을 순서대로 쓰세요.','긴급도 값을 긴급과 비교한 뒤, 검토자 응답이 승인인지 거부인지 별도로 판단합니다.'],
+        ['거부 결과를 저장할 방법, 기록할 내용과 담당자의 다음 행동을 쓰세요.','같은 대장의 같은 줄을 업데이트합니다. 거부와 승차 인원 누락을 남기고 인원을 확인해 보완합니다. 62번은 유지합니다.']
+      ]
+    },
+    {
+      name:'아침 알림이 오지 않은 날',
+      story:['매일 한국 시간 오전 10시에 미완료만 모아 한 번 알리는 예약 흐름입니다. 10시 현재 현장 차량은 접수, 통역은 진행, 작업복은 완료입니다.',
+        '기록 ① 어제 10시 00분 01초 시작 · 5초 · 성공',
+        '기록 ② 오늘 10시 00분 03초 시작 · 7초 · 실패 · SharePoint 목록 읽기 401 · 알림 건너뜀',
+        '기록 ③ 오늘 10시 02분 10초 시작 · 2초 · 다른 흐름 성공'],
+      number:['대장을 직접 확인했을 때 오늘 알림에 들어갈 대상은 몇 건인가요?',2,'접수인 현장 차량과 진행인 통역입니다. 오늘 실제 알림은 전송되지 않았습니다.'],
+      notes:[
+        ['오늘 예약 실행의 시작 시각, 걸린 시간, 처음 실패한 단계를 쓰세요.','②의 10시 00분 03초, 7초, SharePoint 목록 읽기 401을 모두 찾았습니다.'],
+        ['흐름 소유자와 현장 담당자가 각자 먼저 할 일을 한 줄에 인계하세요.','흐름 소유자는 연결 계정과 인증 상태를 확인합니다. 현장 담당자는 알림만 기다리지 않고 차량과 통역 두 건을 대장에서 확인합니다.']
+      ]
+    }
+  ]
+
+  const challengeTabs=[]
+  const challengeBoxes=[]
+  function showChallenge(n, move=false){
+    $('solo').open=true
+    challengeTabs.forEach((button,i)=>{
+      const selected=n===i+1
+      button.setAttribute('aria-pressed',String(selected))
+      challengeBoxes[i].hidden=!selected
+    })
+    if(move){
+      $('solo').scrollIntoView({block:'start'})
+      challengeTabs[n-1].focus({preventScroll:true})
+    }
+  }
+  function visitChallenge(){
+    const m=/^#solo([1-9]?)$/.exec(location.hash)
+    if(!m)return
+    showChallenge(Number(m[1]||1),true)
+  }
+  challenges.forEach(({name,story,number,notes:criteria},i)=>{
+    const n=i+1
+    const jump=el('a',n+'회차 혼자 해 보기 →','extraLink screen')
+    jump.href='#solo'+n
+    $('s'+n).append(jump)
+    const tab=el('button',n+'회차')
+    tab.type='button'
+    tab.setAttribute('aria-pressed',String(!i))
+    tab.setAttribute('aria-controls','independent'+n)
+    tab.addEventListener('click',()=>{
+      showChallenge(n)
+      if(location.hash!=='#solo'+n)location.hash='solo'+n
+    })
+    $('soloPicker').append(tab)
+    challengeTabs.push(tab)
+    const box=el('article',undefined,'test')
+    box.id='independent'+n
+    box.hidden=i!==0
+    const text=el('div',undefined,'prompt')
+    story.forEach(s=>text.append(el('p',s)))
+    box.append(el('h3',n+'회차 · '+name),text)
+    const answers=[number[0],...criteria.map(a=>a[0])].map((q,k)=>{
+      const label=el('label',(k+1)+'. '+q,'answer')
+      const input=el('input')
+      input.type='text'
+      input.maxLength=k?180:6
+      input.autocomplete='off'
+      input.spellcheck=false
+      if(k===0) {
+        input.inputMode='numeric'
+        label.append(document.createTextNode(' (숫자만)'))
+      }
+      label.append(input)
+      box.append(label)
+      return input
+    })
+    const error=el('p','','ask')
+    error.setAttribute('role','alert')
+    const grade=el('button','채점 기준과 답 보기','action')
+    grade.type='button'
+    grade.setAttribute('aria-expanded','false')
+    grade.setAttribute('aria-controls','review'+n)
+    const review=el('section',undefined,'review')
+    review.id='review'+n
+    review.hidden=true
+    const first=el('p')
+    first.tabIndex=-1
+    review.append(first,el('p','두 문장은 표현이 달라도 됩니다. 내 답에 아래 내용이 모두 들어 있으면 해당 칸을 누르세요.','tip'))
+    let numberScore=0
+    const result=el('output')
+    result.setAttribute('aria-live','polite')
+    function updateScore(){
+      const points=numberScore+checks.filter(c=>c.checked).length
+      result.textContent=points+' / 3점'+(points===3?' · 스스로 확인 완료':' · 빠뜨린 내용을 다시 보세요')
+    }
+    const checks=criteria.map(([,answer],idx)=>{
+      const label=el('label',undefined,'mark')
+      const check=el('input')
+      check.type='checkbox'
+      check.autocomplete='off'
+      check.addEventListener('change',updateScore)
+      label.append(check,el('span',(idx+2)+'. '+answer))
+      review.append(label)
+      return check
+    })
+    const retry=el('button','답을 가리고 다시 풀기')
+    retry.type='button'
+    const line=el('div',undefined,'result')
+    line.append(result,retry)
+    review.append(line)
+    const back=el('a',n+'회차 기본 문항으로 돌아가기 ↑','goBack')
+    back.href='#s'+n
+    const hideReview=()=>{
+      review.hidden=true
+      grade.setAttribute('aria-expanded','false')
+      grade.textContent='채점 기준과 답 보기'
+      answers.forEach(field=>field.readOnly=false)
+      checks.forEach(c=>c.checked=false)
+    }
+    retry.addEventListener('click',()=>{
+      hideReview()
+      answers.forEach(field=>field.value='')
+      answers[0].focus()
+    })
+    grade.addEventListener('click',()=>{
+      if(!review.hidden){
+        hideReview()
+        answers[0].focus()
+        return
+      }
+      const normalized=answers[0].value.trim().normalize('NFKC')
+      const missing=answers.findIndex(field=>!field.value.trim())
+      if(missing!==-1||!/^\d+$/.test(normalized)){
+        const bad=!/^\d+$/.test(normalized)?0:missing
+        error.textContent=bad===0?'첫 칸에는 숫자만 입력하세요.':(bad+1)+'번에 먼저 내 생각을 짧게 적어 보세요.'
+        answers[bad].focus()
+        return
+      }
+      error.textContent=''
+      answers.forEach(field=>field.readOnly=true)
+      numberScore=Number(normalized)===number[1]?1:0
+      first.className=numberScore?'right':'wrong'
+      first.textContent='1. '+(numberScore?'맞았습니다. ':'다시 확인하세요. ')+'정답은 '+number[1]+'입니다. '+number[2]
+      grade.setAttribute('aria-expanded','true')
+      grade.textContent='기준을 가리고 내 답 수정'
+      review.hidden=false
+      updateScore()
+      first.focus({preventScroll:true})
+      review.scrollIntoView({block:'nearest'})
+    })
+    box.append(grade,error,review,back)
+    $('soloTests').append(box)
+    challengeBoxes.push(box)
+  })
+  window.addEventListener('hashchange',visitChallenge)
+  if(/^#solo[1-9]?$/.test(location.hash)){
+    visitChallenge()
+    window.addEventListener('pageshow',()=>document.fonts.ready.then(()=>requestAnimationFrame(visitChallenge)))
+  }
+  document.querySelectorAll('a[href^="#solo"]').forEach(link=>{
+    link.addEventListener('click',()=>{
+      if(location.hash===link.hash)visitChallenge()
+    })
+  })
+
+
   function readCase() {
     const i = Number($('choose').value)
     const n = notes[i]

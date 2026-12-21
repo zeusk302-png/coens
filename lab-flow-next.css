@@ -127,3 +127,47 @@
   .flowlab .fl-head, .flowlab .fl-head > div { gap: .28em; }
   .flowlab .fl-entry > div { flex-basis: 100%; }
 }
+
+/* The training copy keeps field labels and the expected result visible together. */
+.flowlab .fl-panel {
+  background:white;
+  padding:clamp(12px,2cqi,23px);
+  border-radius:12px;
+  border:1px solid var(--fl-line);
+  margin:.7em 0;
+}
+.flowlab .fl-panel h4 { margin:0 0 .6em; }
+.flowlab label { display:grid; gap:.33em; font-weight:650; margin:.68em 0; min-width:0; }
+.flowlab input,.flowlab select { min-width:0; max-width:100%; width:100%; font-weight:500; }
+.flowlab input {
+  border:1px solid #93abae;
+  min-height:46px;
+  border-radius:7px;
+  font-family:inherit;
+  font-size:1em;
+  line-height:1.5;
+  padding:.52em .65em;
+  color:var(--fl-ink);
+}
+.flowlab input:focus-visible { outline:3px solid #ad6109; outline-offset:2px; }
+.flowlab .fl-strip,.flowlab .fl-branches { display:flex; flex-wrap:wrap; align-items:center; gap:.35em; }
+.flowlab .fl-strip { margin:.7em 0; font-size:.92em; }
+.flowlab .fl-strip span { border-radius:5px; padding:.3em .6em; background:#f2f5f8; color:var(--fl-mute); }
+.flowlab .fl-strip [aria-current] { background:#18476b; color:white; font-weight:bold; }
+.flowlab .fl-fields { display:grid; grid-template-columns: minmax(0,1.6fr) repeat(2,minmax(0,1fr)); gap:.6em; }
+.flowlab .fl-fields label { align-self:end; }
+.flowlab .fl-fields:has(label:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.flowlab .fl-branches { margin-top:1em; }
+.flowlab .fl-branches button { flex:1; border-top:4px solid var(--fl-line); min-width:7em; }
+.flowlab .fl-branches button:first-child { border-top-color:#18826a; }
+.flowlab .fl-branches button:nth-child(2) { border-top-color:#af562b; }
+.flowlab .fl-sub { padding:1em; border:1px dashed #9fb8ba; margin:1em 0 .2em; border-radius:9px; }
+.flowlab .fl-sample { margin:.6em 0; }
+.flowlab [data-fl^="open-"] b { display:block; }
+.flowlab .fl-feedback, .flowlab [data-fl], .flowlab [data-field] {scroll-margin-block:1em;}
+@container (max-width:700px) {
+  .flowlab .fl-fields,.flowlab .fl-fields:has(label:nth-child(2):last-child) { display:block; }
+  .flowlab .fl-sub { padding:.65em; }
+  .flowlab input,.flowlab select { font-size:16px; }
+  .flowlab button { min-width:0; overflow-wrap:anywhere; }
+}

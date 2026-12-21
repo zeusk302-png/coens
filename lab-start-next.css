@@ -76,3 +76,11 @@
   .startlab td:first-child { width:100%; font-size:1em }
   .startlab td:nth-child(n+3)::before { content:attr(data-label) ' '; color:#506978; font-size:.85em }
 }
+
+.startlab .sl-text {display:grid; gap:4px}
+.startlab .sl-text input {font:inherit;color:var(--sl-ink);background:white;min-width:0;width:100%;padding:.55em;border-radius:6px;border:1px solid #7b9697}
+.startlab details summary {color:#006559;font-weight:690;cursor:pointer;min-height:36px}
+.startlab .sl-resume {margin-bottom:8px}
+.startlab .sl-resume[open] {padding:10px;border:1px solid #c7d8d3;border-radius:10px}
+.startlab details[open] p {margin:.5em 0}
+.startlab [data-sl=exampleName]{color:#00564f;font-size:.95em}

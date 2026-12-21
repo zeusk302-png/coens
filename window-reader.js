@@ -8,6 +8,7 @@
  let current='',selected=0,mode=0;
  // 촬영본과 같은 순서로 나열한다. 탭, 필터, 명령 단추를 구별한다.
  const compare={
+   'flow-params':['시작 카드 탭',4,5,6,7],
    'sp-site':['사이트 탭',2,3],
    'teams-chat':['대화 필터',1,9,10,11],
    'teams-channel':['채널 탭',1,2,3],
