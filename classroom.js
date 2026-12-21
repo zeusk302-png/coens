@@ -286,9 +286,11 @@ function syncReader(){
 }
 function queueSync(){if(!frame)frame=requestAnimationFrame(syncReader)}
 function seek(i,focus){
- const target=chapters[i-1];
+ const part=i===2&&n===1&&location.hash.match(/^#1[/]2[/]([a-z]+)$/)?.[1];
+ const topic=part&&document.getElementById('eco-'+part);
+ const target=topic||chapters[i-1];
  if(target){
-  if(focus)target.querySelector('h2').focus({preventScroll:true});
+  if(focus)(topic||target.querySelector('h2')).focus({preventScroll:true});
   window.scrollTo({top:Math.round(target.getBoundingClientRect().top+scrollY-nav.offsetHeight-6),behavior:'instant'})
  }else{
   if(focus)page.focus({preventScroll:true});
@@ -298,7 +300,7 @@ function seek(i,focus){
 }
 function render(event){
  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
- const m=location.hash.match(/^#([1-9])(?:[/](\d+))?$/);
+ const m=location.hash.match(/^#([1-9])(?:[/](\d+)(?:[/][a-z]+)?)?$/);
  const day=Number(m?.[1])||dates.indexOf(location.hash.slice(1))+1||1;
  if(day!==n){
   pauseClock();release.forEach(fn=>fn?.());release=[];
@@ -310,7 +312,7 @@ function render(event){
   nav=$('.readingBar');progress=$('.readTrack i');
   chapters=Array.from(page.querySelectorAll('.chapter'));
   nav.querySelector('[data-do=scale]').setAttribute('aria-pressed',document.documentElement.classList.contains('big'));
-  for(const [mount,element] of [[window.mountPort,$('#portStage')],[window.mountLessonModel,$('#lesson3d')]]){
+  for(const [mount,element] of [[window.mountPort,$('#portStage')],[window.mountLessonModel,$('#lesson3d')],[window.mountEcosystem,$('#ecoMap')]]){
    try{release.push(mount(element,n))}catch(e){console.warn('입체 화면 대신 본문 설명을 표시합니다.',e)}
   }
   tick()

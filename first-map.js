@@ -369,31 +369,6 @@
       <p class="fdi-aside"><b>길을 잃었다면</b>　맨 위에서 교재 탭의 이름을 한 번 누릅니다. 입력이 남아 있으면 새로고침을 미루세요. 연습값이 사라질 수 있습니다.</p>
     </section>`
   }
-  function firstBasics(){
-    return `<section class="fdi-unit">
-      <h3>Microsoft 365, 줄여서 M365</h3>
-      <p>마이크로소프트 삼육오는 한 계정으로 메일, 문서, 팀 대화와 파일 보관을 이용하는 서비스입니다. 한 가지 일을 처리하는 프로그램을 <b>앱</b>이라고 부릅니다. 보이는 앱은 회사가 부여한 사용권에 따라 다릅니다.</p>
-      <div class="fdi-diff">
-        <div><h4>개인 계정과 회사 계정</h4>
-          <p>${lessons[0][2]} 오른쪽 위 내 사진이나 이니셜을 눌러 조직 이름과 로그인한 주소를 확인합니다.</p>
-          <p>${lessons[0][3]}</p></div>
-        <div><h4>웹과 설치형</h4>
-          <p>웹은 Chrome(크롬) 같은 브라우저에서 사이트를 열어 씁니다. 설치형은 컴퓨터에 설치한 프로그램을 실행합니다. 같은 앱도 메뉴와 기능이 다를 수 있습니다.</p>
-          <p>오늘은 브라우저로 진행합니다. 교재와 연습 대장은 각각 별도 탭에 둡니다.</p></div>
-        <div><h4>클라우드와 내 컴퓨터</h4>
-          <p>클라우드는 인터넷을 통해 여는 저장 공간입니다. 권한이 있는 동료가 같은 원본을 열면 바뀐 내용도 함께 볼 수 있습니다. 컴퓨터에 내려받은 사본은 원본과 내용이 달라질 수 있습니다.</p>
-          <p>${lessons[2][3]}</p></div>
-      </div>
-      <div class="fdi-where">
-        <h4>어디에 저장되는지부터 확인합니다</h4>
-        <dl>
-          <div><dt>교재와 사진</dt><dd>아래 사진은 실제 업무용 계정으로 촬영한 예시입니다. 사진을 보는 동안 회사 자료는 바뀌지 않습니다.</dd></div>
-          <div><dt>가상 실습</dt><dd>회사에 로그인하지 않아도 입력과 저장을 연습할 수 있습니다. 가상의 요청만 쓰고 비밀번호와 실제 고객 정보는 넣지 않습니다.</dd></div>
-          <div><dt>회사 교육 사이트</dt><dd>저장하면 권한이 있는 동료도 볼 수 있습니다. 허용된 교육용 계정과 사이트가 확인된 경우에만 진행합니다.</dd></div>
-        </dl>
-      </div>
-    </section>`
-  }
   const introShots=[
     ['apps',319,365,'회사 앱 메뉴에서 오른쪽 첫 줄의 Outlook','화면 왼쪽 위 점 아홉 개를 누르면 앱 메뉴가 열립니다. 사진 오른쪽 첫 줄의 Outlook이 메일 입구입니다. 보이는 순서는 계정마다 다릅니다.'],
     ['teams-channel',435,171,'일반 채널의 게시물과 공유, 탭 추가','상단의 ‘일반’이 채널 이름입니다. 밑줄 친 ‘게시물’은 대화, ‘공유’는 파일과 링크를 보는 탭입니다. 이 줄의 ＋는 채널에 도구를 더하는 자리입니다.'],
@@ -404,8 +379,8 @@
   ]
   function firstRoles(){
     return `<section class="fdi-unit">
-      <h3>한 건의 요청을 여섯 앱에서 어떻게 다룰까요?</h3>
-      <p>메일을 받는 순간부터 배차를 확인하기까지, 앱별로 어떤 기록을 남길 수 있는지 살펴봅니다.</p>
+      <h3>여섯 앱에서 자주 쓰는 기능을 찾아봅시다</h3>
+      <p>실제 화면에서 위치를 먼저 찾고, 아래의 작은 그림으로 기능을 쓰면 어떤 결과가 남는지 살펴보세요. 사진 속 버튼을 눌러도 회사 자료는 바뀌지 않습니다.</p>
       ${apps.map((a,i)=>{
         const [key,w,h,alt,caption]=introShots[i]
         return `<div class="fdi-app fdi-${a.key}" style="--fd-color:${a.color}">
@@ -419,28 +394,28 @@
             <figure><div class="fdi-image"><img decoding="async" width="${w}" height="${h}" src="assets/classroom/${key}.jpg" alt="${alt}"></div>
               <figcaption><b>실제 화면</b>　${caption}</figcaption></figure>
           </div>
+          ${window.ecoFeatures(a.key)}
         </div>`
       }).join('')}
     </section>`
   }
-  function firstStory(){
-    const effect=['확인 기한은 하루 전인 22일','팀 공지 초안 준비 · 전송 없음','내 업무 파일에 초안','팀의 문서 보관함에 안내문','1건 · 진행 · 본인 · 22일 마감','긴급 확인 | 공항 픽업 차량 변경']
-    return `<section class="fdi-unit">
-      <h3>도착이 두 시간 늦어지면 어디에 무엇을 남길까요?</h3>
-      <p>가상의 픽업 요청 한 건을 시간 순서대로 읽어 봅니다. 담당자가 각 앱에 직접 기록하고 마지막에만 미리 설정한 자동화가 동작하는 예시입니다. 실제 게시와 전송은 없습니다.</p>
-      <ol class="fdi-story">${walk.map(([title,desc],i)=>`
-        <li>${introNum(i+1)}<div><h4>${apps[i].ko} · ${title}</h4><p>${desc}</p></div><strong>${effect[i]}</strong></li>`).join('')}</ol>
-      <p class="fdi-aside"><b>아직 남은 일</b>　배차 확인 문구는 만들어졌지만 차량 업체의 회신은 오지 않았습니다. 회신을 받을 때까지 요청은 ‘진행’으로 둡니다.</p>
+  function firstExtras(){
+    const groups=[
+      ['회의에서 나온 이야기를 모을 때',[3,7,8]],
+      ['누가 무엇을 할지 나눌 때',[4,5,6]],
+      ['입력 화면과 보고 자료를 만들 때',[9,10,11]]
+    ]
+    return `<section class="fdi-unit em-catalog">
+      <h3>다른 도구는 언제 꺼내 쓸까요?</h3>
+      <p>담당자와 기한은 Lists에 남겨 두고, 필요한 작업에 따라 다른 앱을 함께 씁니다. 회사의 사용권과 설정에 따라 표시되는 앱은 다를 수 있습니다.</p>
+      ${groups.map(([label,rows])=>`<h4 class="em-extra">${label}</h4><div class="fdi-more">${rows.map(index=>{
+        const [name,ko,purpose,ex,limit]=more[index]
+        return `<div><h4>${name} <span>${ko}</span></h4><p><b>${purpose}</b>　${ex}</p><p>${limit}</p></div>`
+      }).join('')}</div>`).join('')}
     </section>`
   }
-  function firstExtras(){
-    return `<section class="fdi-unit">
-      <h3>문서, 계산, 발표와 그 밖의 업무 도구</h3>
-      <p>첫 세 가지는 동료와 자료를 만들 때 자주 만나는 앱입니다. 나머지는 필요할 때 찾아보세요. 업무 종류와 회사의 사용권에 따라 이용할 수 있는 기능이 다릅니다.</p>
-      <div class="fdi-more">${more.map(([name,ko,purpose,ex,limit])=>`
-        <div><h4>${name} <span>${ko}</span></h4><p><b>${purpose}</b>　${ex}</p><p>${limit}</p></div>`).join('')}</div>
-    </section>
-    <section class="fdi-unit fdi-summary">
+  function firstSummary(){
+    return `<section class="fdi-unit fdi-summary">
       <h3>지금 필요한 기록은 요청 한 줄입니다</h3>
       <p>받은 원문은 아웃룩, 팀 대화는 팀즈, 내가 쓰는 초안은 원드라이브, 팀의 문서는 셰어포인트에서 찾습니다. 요청의 처리 상태는 리스트에 적고, 정해진 작업은 파워 오토메이트로 반복할 수 있습니다.</p>
       <dl>${[['제목','공항 픽업 차량 변경'],['상태','진행'],['담당자','본인'],['마감일','2026년 12월 22일']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -450,6 +425,19 @@
   window.readFirstDay=part=>{
     const n=Number(part)
     if(n!==1&&n!==2)return ''
-    return `<div class="fdi">${n===1?courseCalendar()+browserPrimer():firstBasics()+firstRoles()+firstStory()+firstExtras()}</div>`
+    if(n===1)return `<div class="fdi">${courseCalendar()}${browserPrimer()}</div>`
+    const {heading,overview,recordMap,credentials,recap}=window.ecoReading
+    return `<div class="fdi em-reading">
+      ${overview()}
+      ${heading('account',credentials(lessons))}
+      ${heading('connect',window.ecoReading.connections())}
+      ${heading('records',recordMap())}
+      ${heading('files',window.ecoFiles())}
+      ${heading('office',window.ecoOffice())}
+      <div class="em-tip">아래에는 앱마다 자주 쓰는 기능과 화면을 모았습니다. <a href="#1/2/summary">23–25분 정리로 바로 가기</a></div>
+      ${heading('apps',firstRoles())}
+      ${firstExtras()}
+      ${heading('summary',recap()+firstSummary())}
+    </div>`
   }
 })()

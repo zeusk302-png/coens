@@ -13,7 +13,7 @@
 | 7~9 | [긴급 업무 판단](https://zeusk302-png.github.io/coens/#7) | 연습 목록에서 시작하는 조건과 작성, 두 실행의 결과 비교 |
 
 - 날짜를 선택하면 휴식 10분을 포함한 120분 수업이 한 페이지에 펼쳐집니다. 위에서부터 스크롤하거나 시간표와 상단의 구간 선택 메뉴를 이용합니다. 화면을 내리면 상단에 현재 시간대와 주제가 표시됩니다.
-- 첫 10분에 [9회 과정 지도와 창 사용법](https://zeusk302-png.github.io/coens/#1/1)을 익히고, 10~25분에는 [회사 계정과 앱 소개](https://zeusk302-png.github.io/coens/#1/2)에서 핵심 앱 6개, 도착 변경 예시와 추가 앱 12개를 읽습니다. 25~35분에는 [Lists의 행과 열](https://zeusk302-png.github.io/coens/#1/3)을 살펴봅니다. 35~50분 대장 만들기, 50~57분 첫 등록, 57~60분 다시 열기로 이어집니다.
+- 첫 10분에 [9회 과정 지도와 창 사용법](https://zeusk302-png.github.io/coens/#1/1)을 익히고, 10~25분에는 [Microsoft 365 생태계](https://zeusk302-png.github.io/coens/#1/2)에서 공항 도착 변경 요청을 따라가며 사람이 기록하는 내용, 원본 위치와 자동화가 맡는 일을 그림으로 확인합니다. 25~35분에는 [Lists의 행과 열](https://zeusk302-png.github.io/coens/#1/3)을 살펴봅니다. 35~50분 대장 만들기, 50~57분 첫 등록, 57~60분 다시 열기로 이어집니다.
 - 각 활동에서 실제 화면 옆에 조작 순서가 나옵니다. Microsoft 365에서 실습할 때는 승인된 교육 공간을 이용하세요. 계정이 없으면 **교재에서 연습하기**의 설명에 따라 **가상 실습 열기**로 연습할 수 있습니다. 구간별 타이머는 선택 사항입니다. 스크롤할 때는 계속 작동하고 다른 날짜로 이동하면 멈춥니다.
 - 날짜마다 공항과 항구를 그린 Three.js 표지와 수업 중 스크롤에 따라 바뀌는 모형이 나옵니다. [Teams에서 기존 목록 열기](https://zeusk302-png.github.io/coens/#5/4), [자동화의 조건 분기](https://zeusk302-png.github.io/coens/#8/4) 등을 그림과 글로 볼 수 있습니다. WebGL 2를 쓸 수 없는 환경은 대체 그림을 표시합니다. [첫날 실습지](handout.html#s1)와 [마지막 날 실습지](handout.html#s9)는 작업 순서와 기록 공간을 제공합니다.
 - **원문 8건**은 12월 23일 10시 기준입니다. **후속 회신 사례**에서는 이후의 변화를 반영한 인수인계 예문을 읽습니다. 기준 대장은 그대로 유지됩니다.
@@ -24,6 +24,19 @@
 - **이 창 설명**을 누르면 자료실, 요청 원문, 각 회차의 가상 실습 등 현재 창에 맞는 도움말이 열립니다. 위에 뜬 창부터 닫으면 입력하던 곳으로 돌아갑니다. Power Automate 편집기는 연결 전 화면입니다. **가상 실습**의 실행 기록은 연습용입니다. 교재는 Microsoft 계정에 접속하거나 업무를 전송하지 않습니다.
 - 가상 실습은 같은 탭에서 다른 활동에 갔다가 돌아와도 이어집니다. 새로고침하면 초기화됩니다. 실습지에 쓴 메모는 페이지를 닫기 전에 인쇄합니다.
 - 오프라인에서는 폴더 전체를 내려받아 압축을 풀고 index.html을 엽니다. 실제 Microsoft 서비스와 외부 참고 문서는 인터넷 연결이 필요합니다.
+
+## 첫날의 Microsoft 365 생태계
+
+[회사 계정과 권한](https://zeusk302-png.github.io/coens/#1/2/account) · [앱과 원본 위치](https://zeusk302-png.github.io/coens/#1/2/connect) · [대장 한 개를 세 곳에서 열기](https://zeusk302-png.github.io/coens/#1/2/records) · [파일과 링크](https://zeusk302-png.github.io/coens/#1/2/files) · [안내문, 그래프와 보고 자료](https://zeusk302-png.github.io/coens/#1/2/office) · [앱별 주요 기능](https://zeusk302-png.github.io/coens/#1/2/apps) · [픽업 요청 정리](https://zeusk302-png.github.io/coens/#1/2/summary)
+
+그림을 위에서부터 읽으면 사례가 이어집니다. 앱별 상세 기능은 복습할 때도 볼 수 있습니다. 수업용 그래프는 가상 대장 8건을 집계합니다. 회사의 실제 사용 현황은 알 수 없습니다.
+
+### Microsoft 공식 참고 자료
+
+- 회사 메일과 원본을 이해할 때는 [Exchange Online](https://learn.microsoft.com/ko-kr/exchange/exchange-online)과 [Teams의 목록](https://support.microsoft.com/ko-kr/teams/platform/get-started-with-lists-in-teams)을 참고하세요.
+- [Teams 파일 저장 위치](https://support.microsoft.com/ko-kr/teams/files/file-storage-in-microsoft-teams)와 [OneDrive 공유 권한](https://support.microsoft.com/ko-kr/onedrive/share-files-and-folders-in-microsoft-onedrive)을 확인할 수 있습니다.
+- 문서를 만들 때는 [Word 메모](https://support.microsoft.com/ko-kr/word/add-or-view-comments-in-a-document), [Excel COUNTIF](https://support.microsoft.com/ko-kr/excel/get-started/use-the-countif-function-in-microsoft-excel), [웹용 PowerPoint 기본 작업](https://support.microsoft.com/ko-kr/powerpoint/basic-tasks-in-powerpoint-for-the-web)을 참고하세요.
+- 흐름이 시작되는 조건과 출력은 [SharePoint 연결 작업](https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers)과 [Power Automate 데이터 작업](https://learn.microsoft.com/ko-kr/power-automate/data-operations)에서 확인할 수 있습니다.
 
 ## 보충 교재 · 사무실 예제로 다시 연습하기
 

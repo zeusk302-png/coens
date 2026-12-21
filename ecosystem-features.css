@@ -1,0 +1,34 @@
+.fdi .ecf-strip {
+  --ecf-tint:color-mix(in srgb,var(--fd-color) 7%,white);
+  margin-top:1.25em;
+  padding:1em 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  background:#f1f6f8;
+  background:var(--ecf-tint);
+  border-radius:.5em;
+}
+.ecf-strip>div {padding:0 1.08em}
+.ecf-strip>div+div {border-left:1px solid #bacdd4}
+.fdi .ecf-strip dt {display:flex;align-items:center;gap:.44em;flex-wrap:wrap;font-size:1.02em;line-height:1.3}
+.ecf-strip dt :is(span,strong) {display:flex;align-items:center;gap:.3em}
+.ecf-strip dt strong {color:var(--ink);font-weight:690}
+.fdi .ecf-strip dt svg {width:1.34em;height:1.34em}
+.fdi .ecf-strip dt>svg {width:1em;color:#506a78}
+.fdi .ecf-strip dd {margin-top:.55em;color:#273e4f;font-size:.96em;line-height:1.55}
+@container (min-width:830px) and (max-width:990px) {
+  .ecf-strip>div {padding:0 .7em}
+  .fdi .ecf-strip dt {gap:.32em}
+  .fdi .ecf-strip dt strong svg {display:none}
+}
+@container (max-width:829px) {
+  .fdi .ecf-strip {grid-template-columns:1fr;padding:0 1em}
+  .ecf-strip>div {padding:.95em 0}
+  .ecf-strip>div+div {border-left:0;border-top:1px solid #bacdd4}
+  .fdi .ecf-strip dd {margin-top:.38em}
+}
+@container (max-width:345px) {
+  .fdi .ecf-strip {padding:0 .6em}
+  .fdi .ecf-strip dt {font-size:.94em;gap:.3em}
+  .fdi .ecf-strip dt strong svg {display:none}
+}
