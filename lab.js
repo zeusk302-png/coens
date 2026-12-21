@@ -199,7 +199,7 @@
         ${checkpoint && threePause() ? action('check-three', '접수 3건 확인 · 상태 수정으로', 'rl-primary') : ''}
         ${checkpoint && editedPause() ? action('check-edited', '수정한 3건 확인 · 필터로', 'rl-primary') : ''}
         ${canFilter ? action('filter', '상태 필터', edited() && !filterActive && !state.restored ? 'rl-primary' : '') : ''}
-        ${state.restored ? '<a class="rl-btn rl-primary rl-review" href="#/lesson/1/review">복습 사본에서 혼자 풀기 →</a>' : ''}
+        ${state.restored ? '<a class="rl-btn rl-primary rl-review" href="#/lesson/1/review">복습용 사본 열기 →</a>' : ''}
         ${filterActive ? action('clear', '필터 지우기', 'rl-primary') : ''}
         ${filterActive ? `<span class="rl-applied">필터 <strong>${state.filter.join(' · ')}</strong></span>` : ''}
         <span class="rl-count"><b>${rows.length}건 표시</b> / 전체 ${count}건</span>

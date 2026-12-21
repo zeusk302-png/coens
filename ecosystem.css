@@ -195,30 +195,7 @@
 #ecosystem .eco-flow span {font-size:.89em; color:var(--muted);}
 #ecosystem .eco-flow .eco-skip b {color:#8c410c;}
 #ecosystem .eco-test-4 .eco-test-answer p {text-align:center;}
-#ecosystem .eco-quiz {margin:var(--eco-space) 0 .6em;}
 #ecosystem h4 {font-size:1.1em; font-weight:720; line-height:1.38;}
-#ecosystem #eco-question span {font-size:.8em; margin-right:.7em; color:var(--teal); white-space:nowrap;}
-#ecosystem .eco-choices {display:flex; flex-wrap:wrap; gap:.5em; margin-top:.62em;}
-#ecosystem .eco-choices button {
-  border:1px solid #9fbbb6;
-  flex:1 1 max-content;
-  min-height:2.58em;
-  font-size:.97em;
-}
-#ecosystem .eco-choices button:hover {border-color:var(--teal);}
-#ecosystem .eco-response {
-  margin-top:.48em;
-  background:var(--soft);
-  padding:.55em .85em;
-  display:flex; align-items:center; justify-content:space-between;
-  gap:.4em .8em;
-  border-radius:.42em;
-}
-#ecosystem .eco-response strong {color:var(--teal);}
-#ecosystem .eco-response.eco-wrong {background:#fff1df;}
-#ecosystem .eco-response.eco-wrong strong {color:#883f0b;}
-#ecosystem .eco-response p {margin-top:.14em;}
-#ecosystem .eco-response [data-eco-again] {flex:none;}
 #ecosystem .eco-limit {font-size:.94em; color:var(--muted);}
 #ecosystem .eco-limit strong {color:var(--ink); font-size:.96em;}
 #ecosystem .eco-body>.eco-limit {margin-bottom:var(--eco-space);}
@@ -231,7 +208,7 @@
   line-height:1.4;
 }
 #ecosystem .eco-tail {border-top:1px solid var(--line); padding:.58em 0 .1em;}
-#ecosystem :is([data-guide],[data-eco-study],[data-eco-again]) {
+#ecosystem :is([data-guide],[data-eco-study]) {
   padding:.3em .1em;
   font-weight:680;
   text-align:left;
@@ -276,7 +253,6 @@
   .big #ecosystem .eco-tail {padding-top:.45em;}
   .big #ecosystem :is(.eco-account,.eco-bridge) button {padding:.42em;}
   .big #ecosystem .eco-node-info {padding:.52em .1em;}
-  .big #ecosystem .eco-response {padding:.44em .65em;}
 }
 @container ecosystem (max-width: 55em) {
   #ecosystem .eco-branches button[data-eco-node] {display:grid; gap:.04em; padding:.3em .15em;}
@@ -309,7 +285,6 @@
   #ecosystem .eco-flow li {display:flex; align-items:center; justify-content:center; gap:.38em; flex-wrap:wrap;}
   #ecosystem .eco-test-4 .eco-picks {grid-template-columns:repeat(2,minmax(0,1fr));}
   #ecosystem .eco-test-4 .eco-picks button:last-child {grid-column:1/-1;}
-  #ecosystem .eco-response {display:block;}
   #ecosystem .eco-tail {gap:.3em 1em;}
   #ecosystem .eco-branches button[data-eco-node] {display:grid; gap:.1em; padding:.45em .1em;}
   #ecosystem .eco-more-apps>div:first-child {grid-template-columns:minmax(0,1fr);}

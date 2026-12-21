@@ -1,15 +1,5 @@
 /* 교재와 실습을 한 자리에서 따라가기 */
-.welcome-tip,.first-plan p,.photoTip,.guideFooter>span,.doNow small{font-size:.91rem;line-height:1.52;color:var(--muted)}
-.welcome-tip{margin-top:.65em}
-.first-plan{margin:1.85rem 0 2rem;border-top:1px solid var(--line);padding-top:1.35rem}
-.first-plan>div{margin:.85rem 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #bfd7d3;border-radius:14px;overflow:hidden;background:white}
-.planCard{text-decoration:none;text-align:left;display:flex;flex-direction:column;padding:1rem;gap:.4rem;color:var(--ink);min-width:0}
-.planCard+.planCard{border-left:1px solid var(--line)}
-.planCard b{color:var(--green);font-size:.92rem}
-.planCard strong{line-height:1.38;font-size:1.1rem}
-.planCard span{font-size:.9rem;color:var(--muted);line-height:1.5}
-.planCard:hover,.planCard:focus-visible{background:var(--soft);outline-offset:-3px}
-.altdate{border-left:4px solid #c48228;padding:.6em 1em;margin:0 0 1em;background:#fff7e4}
+.photoTip,.guideFooter>span,.doNow small{font-size:.91rem;line-height:1.52;color:var(--muted)}
 #main:has(.lessonHead){padding-top:16px}
 .lessonH{margin:.38em 0 .28em}
 .question{font-size:1.01rem;line-height:1.56;max-width:none}
@@ -44,7 +34,6 @@
 .appQuick button,.guideFooter button{font-size:.92rem;min-height:41px;padding:.4em .7em}
 .guideFooter{margin-bottom:.5em}
 .steps [aria-current=step]{background:var(--soft)}
-.quiz:focus{outline-offset:6px}
 #labCue{background:#eef6f4;padding:.6rem .75rem;margin-bottom:.9rem;color:#164947;line-height:1.48;border-radius:10px;gap:.7rem}
 #labCue p{flex:1;font-weight:600}
 #labCue b{font-size:.93em}
@@ -62,9 +51,6 @@
  #shots .refView .shot,#shots .refView img{max-height:22vh}
 }
 @media(max-width:1150px){
- .first-plan>div{grid-template-columns:repeat(2,1fr)}
- .planCard:nth-child(odd){border-left:none}
- .planCard:nth-child(n+3){border-top:1px solid var(--line)}
  .coachBody{gap:.85rem;padding:1rem}
  .nextLine button{padding:.52em .65em}
 }
@@ -79,8 +65,6 @@
  #shots .refView .shot,#shots .refView img{height:clamp(145px,40vw,260px);max-height:260px}
 }
 @media(max-width:540px){
- .planCard{padding:.8rem}
- .planCard strong{font-size:1rem}
  .coachCard{border-radius:12px}
  .coachBody{padding:.85rem}
  .modeBtns{width:100%;font-size:.88rem}
@@ -93,7 +77,109 @@
  .lessonH{font-size:1.59rem}
 }
 @media(max-width:365px){
- .planCard{padding:.52rem}
  .nextLine button{padding:.5em;font-size:.89rem}
  .nextLine svg{display:none}
+}
+
+/* 날짜별 수업 첫 화면 */
+#class.onDate{display:block;max-width:1440px}
+.onDate #main{padding-top:0}
+.dayView{--accent:#006c61;--pale:#e6f3ee;--space:clamp(32px,4.4vw,64px)}
+.stream2{--accent:#474d91;--pale:#eeeef9}
+.stream3{--accent:#105ca2;--pale:#e6f0fb}
+.dateRail{position:relative;display:flex;border-bottom:1px solid var(--line);overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#97bfb8 transparent}
+.dateRail a{position:relative;display:flex;align-items:baseline;justify-content:center;flex:1 0 auto;gap:.48em;text-decoration:none;padding:1.08rem .35rem;color:var(--muted);font-size:.87rem;line-height:1.3}
+.dateRail time{font-variant-numeric:tabular-nums;color:var(--ink);font-size:1.24em;font-weight:720}
+.dateRail a:hover{background:var(--pale)}
+.dateRail [aria-current]{background:var(--pale);color:var(--accent);font-weight:700}
+.dateRail [aria-current] time{color:inherit}
+.dateRail [aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--accent)}
+.dateRail a:focus-visible{outline-offset:-4px}
+.dayHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);align-items:center;gap:var(--space);padding-block:var(--space)}
+.heroCopy h1{font-size:clamp(2.25rem,4.1vw,3.5rem);font-weight:800;line-height:1.16;letter-spacing:-.039em;text-wrap:balance}
+.dayWhen{display:flex;gap:4px .85em;align-items:center;flex-wrap:wrap;margin-top:1.2rem;font-size:1.03rem;font-weight:690;color:var(--accent)}
+.dayWhen time{font-variant-numeric:tabular-nums}
+.dayWhen span{color:var(--muted);font-size:.94em}
+.heroCopy p{max-width:30em;color:#344f5f;font-size:1.1rem;line-height:1.64;margin:1rem 0 1.6rem}
+.heroLinks,.firstOverview,.firstOverview>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.heroLinks :is(.primary,.quiet){min-height:54px;padding:.7em 1.27em;font-size:1.02rem}
+.heroLinks .primary{background:var(--accent)}
+.heroLinks .primary:hover{filter:brightness(.87)}
+.heroLinks .quiet{color:var(--accent)}
+.portFirst{display:grid;overflow:hidden;border-radius:16px;background:#aad2dc}
+.portFirst>*{grid-area:1/1}
+.portFirst img{width:100%;height:100%;object-fit:cover}
+.portFirst figcaption{align-self:end;z-index:1;color:#fff;font-size:.91rem;font-weight:620;padding:3rem 1.4rem 1rem;background:linear-gradient(transparent,rgba(3,39,59,.92))}
+.daySample{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(15,48,65,.11)}
+.daySample figcaption,.daySample figcaption span{display:flex;align-items:center;gap:.55em}
+.daySample figcaption{background:var(--accent);color:white;padding:1rem 1.5rem;justify-content:space-between;line-height:1.25}
+.daySample figcaption span:first-child{font-weight:760;font-size:1.1rem}
+.daySample figcaption span:last-child{font-size:.89rem}
+.daySample>div{padding:1.2rem 1.5rem}
+.daySample h2{font-size:1.32rem;margin-bottom:1rem}
+.daySample table{border-collapse:collapse;text-align:left;width:100%;font-size:1rem;line-height:1.5}
+.daySample th,.daySample td{border:0;padding:.64em .75em;color:var(--ink)}
+.daySample th{font-size:.89em;background:var(--pale);color:var(--accent);font-weight:680}
+.daySample td{border-bottom:1px solid #dee8e8;font-weight:540}
+.daySample .level{display:inline-block;font-size:.91em;padding:.06em .52em;border-radius:6px;background:#e3eff7;color:#254d63}
+.daySample .urgent{color:#763e13;background:#ffeace}
+.daySample p{color:var(--muted);font-size:.9rem;margin-top:.85rem}
+.dayNotice{padding:1em 1.25em;margin-bottom:2rem;border-radius:12px;background:#fff3dc;color:#70420f}
+.firstOverview{justify-content:space-between;padding-block:1.4rem;border-top:1px solid var(--line)}
+.firstOverview h2{font-size:1.3rem}
+.firstOverview .quiet{padding:.54em .8em;gap:.3em}
+.dayAgenda{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--space);align-items:start;border-top:1px solid var(--line);padding-block:2.2rem}
+.dayAgenda :is(h2,h3){margin-bottom:.62rem}
+.dayAgenda h2,.dayRequests h2{font-size:1.52rem}
+.dayAgenda h3{margin-top:1.7rem}
+.dayAgenda p{color:#385467;line-height:1.72}
+.dayAgenda .schedule{margin-top:1.15rem}
+.dayAgenda .fix{margin-top:1em}
+.dayAgenda .fix .groupBtn{margin:.5em 0}
+.dayAgenda .schedule time{color:var(--accent)}
+.dayAgenda .schedule .rest time{color:#845219}
+.dayRequests .groupBtn{margin:0}
+#todayPlan:focus,#takeaway:focus{outline:none}
+#takeaway{margin:1.4rem 0}
+.dayView ::selection{background:#cceadf;color:var(--ink)}
+@media(max-width:1100px){
+ .dateRail a{flex-direction:column;align-items:center;gap:.23rem;padding:.68rem 1rem}
+ .dayView{--space:32px}
+ .heroLinks :is(.primary,.quiet){padding:.58em .9em;font-size:.97rem}
+ .daySample>div,.daySample figcaption{padding:1rem}
+ .daySample table{font-size:.94rem}
+ .daySample th,.daySample td{padding:.6em}
+}
+@media(max-width:805px){
+ .dateRail a{min-width:78px;padding-inline:.6em}
+ .dayHero,.dayAgenda{grid-template-columns:minmax(0,1fr)}
+ .heroCopy h1{font-size:clamp(2.02rem,6vw,2.66rem)}
+ .heroCopy p{max-width:38em;font-size:1.02rem;margin:.72em 0 1.16em}
+ .dayWhen{margin-top:.9rem;font-size:.96rem}
+ .dayView{--space:24px}
+ .portFirst img{aspect-ratio:2.05;object-position:center}
+ .dayAgenda{padding-block:1.5rem}
+ .daySample figcaption span:first-child{font-size:1rem}
+ .firstOverview>div{width:100%}
+ .firstOverview .quiet{justify-content:space-between;flex:1 1 15em}
+}
+@media(max-width:460px){
+ .dateRail a{flex:0 0 20%;min-width:0;padding:.57rem .12rem;scroll-snap-align:center}
+ .dateRail{scroll-snap-type:x proximity}
+ .big .dateRail a{flex-basis:calc(100% / 3)}
+ .dateRail time{font-size:1.13em}
+ .dateRail span{font-size:.91em}
+ .heroCopy h1{font-size:clamp(1.6rem,8.4vw,2rem)}
+ .dayWhen{font-size:.92rem;gap:.55em}
+ .heroLinks{gap:.42em}
+ .heroLinks :is(.primary,.quiet){flex:1 1 auto;min-height:48px;padding:.67rem .45rem;font-size:.91rem;gap:.3em}
+ .daySample figcaption,.daySample>div{padding:.9rem}
+ .daySample h2{font-size:1.14rem;margin-bottom:.72rem}
+ .daySample table{font-size:.91rem}
+ .daySample th,.daySample td{padding:.55em .31em}
+ .daySample .level{padding:.07em .21em}
+ .daySample p,.daySample figcaption span:last-child,.portFirst figcaption{font-size:.83rem}
+ .portFirst figcaption{padding:2.4em .72rem .65rem}
+ .firstOverview h2{font-size:1.18rem}
+ .dayAgenda .schedule b{font-size:.92rem}
 }

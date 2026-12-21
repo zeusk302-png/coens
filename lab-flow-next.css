@@ -63,7 +63,6 @@
 .flowlab .fl-note[data-alert=true], .flowlab .fl-feedback[data-alert=true]:not(:empty) { background: #fff5e5; color: var(--fl-alert); border-color: #b55714; }
 .flowlab .fl-pages { grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 1em 0; gap: .44em; }
 .flowlab .fl-pages button { padding: .3em; }
-.flowlab .fl-pages button[data-done=true] { text-decoration: underline; text-underline-offset: .2em; }
 .flowlab .fl-sample { padding: .9em 1.05em; background: #f3f7f9; border-radius: 9px; }
 .flowlab .fl-sample strong { display: block; font-size: 1.15em; }
 .flowlab .fl-picks { margin: .8em 0; }
@@ -104,8 +103,8 @@
 .flowlab .fl-results .fl-step > span { color: var(--fl-mute); }
 .flowlab .fl-results b { color: var(--fl-ink); }
 .flowlab .fl-diagnosis { border-top: 1px solid var(--fl-line); margin-top: 1.2em; }
-.flowlab .fl-replies { display: grid; gap: .48em; margin-top: .75em; }
-.flowlab .fl-replies button { text-align: left; }
+.flowlab .fl-context {margin:1.25em 0 0;padding:.8em 1em;background:#f1f6f5;border-radius:10px}
+.flowlab .fl-context h4 {margin-top:0}
 .flowlab button.fl-stop { border-color: var(--fl-green); color: var(--fl-green); }
 .flowlab .fl-end { margin-bottom: .5em; }
 @container (max-width: 630px) {

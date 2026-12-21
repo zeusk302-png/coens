@@ -21,8 +21,6 @@
     {
       nav:'대화', title:'Teams에서 점검 소식은 어디에 남길까요?',
       intro:'채팅은 대화할 사람을 정합니다. 채널은 팀 안에서 주제를 정합니다. 아래 단계를 눌러 누가 무엇을 볼 수 있는지 살펴보세요.',
-      question:'교대하는 팀원 전원이 나중에도 점검 시간 변경 공지와 답글을 찾으려면 어디에 올릴까요?',
-      choices:['근무 중인 두 사람과의 채팅','회의실 관리 표준 채널'],answer:1,
       why:'표준 채널은 팀원 모두에게 열립니다. 두 사람과의 채팅에는 다음 교대자가 참여하지 않았습니다.',
       limit:'팀원이 읽었는지는 알림 설정만으로 알기 어렵습니다. 확인이 꼭 필요하면 회신을 요청하세요.',
       study:'팀·채널·탭 구별하기',
@@ -39,8 +37,6 @@
     {
       nav:'파일', title:'점검표 원본은 누가 관리할까요?',
       intro:'업무용 OneDrive는 내 회사 계정의 파일 공간입니다. SharePoint 팀 사이트에는 팀이 함께 관리하는 파일과 목록을 둡니다.',
-      question:'담당자가 바뀐 뒤에도 팀이 같은 위치에서 수정할 공식 점검표는 어디에 둘까요?',
-      choices:['팀 사이트의 SharePoint','내 업무용 OneDrive'],answer:0,
       why:'팀 사이트에서 후임자의 편집 권한을 확인하면 같은 원본을 이어서 쓸 수 있습니다.',
       limit:'공유 주소만으로 편집 가능 여부를 알 수 없습니다. 다른 경로로 이미 받은 권한도 확인하세요.',
       study:'사이트·파일·링크의 차이',
@@ -57,8 +53,6 @@
     {
       nav:'대장', title:'Excel과 Lists, 어디서 관리할까요?',
       intro:'Excel은 셀에 값과 수식을 담습니다. Lists는 한 건을 항목으로 저장하고, 각 열에 입력할 값의 종류를 정합니다.',
-      question:'회사 주소록에서 한 명을 고르고 같은 양식으로 요청 상태를 바꾸려면 어느 도구가 더 적합할까요?',
-      choices:['Excel 통합 문서','Microsoft Lists 목록'],answer:1,
       why:'Lists는 사용자 열로 조직 계정을 지정하고 선택 열로 상태 표현을 통일합니다.',
       limit:'둘 다 정렬과 필터를 지원합니다. 화면에서 행을 숨겨도 다른 사람의 열람 권한은 그대로입니다.',
       study:'Excel을 쓰다가 Lists를 고르는 기준',
@@ -75,8 +69,6 @@
     {
       nav:'자동화', title:'Power Automate가 시작되면 항상 알림이 올까요?',
       intro:'자동화 절차 하나를 ‘흐름’이라고 합니다. 요일을 바꿔 어떤 작업이 실행되는지 확인하세요.',
-      question:'이 흐름이 정상 작동하면 토요일 오전 9시에는 어떤 일이 일어날까요?',
-      choices:['시작하지 않는다','시작하고 알림을 보낸다','시작하고 알림 없이 끝난다'],answer:2,
       why:'시작 일정은 매일입니다. 토요일에도 흐름은 시작하지만 월~금 조건을 통과하지 않아 알림을 건너뜁니다.',
       limit:'평일 공휴일도 알림이 갑니다. 클라우드 포털은 회사·학교 계정과 사용권이 필요합니다.',
       study:'흐름의 종류와 사용 조건',
@@ -213,23 +205,11 @@
       <button type="button" data-eco-study aria-expanded="false" aria-controls="eco-study">설명 접고 돌아가기 ↑</button>
     </div>`;
   }
-  function quiz(n) {
-    const s=scenes[n];
-    return `<div class="eco-quiz" role="group" aria-labelledby="eco-question">
-      <h4 id="eco-question"><span>문제 ${n} / 4</span>${s.question}</h4>
-      <div class="eco-choices">${s.choices.map((choice,i)=>`<button type="button" data-eco-choice="${i}">${choice}</button>`).join('')}</div>
-      <div class="eco-result" role="status" aria-live="polite" aria-atomic="true"></div>
-    </div>`;
-  }
   function read() {
     let saved;
     try { saved=JSON.parse(storage().getItem(key)); } catch { /* The course also works without storage. */ }
     const current=Number.isInteger(saved?.current) && scenes[saved.current] ? saved.current : 0;
-    const answers=scenes.map((s,i)=>{
-      const a=saved?.answers?.[i];
-      return Number.isInteger(a) && s.choices?.[a] ? a : null;
-    });
-    return {current,answers};
+    return {current,seen:scenes.map((_,i)=>saved?.seen?.[i]===true)};
   }
   window.mountEcosystem=function(root){
     let state=read();
@@ -252,28 +232,15 @@
       try{storage().setItem(key,JSON.stringify(state))}catch{ /* Preserve changes in this tab. */ }
     }
     function update(){
-      const correct=scenes.filter((s,i)=>s.choices && state.answers[i]===s.answer).length;
-      $('.eco-count').textContent=`정답 ${correct} / 4`;
+      if(state.current>0)state.seen[state.current]=true;
+      const read=state.seen.slice(1).filter(Boolean).length;
+      $('.eco-count').textContent='사례 '+read+' / 4개 열람';
       $$('[data-eco-scene]').forEach((button,i)=>{
-        const answer=state.answers[i];
-        const ok=answer!==null && answer===scenes[i].answer;
         button.setAttribute('aria-pressed',String(i===state.current));
-        button.classList.toggle('eco-retry',answer!==null&&!ok);
-        const mark=button.querySelector('small');
-        mark.textContent=answer===null?'':ok?'✓':'↻';
-        button.setAttribute('aria-label',`${scenes[i].nav}${answer===null?'':ok?' 정답':' 재도전'}`);
+        button.querySelector('small').textContent=state.seen[i]?'✓':'';
       });
-      window.dispatchEvent(new CustomEvent('ecoprogress',{detail:{correct,total:4}}));
-    }
-    function feedback(){
-      const n=state.current,s=scenes[n];
-      const choice=state.answers[n];
-      const answered=choice!==null,right=choice===s.answer;
-      $('.eco-choices').hidden=answered;
-      $('.eco-result').innerHTML=answered?`<div class="eco-response ${right?'':'eco-wrong'}">
-        <div><strong>${right?'맞았습니다':'정답 확인'} · ${s.choices[s.answer]}</strong><p>${s.why}</p></div>
-        <button type="button" data-eco-again>다시 풀기</button>
-      </div>`:'';
+      save();
+      window.dispatchEvent(new CustomEvent('ecoprogress',{detail:{read}}));
     }
     function show(){
       const n=state.current,s=scenes[n],next=scenes[n+1];
@@ -282,7 +249,7 @@
         <div class="eco-heading"><h3 tabindex="-1">${s.title}</h3><span class="eco-count"></span></div>
         <p class="eco-intro">${s.intro}</p>
         ${n?experiment(n):appMap()}
-        ${n?quiz(n):''}
+        ${n?`<p class="eco-limit"><strong>업무 예시</strong>　${s.why}</p>`:''}
         ${n?`<p class="eco-limit"><strong>한계</strong>　${s.limit}</p>`:''}
         <div class="eco-tail">
           <button type="button" data-eco-study aria-controls="eco-study" aria-expanded="false">더 알아보기 · ${n?'질문 5개':'질문 5개와 다른 앱 6개'} ↓</button>
@@ -293,7 +260,7 @@
         ${studyPanel(n)}`;
       if(n){
         demonstrate($('.eco-test'),n,examples[n]);
-        feedback();
+
       }else{
         selectApp($('.eco-map'),active);
         selectApp($('.eco-more-apps'),other);
@@ -326,16 +293,6 @@
         demonstrate($('.eco-test'),state.current,i);
         fit();
         $('.eco-test-answer').scrollIntoView({block:'nearest',behavior:'instant'});
-      }else if('ecoChoice'in d||'ecoAgain'in d){
-        const retry='ecoAgain'in d;
-        state.answers[state.current]=retry?null:Number(d.ecoChoice);
-        if(state.current===4){
-          examples[4]=retry?0:1;
-          demonstrate($('.eco-test'),4,examples[4]);
-        }
-        save();feedback();update();fit();
-        $(retry?'[data-eco-choice]':'[data-eco-again]').focus({preventScroll:true});
-        $('.eco-quiz').scrollIntoView({block:'nearest',behavior:'instant'});
       }else if('ecoStudy'in d){
         const readMore=$('#eco-study'),open=readMore.hidden;
         readMore.hidden=!open;
@@ -349,7 +306,7 @@
     });
     window.resetEcosystem=()=>{
       try{storage().removeItem(key)}catch{ /* No storage available. */ }
-      state={current:0,answers:scenes.map(()=>null)};
+      state={current:0,seen:scenes.map(()=>false)};
       active='account';other=optional[0];examples=[0,0,1,0,0];
       show();
     };

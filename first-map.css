@@ -74,7 +74,7 @@ html:has(#firstMap[open]) {overflow:hidden}
 #firstMap .fm-live {display:flex;gap:1em;align-items:baseline;border-left:4px solid var(--green);background:#edf7f3;padding:.84em 1em;margin:1em 0 0;border-radius:0 9px 9px 0}
 #firstMap .fm-live b {flex:none;color:var(--deep)}
 #firstMap .fm-footnote {margin:.82em 0 0}
-#firstMap .fm-switch,#firstMap .fm-track,#firstMap .fm-questions {display:flex;gap:.6em;margin:0 0 1em;flex-wrap:wrap;align-items:center}
+#firstMap .fm-switch,#firstMap .fm-track {display:flex;gap:.6em;margin:0 0 1em;flex-wrap:wrap;align-items:center}
 #firstMap .fm-switch button,#firstMap .fm-track button {flex:1 1 auto}
 #firstMap .fm-track span {font-size:.88em;color:var(--green)}
 #firstMap .fm-pair {display:grid;grid-template-columns:1fr 1fr;gap:1.25em;align-items:stretch}
@@ -114,7 +114,7 @@ html:has(#firstMap[open]) {overflow:hidden}
   background:#ddf3ed;font-weight:660;box-shadow:-.55em 0 #ddf3ed,.55em 0 #ddf3ed;
 }
 #firstMap .fm-display strong {color:#903e11}
-#firstMap .fm-other,#firstMap .fm-score,#firstMap .fm-answer {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em}
+#firstMap .fm-other,#firstMap .fm-recap {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6em}
 #firstMap .fm-other button {padding:.76em .56em;gap:.56em;flex-wrap:wrap}
 #firstMap .fm-extra {margin:1em 0 0;background:var(--fm-bg);padding:.93em 1.18em;border-radius:10px}
 #firstMap .fm-extra h3,#firstMap .fm-extra b {color:var(--deep)}
@@ -122,16 +122,10 @@ html:has(#firstMap[open]) {overflow:hidden}
 #firstMap .fm-sources {margin-top:.8em;font-size:.95em}
 #firstMap .fm-sources summary {cursor:pointer;color:var(--deep)}
 #firstMap .fm-sources a {display:inline-block;color:var(--green);text-decoration:underline;text-underline-offset:.18em;margin:.55em 1.1em .35em 0}
-#firstMap .fm-questions button {padding:.35em;min-width:2.62em}
-#firstMap .fm-questions span {color:var(--muted);margin-left:auto}
-#firstMap .fm-question {font-size:1.38em;margin:1.2em 0 1em}
-#firstMap .fm-answer {grid-template-columns:repeat(3,minmax(0,1fr))}
-#firstMap .fm-answer button {padding:1.34em .57em;gap:.75em;font-size:1.1em}
-#firstMap .fm-answer button>span>span {display:block;color:var(--muted);font-size:.9em}
-#firstMap .fm-score {grid-template-columns:repeat(2,minmax(0,1fr))}
-#firstMap .fm-score button {text-align:left;flex-direction:column;align-items:start;font-weight:550}
-#firstMap .fm-score b {color:var(--green)}
-#firstMap .fm-tally {font-weight:700;margin:1em 0}
+#firstMap .fm-recap {grid-template-columns:repeat(3,minmax(0,1fr))}
+#firstMap .fm-recap button {text-align:left;justify-content:start;padding:.85em;gap:.84em;font-weight:510}
+#firstMap .fm-recap button span span {color:var(--muted);font-size:.88em}
+#firstMap .fm-recap strong {display:block;font-size:1.05em;margin-top:.35em}
 @media(max-height:815px) and (min-width:961px){
   #firstMap {--fm-gap:17px}
   #firstMap :is(header,footer) {padding-block:.36em}
@@ -159,7 +153,7 @@ html:has(#firstMap[open]) {overflow:hidden}
   #firstMap header>div {display:block}
   #firstMap header div span {display:block;font-size:.78em}
   #firstMap header b {font-size:1.04em}
-  #firstMap .fm-terms,#firstMap .fm-roles,#firstMap .fm-pair,#firstMap .fm-answer,#firstMap .fm-score {grid-template-columns:1fr;gap:.7em}
+  #firstMap .fm-terms,#firstMap .fm-roles,#firstMap .fm-pair,#firstMap .fm-recap {grid-template-columns:1fr;gap:.7em}
   #firstMap .fm-termhead svg {display:inline-block}
   #firstMap .fm-session {grid-template-columns:2.2em 1fr 3.3em;font-size:1em;padding:.55em .76em}
   #firstMap .fm-track,#firstMap .fm-apps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42em}
@@ -175,15 +169,10 @@ html:has(#firstMap[open]) {overflow:hidden}
   #firstMap .fm-live b {margin-right:.5em}
   #firstMap .fm-other {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}
   #firstMap .fm-other button {flex-direction:column;padding:.45em;gap:.15em}
-  #firstMap .fm-answer button {padding:.62em}
-  #firstMap .fm-answer button>span>span {display:inline}
-  #firstMap .fm-questions {gap:.36em}
-  #firstMap .fm-questions button {min-width:2.2em;min-height:40px}
   #firstMap footer {gap:.22em}
   #firstMap footer button {font-size:.94em;padding:.42em .56em}
 }
 @media(max-width:390px) {
-  #firstMap .fm-questions span {display:none}
   #firstMap .fm-apps {grid-template-columns:repeat(2,minmax(0,1fr))}
   #firstMap .fm-track span {display:none}
   #firstMap .fm-which {gap:.36em}

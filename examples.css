@@ -89,15 +89,13 @@
 .sc-table th {color:#163f4b;font-weight:655}
 .sc-table thead {background:#eef4f2}
 .sc-table tbody :is(th,td) {border-top:1px solid #dbe6e4}
-.sc-ask {font-size:1.1rem;line-height:1.4;margin:1.06em 0 .6em}
-.sc-options {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sc-options button {border-radius:10px;display:flex;align-items:flex-start;gap:.66em;text-align:left;padding:.84em;background:#fff;border:1px solid #bacfcd;color:#123547;font-size:.94rem}
-.sc-options button b {flex:none;background:#e9f2ee;color:var(--green);border-radius:50%;display:grid;place-content:center;width:1.6em;height:1.6em}
-.sc-options button:hover {border-color:#578981}
-.sc-options .right {background:#e5f6ee;border-color:var(--green)}
-.sc-options .wrong {background:#fff2e5;border-color:#a85310}
-.scene-feedback:not(:empty) {margin-top:.8rem;border-left:4px solid var(--green);padding:.55em .83em;font-weight:570;color:var(--deep);background:#f1f8f4}
-.scene-feedback.again {border-color:#9b4713;color:#844015;background:#fff7ee}
+.sc-apply {margin-top:1.1em;padding:.16em .95em;border-left:4px solid var(--green);line-height:1.62}
+.sc-apply h3 {font-size:1.05rem;color:var(--deep);margin-bottom:.27em}
+#scene .practice-heading button {min-height:44px}
+#scene .practice-heading button:focus-visible {outline:3px solid #095e91;outline-offset:2px}
+#scene .practice-output {overflow-wrap:anywhere}
+#scene .practice-output .sc-table {max-width:100%}
+#scene .practice-output .sc-table th {word-break:keep-all}
 .sc-nav {display:flex;gap:.7rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:1.19rem;padding:1rem 0 .6rem;font-size:.95rem}
 .sc-nav button:disabled {opacity:.43;cursor:default}
 .sc-nav b {font-variant-numeric:tabular-nums}
@@ -107,7 +105,6 @@
  .scene-choices button {justify-content:flex-start;font-size:.9rem;padding:.72em .63em}
  .scene-tabs {grid-template-columns:repeat(2,1fr)}
  .scene-tabs button {font-size:.89rem;line-height:1.3;min-height:45px}
- .sc-options {grid-template-columns:1fr}
  .sc-upper {align-items:start;flex-direction:column;gap:.55em}
  .sc-nav {font-size:.85rem;gap:.35rem}
  .sc-nav button {padding:.6em .67em}

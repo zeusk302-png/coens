@@ -175,7 +175,7 @@ window.makeStartLab = function makeStartLab(root, lesson, rows, activity) {
       <tbody>${records}</tbody></table>${!list.length?'<p>아직 등록한 요청이 없습니다. 제목은 처음부터 있는 열입니다.</p>':''}</div>`;
   }
   function recap() {
-    return `<details class="sl-editor"><summary>짝과 확인한 뒤 예시 답 보기</summary>
+    return `<details class="sl-editor"><summary>인수인계 예시 보기</summary>
       <p>${pill('진행')} 김해공항 도착이 20시로 늦어져 배차 변경을 요청했고 회신을 기다립니다.</p>
       <p>${pill('접수')} 객실 세 개 모두 22시 이후에 입실할 수 있는지 확인해야 합니다.</p>
       <p>${pill('완료')} 동문으로 고친 안내문을 받았다는 답을 확인했습니다. 출근 차량 배정까지 끝났다는 뜻은 아닙니다.</p>
@@ -228,7 +228,7 @@ window.makeStartLab = function makeStartLab(root, lesson, rows, activity) {
         if(!filters.size) return notify('화면에 남길 상태를 한 가지 이상 선택하세요.',true);
         verified=filters.size===2 && !filters.has('완료');
         independent=true; panel='';
-        return draw('next',verified?'남은 두 건을 짝에게 읽고 원래 세 건으로 돌아오세요.':'선택한 행을 확인하세요. 빠진 일이나 이미 마친 일이 있나요? 필터를 지우고 다시 해보세요.',!verified);
+        return draw('next',verified?'남은 두 건을 짝에게 읽고 원래 세 건으로 돌아오세요.':'필터를 지우고 접수와 진행만 선택하세요. 픽업과 입실 두 건이 남습니다.',!verified);
       }
       if (filters.has('완료')||filters.size!==2) return notify('접수와 진행만 체크하세요. 완료된 동문 안내는 잠시 숨깁니다.',true);
       advance();

@@ -191,9 +191,9 @@
 .activity .between .soft {padding:.48em .75em;min-height:43px;font-size:.92rem}
 .steps {list-style:none;padding:0;margin-top:.65rem}
 .steps li+li {border-top:1px solid #dce6e4}
-.steps button,.answers button {display:flex;gap:.75em;align-items:flex-start;color:var(--ink);text-align:left;width:100%;font-weight:510;line-height:1.65}
+.steps button {display:flex;gap:.75em;align-items:flex-start;color:var(--ink);text-align:left;width:100%;font-weight:510;line-height:1.65}
 .steps button {padding:.8em .25em .8em 0}
-.steps button i,.answers button b {
+.steps button i {
   flex-shrink:0;
   display:grid;
   place-items:center;
@@ -239,17 +239,7 @@
 .restBlock {text-align:center;padding:clamp(50px,13dvh,150px) 5vw;background:#edf5f0;border-radius:18px;margin-top:2rem}
 .restBlock h1 {font-size:2rem}
 .restBlock p {max-width:28em;margin:1rem auto 1.7rem;color:#345666}
-.quiz {padding-block:1.8rem;margin-top:1.75rem;border-block:1px solid var(--line)}
-.quiz h3 {font-size:1.34rem;margin:.38em 0 .81em}
-.answers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.answers button {border:1px solid #c8d9d5;background:white;border-radius:12px;padding:1em}
-.answers button:hover {border-color:var(--green)}
-.answers .right {background:#e2f3eb;border-color:#39947c}
-.answers .right b {background:var(--green);color:white}
-.answers .wrong {background:#fff4e7;border-color:#c38644}
-.answers .wrong b {background:#904c19;color:white}
 .explain {margin-top:1em;color:var(--deep);font-weight:620}
-.quiz:has(.wrong) .explain {color:#824010}
 .review {padding:1.25rem 0}
 .review h2 {font-size:1.24rem}
 .review p {margin:.56em 0 1em}
@@ -345,8 +335,6 @@ body:has(dialog[open]) {overflow:hidden}
   .prep {padding:1.06rem}
   .slide {gap:4px}
   .slide button {min-width:36px;height:38px}
-  .answers {grid-template-columns:1fr;gap:.6rem}
-  .answers button {padding:.65em .85em}
 }
 @media (max-width:1050px) {
   #class {display:block}
@@ -422,7 +410,6 @@ body:has(dialog[open]) {overflow:hidden}
   .viewer h3 {font-size:1.1rem}
   .slide {gap:5px}
   .slide button {min-width:31px;height:38px}
-  .quiz h3 {font-size:1.18rem}
   .stepbar {gap:.55rem;margin-top:1.5rem}
   .stepbar .primary {flex:1;padding:.7em .74em}
   .stepbar .soft {padding-inline:.75em}

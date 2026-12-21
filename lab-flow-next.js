@@ -27,51 +27,35 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
   const cases = [
     {
       name:'기록 없음', evidence:'3월 10일 11시 40분 · 기준 ID 1의 메모를 편집했지만 실행이 없습니다.',
-      question:'어느 카드부터 확인할까요?',
-      choices:['시작 카드가 새 항목만 감지하는지 확인','즉시 같은 요청을 새로 두 번 저장','조건을 항상 참으로 바꾸기'],
-      correct:0,answer:'새로 만들 때만 시작합니다. 기존 요청 수정은 이번 설계에서 실행이 없습니다. 새 항목을 저장했는데도 없다면 흐름 상태와 연결된 목록을 대조합니다.'
+      advice:'새로 만들 때만 시작합니다. 기존 요청 수정은 이번 설계에서 실행이 없습니다. 새 항목을 저장했는데도 없다면 흐름 상태와 연결된 목록을 대조합니다.'
     },
     {
       name:'제목 오류', evidence:'시험A · 실행 성공 · 첫 카드의 제목은 시험A 공항 픽업 차량 변경 · 출력은 긴급 확인 | 제목',
-      question:'매번 같은 출력이 나올 때 고칠 곳은?',
-      choices:['배차를 완료로 표시','제목을 더 길게 변경','작성 입력 끝의 글자를 번개에서 가져온 제목으로 교체'],
-      correct:2,answer:'작성의 마지막 글자가 고정되어 있습니다. 번개에서 제목을 넣으면 긴급 확인 | 시험A 공항 픽업 차량 변경으로 바뀝니다.'
+      advice:'작성의 마지막 글자가 고정되어 있습니다. 번개에서 제목을 넣으면 긴급 확인 | 시험A 공항 픽업 차량 변경으로 바뀝니다.'
     },
     {
       name:'조건 오류', evidence:'시험A · 긴급도 Value는 긴급 · 실행 성공 · 조건은 긴급도 Id와 긴급 비교 · 작성 건너뜀',
-      question:'틀린 값을 찾아보세요.',
-      choices:['오른쪽 긴급을 일반으로','왼쪽 Id를 긴급도 Value로','작성 위치를 조건 바깥으로'],
-      correct:1,answer:'Id는 번호이고 비교할 값은 글자입니다. 왼쪽이 긴급도 Value이면 시험A는 참으로 갑니다.'
+      advice:'Id는 번호이고 비교할 값은 글자입니다. 왼쪽이 긴급도 Value이면 시험A는 참으로 갑니다.'
     },
     {
       name:'권한과 위치',evidence:'권한 사례는 조회 실패 403, 위치 사례는 목록을 찾을 수 없음 404입니다.',
-      question:'두 경우에 확인할 순서는?',
-      choices:['403은 내 접근 권한과 조직 정책, 404는 사이트와 목록 위치','403은 항목 이름, 404는 메일 수신자','두 경우 모두 다른 직원 계정으로 접속'],
-      correct:0,answer:'열 수 있는 계정인지와 대상이 있는 위치를 각각 점검합니다. 코드만으로 원인을 확정하거나 권한을 변경하지 않습니다.'
+      advice:'열 수 있는 계정인지와 대상이 있는 위치를 각각 점검합니다. 코드만으로 원인을 확정하거나 권한을 변경하지 않습니다.'
     },
     {
       name: '연결 실패', evidence: '공항 픽업 변경 건 조회 · 첫 실패 단계는 SharePoint 연결 / 401',
-      question: '어디부터 확인할까요?',
-      choices: ['목록에 같은 건을 다시 등록', '연결 계정과 인증 상태 확인', '작성에 넣은 문구 바꾸기'],
-      correct: 1, answer: '401이면 로그인 정보가 만료됐을 수 있습니다. 내 연결의 계정과 상태를 먼저 확인하고, 다른 사람의 연결은 담당자에게 확인합니다.'
+      advice: '401이면 로그인 정보가 만료됐을 수 있습니다. 내 연결의 계정과 상태를 먼저 확인하고, 다른 사람의 연결은 담당자에게 확인합니다.'
     },
     {
       name: '두 번 실행', evidence: '공항 픽업 변경 · 같은 목록의 ID 12가 오전 10시 5분, 10시 8분에 각각 실행',
-      question: '같은 픽업 건에 기록이 두 개입니다. 무엇부터 확인할까요?',
-      choices: ['두 실행의 트리거, 다른 흐름과 다시 제출 여부 확인', '제목이 같은 항목 모두 삭제', '새 항목을 두 번 등록했다고 확정'],
-      correct: 0, answer: '목록과 ID가 같으므로 같은 항목입니다. 두 번 실행됐어도 실제 차량이 두 대 배정됐다는 뜻은 아닙니다. 수정 감지와 흐름 중복, 다시 제출 여부를 조사합니다.'
+      advice: '목록과 ID가 같으므로 같은 항목입니다. 두 번 실행됐어도 실제 차량이 두 대 배정됐다는 뜻은 아닙니다. 수정 감지와 흐름 중복, 다시 제출 여부를 조사합니다.'
     },
     {
       name: '다시 제출', evidence: '픽업 시각 변경 시험 메일 · 본인에게 발송 성공 → 다음 작업 실패',
-      question: '처음부터 다시 실행하기 전에 무엇을 볼까요?',
-      choices: ['받는 사람을 늘린다', '바로 두 번 실행한다', '끝난 작업과 중복 발송 위험을 확인한다'],
-      correct: 2, answer: '다시 제출하면 앞에서 끝난 발송도 반복될 수 있습니다. 끝난 단계와 실패한 단계부터 구분합니다. 우리 연습 흐름에는 발송 작업이 없습니다.'
+      advice: '다시 제출하면 앞에서 끝난 발송도 반복될 수 있습니다. 끝난 단계와 실패한 단계부터 구분합니다. 우리 연습 흐름에는 발송 작업이 없습니다.'
     },
     {
       name: '인수인계', evidence: '현장 동문 집결 안내 수신 확인 · 24일 7시 숙소 출발 대체 차량 회신 대기',
-      question: '가상 프로젝트 ‘바다 07’의 인계 메모로 적절한 내용은?',
-      choices: ['안내를 받았으니 차량도 확정', '동문 안내 완료, 출근 차량 배정은 추가 확인', '공항 픽업 기록으로 출근 차량까지 확인 완료'],
-      correct: 1, answer: '집결지 안내와 출근 차량은 각각 확인할 일입니다. 23일 공항에서 숙소로 가는 건과 24일 7시 숙소에서 현장 동문으로 출발하는 건도 구분합니다.'
+      advice: '집결지 안내와 출근 차량은 각각 확인할 일입니다. 23일 공항에서 숙소로 가는 건과 24일 7시 숙소에서 현장 동문으로 출발하는 건도 구분합니다.'
     }
   ]
   const lab = document.createElement('section')
@@ -92,8 +76,8 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
   const field = key => `[data-field="${key}"]`
   const initial = () => ({
     stage:session===7?0:1, lesson7:0, part:0, values:{}, configured:false, on:false,
-    index:0, guesses:{}, runs:[], selected:null, edits:0, editKey:'', picker:'', menu:'',
-    activeCase:0, answers:{}, message:'', error:false, checkpoint:'', supplied:''
+    index:0, runs:[], selected:null, edits:0, editKey:'', picker:'', menu:'',
+    activeCase:0, message:'', error:false, checkpoint:'', supplied:''
   })
   const model = [
     {source:'업무요청_03',location:team,list:ledger},
@@ -179,9 +163,12 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
       ${state.menu==='show'?`<div class="fl-picks">${button('ID','id',selected(state.marked))}${button('적용','applyId')}</div>`:''}
       ${state.showId?type('id','표에 표시된 ID','숫자 한 자리'):''}`,primary('ID 확인','idCheck'))
     return head+panel('기준 한 건 등록 완료',`<div class="fl-sample"><strong>${ledger} · ID 1 · ${find(1).title}</strong>이 모형의 기준 ID는 1입니다. 실제 목록의 ID는 다를 수 있습니다.</div>
-      <p>종이에 시험A 긴급, 시험B 일반을 씁니다. 아직 저장하지 않습니다. 흐름을 켠 뒤 두 건을 넣으면 몇 번 시작할까요?</p>
-      <div class="fl-picks">${[1,2,3].map(x=>button(x+'회','plan-'+x,selected(state.plan===x))).join('')}</div>`,
-      button('8건 다시 살펴보기','again')+(state.plan===2?primary('8회차 흐름 구성 미리 보기','stage-1'):''))
+      <p>아직 시험 건을 저장하지 마세요. 다음 시간에 흐름을 켜고 새 요청 두 건을 저장합니다.</p>
+      <div class="fl-step"><strong>기준 건</strong><span>먼저 저장한 항목입니다. 메모를 고쳐도 시작하지 않습니다.</span></div>
+      <div class="fl-step"><strong>시험A</strong><span>긴급 픽업 요청을 새로 넣으면 시작하고 문구를 작성합니다.</span></div>
+      <div class="fl-step"><strong>시험B</strong><span>일반 숙소 요청을 새로 넣으면 시작하고 작성은 건너뜁니다.</span></div>
+      <p class="fl-note">목록 3건 · 실행 2회 · 작성 1회 · 외부 전송 0건</p>`,
+      button('8건 다시 살펴보기','again')+primary('8회차 흐름 구성 미리 보기','stage-1'))
   }
   function tokens(slot,options){
     return `<div class="fl-picks">${button('⚡ 동적 콘텐츠','picker-'+slot)}
@@ -278,32 +265,23 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
 
   function preflight() {
     const row = examples[state.index]
-    const response = state.guesses[state.index]
     const match = row.urgency === '긴급'
-    const answered = Object.keys(state.guesses).length
     const count = examples.filter(item => item.urgency === '긴급').length
-    const right = examples.filter((item, i) => state.guesses[i] === (item.urgency === '긴급')).length
-    return `<h4>새로 들어왔다고 가정하면?</h4>
-      <p>이동·숙소·현장·조달 요청을 한 건씩 읽어 보세요. 긴급도에 따라 문구를 만든 뒤에도 사람이 확인할 일은 무엇일까요?</p>
+    return `<h4>긴급도에 따라 달라지는 작업</h4>
+      <p>여덟 요청이 새로 들어온다고 가정합니다. 번호를 하나씩 눌러 자동화가 하는 일과 담당자가 확인할 일을 비교하세요.</p>
       <div class="fl-pages" role="group" aria-label="예제 요청 선택">
-        ${examples.map((_, i) => {
-          const done = typeof state.guesses[i] === 'boolean'
-          return button(String(i + 1), 'example-' + i, `${selected(i === state.index)} data-done="${done}" aria-label="${i + 1}번 요청${done ? ', 답변함' : ''}"`)
-        }).join('')}
+        ${examples.map((_,i)=>button(String(i+1), 'example-'+i, selected(i===state.index))).join('')}
       </div>
       <div class="fl-sample">
-        <p class="fl-caption">${state.index + 1} / ${examples.length}건　·　${row.category}　·　마감 ${row.due}</p>
+        <p class="fl-caption">${state.index+1} / ${examples.length}건　·　${row.category}　·　마감 ${row.due}</p>
         <strong>${row.title}</strong><p>${row.memo}</p>
         <p>상태 ${row.status}　·　긴급도 ${row.urgency}</p>
       </div>
-      <div class="fl-picks">
-        ${button('문구 작성', 'guess-yes', selected(response === true))}
-        ${button('작성 건너뜀', 'guess-no', selected(response === false))}
-      </div>
-      ${response === undefined ? '' : `<p class="fl-note" data-alert="${response !== match}">${response === match ? '맞았습니다.' : '다시 보세요.'} ${match ? '긴급이라 문구를 만듭니다.' : '일반이라 작성만 건너뜁니다.'} ${handoff[row.id]}</p>`}
+      <div class="fl-step"><strong>자동화</strong><span>${match?'긴급이므로 문구를 만듭니다.<b>긴급 확인 | '+row.title+'</b>':'일반이므로 조건을 확인한 뒤 작성을 건너뜁니다.'}</span></div>
+      <div class="fl-step"><strong>담당자</strong><span>${handoff[row.id]}</span></div>
       <div class="fl-bottom">
-        <p>${answered === examples.length ? `${right}건 정답 · 긴급 ${count}건, 일반 ${examples.length - count}건` : `${answered}건 확인 · 정답 ${right}건`}</p>
-        ${answered < examples.length ? button('다음 요청', 'next') : ''}
+        <p>긴급 ${count}건 · 일반 ${examples.length-count}건</p>
+        ${button(state.index===examples.length-1?'첫 요청':'다음 요청','next')}
         ${primary('목록 구조 복사하기', 'prep')}
       </div>`
   }
@@ -354,58 +332,33 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
   }
   function diagnose() {
     const active = cases[state.activeCase]
-    const answer = state.answers[state.activeCase]
     return `<div class="fl-diagnosis">
-      <h4>픽업 요청의 실행 오류와 인수인계 연습</h4>
-      <p>위 실행 횟수와 별개인 가상 사례입니다. 대응을 골라 보세요.</p>
-      <div class="fl-picks" role="group" aria-label="문제 상황 선택">
-        ${cases.map((c, i) => button(c.name + (state.answers[i] === c.correct ? ' ✓' : ''), 'case-' + i, selected(state.activeCase === i))).join('')}
+      <h4>실행 오류와 인수인계 사례</h4>
+      <p>상황을 누르면 기록과 점검 순서가 함께 보입니다. 위의 시험 두 건과 별개의 가상 사례입니다.</p>
+      <div class="fl-picks" role="group" aria-label="상황별 설명">
+        ${cases.map((c,i)=>button(c.name,'case-'+i,selected(state.activeCase===i))).join('')}
       </div>
-      <div class="fl-sample"><small>${active.evidence}</small><strong>${active.question}</strong></div>
-      <div class="fl-replies">
-        ${active.choices.map((name, i) => button(name, 'answer-' + i, selected(answer === i))).join('')}
-      </div>
-      ${answer === undefined ? '' : `<p class="fl-note" data-alert="${answer !== active.correct}">${answer === active.correct ? '맞았습니다.' : '한 번 더 생각해 보세요.'} ${active.answer}</p>`}
+      <div class="fl-sample"><strong>${active.name}</strong>${active.evidence}</div>
+      <p role="status" class="fl-note"><b>확인할 일</b>　${active.advice}</p>
     </div>`
   }
-  // A separate attempt lets the learner check transfer without changing either test run.
-  function challenge(){
-    const compare=session===9
-    const prompt=compare
-      ? '실습표에서 따로 떼어 놓은 기록입니다. ID 28번 긴급 요청의 실행 시작 시각과 걸린 시간을 적고 예상과 다른 곳을 찾으세요.'
-      : '별도 연습 목록에 ‘현장 통역 일정 확인’을 긴급으로 새로 한 번 저장했습니다. 그 뒤 메모를 한 번 고쳤습니다. 시작 횟수, 작성 횟수와 출력 한 줄을 적으세요.'
-    const contents=compare
-      ? `<div class="fl-sample"><strong>11시 40분 저장 · ID 28 · 긴급</strong>11시 44분 03초 시작 · 2초 · ID 29 · 성공 · 일반 · 작성 건너뜀<br>
-        11시 40분 12초 시작 · 4초 · ID 28 · 성공 · 긴급 · 출력 ‘긴급 확인 | 제목’</div>
-        <div class="fl-fields">${type('started','시작 시각','시:분:초')}${type('duration','걸린 시간','숫자만 입력 · 초')}</div>
-        ${choose('fault','가장 먼저 다시 볼 곳',['실행 순서','작성의 입력','시험B의 담당자'])}`
-      : `<div class="fl-fields">${type('count','시작 횟수','숫자만 입력')}${type('composed','작성 횟수','숫자만 입력')}</div>
-        ${type('output','예상 출력 전체','제목이 들어가는 한 줄')}`
-    return panel('혼자 해보기 · 다른 요청',`<p>${prompt}</p>${contents}
-      ${state.mark?`<p role="status" class="fl-note" data-alert="${!state.passed}">${state.mark}</p>`:''}`,
-      primary('답 확인','checkAttempt')+button('원래 기록으로','exitAttempt'))
-  }
-  function checkAttempt(){
-    const v=state.values
-    let hint=''
-    if(session===9){
-      if(v.started?.trim()!=='11:40:12')hint='맨 위의 요청 번호와 시작 시각을 대조합니다. 저장 시각과 시작 시각을 구분하고 00:00:00 형식으로 적으세요.'
-      else if(v.duration?.trim()!=='4')hint='ID 28인 줄에서 시작 시각 바로 뒤의 초를 읽습니다.'
-      else if(v.fault!=='작성의 입력')hint='성공이지만 출력이 매번 고정 글자로 끝납니다. 어느 카드에 제목을 넣었는지 떠올려 보세요.'
-    }else{
-      if(v.count?.trim()!=='1')hint='새로 만든 횟수만 셉니다. 기존 메모를 고칠 때는 실행하지 않습니다.'
-      else if(v.composed?.trim()!=='1')hint='조건이 참인 실행에서만 한 번 작성합니다.'
-      else if(v.output?.trim()!=='긴급 확인 | 현장 통역 일정 확인')hint='고정 문구와 요청의 실제 제목 사이에 공백과 세로줄을 넣습니다. 새 요청 이름의 띄어쓰기도 보세요.'
-    }
-    state.passed=!hint
-    state.mark=hint||(session===9?'정확합니다. ID 28은 저장 12초 뒤 시작했고 4초가 걸렸습니다. 작성 입력의 제목을 번개에서 가져오도록 고칠 필요가 있습니다.':'정확합니다. 새로 저장한 한 건만 시작해 제목을 한 번 썼습니다. 통역 일정은 여전히 사람이 확인합니다.')
+  function otherRecord(){
+    return session===9
+    ? `<section class="fl-context"><h4>별도 사례 · ID 28 실행 기록</h4>
+      <p>저장 시각과 실행 시각이 다를 때는 목록 이름과 항목 번호를 먼저 대조합니다.</p>
+      <div class="fl-step"><strong>ID 29</strong><span>11시 44분 03초 시작 · 2초 · 일반 · 작성 건너뜀</span></div>
+      <div class="fl-step"><strong>ID 28</strong><span>11시 40분 저장 · 11시 40분 12초 시작 · 4초 · 긴급 · 실행 성공<b>실제 출력　긴급 확인 | 제목</b></span></div>
+      <p>ID 28은 저장 후 12초가 지나서 시작했고 처리에는 4초가 걸렸습니다. 출력에 ‘제목’이라는 글자가 그대로 보여 작성 입력의 마지막 부분을 확인합니다. 번개에서 제목을 가져오면 요청마다 이름이 바뀝니다.</p></section>`
+    : `<section class="fl-context"><h4>별도 사례 · 현장 통역 일정 확인</h4>
+      <p>통역 요청 한 건을 긴급으로 새로 등록합니다. 그 뒤 메모만 고칩니다.</p>
+      <div class="fl-step"><strong>새 등록</strong><span>한 번 시작해 문구를 한 번 만듭니다.<b>긴급 확인 | 현장 통역 일정 확인</b></span></div>
+      <div class="fl-step"><strong>메모 수정</strong><span>새 항목만 감지하므로 다시 시작하지 않습니다. 통역 가능 여부는 담당자가 직접 확인합니다.</span></div></section>`
   }
   function records() {
-    if(state.attempt)return challenge()
     return `<h4>실행 기록에서 한 건씩 읽기</h4>
       ${metrics()}${detail()}
       ${state.runs.length < 2 && state.on ? `<div class="fl-bottom">${button('남은 시험하기', 'stage-2')}</div>` : ''}
-      ${state.runs.length===2?`<div class="fl-picks">${button('혼자 해보기 · 다른 요청'+(state.passed?' ✓':''),'solo')}</div>`:''}
+      ${state.runs.length===2?otherRecord():''}
       ${session === 9 ? diagnose() : ''}
       <div class="fl-bottom fl-end">
         <p>${state.on ? '가상 흐름을 꺼도 기록은 이 창에 남습니다.' : '가상 흐름 꺼짐 · 기록은 계속 볼 수 있습니다.'}</p>
@@ -460,9 +413,6 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
     const v=state.values
     announce('')
     switch(kind){
-      case 'solo':state.attempt=true;focus=field(session===9?'started':'count');break
-      case 'exitAttempt':state.attempt=false;focus='[data-fl=solo]';break
-      case 'checkAttempt':checkAttempt();break
       case 'resume':
         state.previousMenu=state.menu==='resume'?state.previousMenu:state.menu
         state.menu='resume'
@@ -482,14 +432,11 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
         break
       case 'stage':
         state.stage=Number(arg)
-        state.attempt=false
         if(state.menu==='resume')state.menu=''
         break
       case 'example':state.index=Number(arg);break
-      case 'guess':state.guesses[state.index]=arg==='yes';break
       case 'next':{
         let i=(state.index+1)%examples.length
-        while(i!==state.index&&state.guesses[i]!==undefined)i=(i+1)%examples.length
         state.index=i
         focus='[data-fl="example-'+i+'"]'
         break
@@ -538,10 +485,6 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
         if(!state.showId){announce('열 추가 → 열 표시/숨기기에서 ID를 골라 적용하세요.',true);break}
         if(valid(model[2]))state.lesson7=5
         break
-      case 'plan':
-        state.plan=Number(arg)
-        announce(state.plan===2?'맞습니다. 흐름을 켠 뒤 시험A와 시험B를 각각 한 번만 새로 저장합니다.':'기준은 먼저 저장돼 있습니다. 두 시험 건 모두 시작하지만 한 건만 작성합니다.',state.plan!==2)
-        break
       case 'back':state.part--;state.picker='';break
       case 'forward':
         if(state.part===3&&v.prefix==='긴급 확인 |')v.prefix+=' '
@@ -588,9 +531,8 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
         announce('시험'+arg+' 저장 완료 · ID '+state.runs.at(-1).id+' · 가상 저장 시각 '+state.runs.at(-1).saved+' · 기록 보기에서 조건과 출력을 읽으세요.')
         focus='[data-fl="open-'+arg+'"]'
         break
-      case 'open':state.selected=arg;state.stage=3;state.attempt=false;break
+      case 'open':state.selected=arg;state.stage=3;break
       case 'case':state.activeCase=Number(arg);break
-      case 'answer':state.answers[state.activeCase]=Number(arg);break
       case 'stop':
         state.on=false
         state.editKey=''

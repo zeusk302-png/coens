@@ -28,7 +28,7 @@ const taskName=g=>lesson.route===2?({build:'배정받은 목록',fields:'첫 요
 function marks(){
   const original=needOriginal();
   const copied=lesson.checkedCopy&&lesson.copy.join()==='진행,완료,완료';
-  return [!!lesson.read,eco===4,lesson.prediction===1,!!original,!!(original&&copied&&lesson[routeKey('back')]&&(lesson.route||lesson.returned)&&lesson.partner&&lesson.idea&&lesson.decision===1)];
+  return [!!lesson.read,eco===4,!!lesson.modelSeen,!!original,!!(original&&copied&&lesson[routeKey('back')]&&(lesson.route||lesson.returned)&&lesson.partner&&lesson.idea)];
 }
 function progress(){
   const status=marks(),count=status.filter(Boolean).length;
@@ -60,9 +60,9 @@ function example(id=0){
   const row=seed[id-1];
   $$('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.sample)===id));
   $('#sampleanswer').innerHTML=row?`<b>${row.title}</b> · 담당자 ${row.person} · 마감일 ${row.date} · ${row.status}<br>`+
-    ['제 담당이고 아직 진행 중입니다. 어제가 마감이니, 현재 상황을 확인해 알려 드려야 합니다.','이 요청은 오늘까지입니다. 점검을 부탁한 요청의 제목을 다시 골라 보세요.','이 요청은 짝이 이미 마쳤습니다. 프로젝터 점검은 누가 맡았을까요?'][id-1]:
-    '프로젝터 점검의 제목을 눌러 담당자와 현재 상태를 찾아보세요.';
-  if(id===1){lesson.read=true;save();progress()}
+    ['제 담당이고 아직 진행 중입니다. 어제가 마감이니, 현재 상황을 확인해 알려 드려야 합니다.','오늘까지 계정을 확인할 건입니다. 확인을 시작하면 진행으로 바꿉니다.','짝이 안내문 수정을 마쳤습니다. 미완료만 표시하면 이 요청은 잠시 숨겨집니다.'][id-1]:
+    '표의 제목을 누르면 담당자와 현재 상태가 나옵니다.';
+  if(row){lesson.read=true;save();progress()}
 }
 const ref=id=>`<a href="${references[id][1]}" rel="noopener noreferrer" target="_blank">${references[id][0]} ↗</a>`;
 function check(key,label,disabled=false){
@@ -81,17 +81,7 @@ function needOriginal(){
   return !!(lab.edited&&lab.filtered&&lab.restored);
 }
 function assignment(){
- const target=$('#decision');
- const q=lesson.decision;
- const why=[
-   '첫 요청의 처리 결과가 바뀌었다면 편집합니다. 이번에는 별도 기기의 새로운 고장입니다. 원래 기록과 마감일을 따로 남길 방법을 찾아보세요.',
-   '맞습니다. 고장 난 기기와 접수 시점이 다르므로 독립된 요청입니다. 새 항목을 만들면 원래 점검 이력과 새 담당자를 구분할 수 있습니다.',
-   '마감일이 다른 두 요청을 한 칸에 적으면 미완료 건수를 셀 수 없습니다. 요청 한 건을 한 행으로 기록하세요.'
- ];
- target.innerHTML=`<div class="question"><h3>새로운 상황을 혼자 판단해 보세요</h3>
-   <p>첫 프로젝터 수리가 끝난 다음 날, 다른 회의실의 프로젝터도 고장 났습니다. 새 담당자와 기한이 정해졌습니다. 이전 기록도 남기려면 어떻게 할까요?</p>
-   <div class="row">${['첫 요청 수정','새 항목 등록','첫 요청에 열 추가'].map((label,n)=>`<button data-decision="${n}" aria-pressed="${n===q}" class="choice">${label}</button>`).join('')}</div>
-   <div role="status">${[0,1,2].includes(q)?`<p class="feedback ${q===1?'pass':''}">${why[q]}</p>`:''}</div></div>`;
+ $('#decision').innerHTML='<h3>다른 회의실의 고장은 새 항목에 기록합니다</h3><p>첫 번째 프로젝터 수리가 끝난 다음 날 다른 회의실에서 고장 신고가 왔습니다. 새 항목에 담당자와 마감일을 적어 두면 앞선 점검 이력이 그대로 남습니다.</p>';
 }
 function refreshBack(){
  const virtual=!lesson.route, ready=needOriginal(), back=routeKey('back');
@@ -133,7 +123,7 @@ function paths(){
       <p>내 번호가 맞아도 항목이 이미 있으면 입력을 멈추고, 실습용으로 배정받은 빈 목록인지 먼저 확인하세요.</p>
       <div class="actionrow"><a href="${prefix}first">첫 요청 입력하기 →</a><button class="plain" data-popup="join">가상 예제로 합류</button></div></div>
     </details>`;
-    const reference=n===3?`<details class="help"><summary>두 건을 수정한 뒤 정답과 대조하기</summary>${table(seed)}</details>`:'';
+    const reference=n===3?`<details class="help"><summary>두 건을 수정한 뒤 예시와 대조하기</summary>${table(seed)}</details>`:'';
     return `${n===2?`<div class="midway"><b>55~60분　여기서 함께 확인하세요</b><p>내 자리 번호와 접수 한 건을 다시 열어 보세요.</p><div class="actionrow"><button class="plain" data-popup="checkpoint">확인할 세 가지</button><button class="plain" data-popup="rest">${icon('coffee')} 60~70분 휴식</button></div></div>`:''}
     <details class="guideStep" id="${g.id}"${start}>
       <summary><span>${g.time}분</span><b>${provided?'첫 요청에 담당자와 마감일 입력하기':g.title}</b></summary>
@@ -212,6 +202,7 @@ const models=[
 ];
 function draw(n){
   frame=n;
+  if(n===models.length-1&&!lesson.modelSeen){lesson.modelSeen=true;save();progress()}
   $$('[data-model]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
   $('#modeltext').innerHTML=`<b>${models[n][1]}</b>${models[n][2]}`;
   $('#modelnext').textContent=models[n][3];
@@ -228,11 +219,8 @@ function load3d(){
   try{model=buildModel($('#stage'),false,()=>{model=null;draw(frame)})}catch{model=null}
   draw(frame);
 }
-function prediction(){
-  const choice=lesson.prediction;
-  $('#predict').innerHTML=`<h3>두 건이 있는 대장에 ‘긴급도’ 열을 추가하고 새 요청 한 건을 저장하면요?</h3>
-    <div class="row">${['2건','3건','4건'].map((t,i)=>`<button class="choice" data-answer="${i}" aria-pressed="${choice===i}">${t}</button>`).join('')}</div><div role="status"></div>`;
-  if([0,1,2].includes(choice))$('#predict [role=status]').innerHTML=`<p class="feedback ${choice===1?'pass':''}">${['열만 추가했다면 두 건입니다. 그 뒤 새 항목 한 건도 저장했습니다.','맞습니다. 열 추가로 생긴 빈칸은 건수에 포함하지 않습니다. 기존 두 행과 새 한 행으로 총 세 건입니다.','긴급도는 기존 항목에도 붙는 정보입니다. 열을 만들 때와 새 항목을 저장할 때 중 언제 한 건이 늘어날까요?'][choice]}</p>`;
+function explainRows(){
+ $('#predict').innerHTML='<h3>열을 추가할 때와 항목을 추가할 때</h3><p>요청이 두 건인 대장에 긴급도 열을 만들어도 요청은 두 건입니다. 새 요청 한 건을 저장하면 행이 하나 늘어 총 세 건이 됩니다.</p>';
 }
 let seconds=600,deadline=0,interval;
 function timer(){
@@ -257,8 +245,8 @@ function evidence(){
   const flags=marks();
   const labChecks=lesson.route?guides.map(g=>(skipped(g)?'제공된 구조 · ':doneFor(g)?'자가 확인 · ':'대기 · ')+taskName(g)).join(' / '):
     [[lab.built,'상태 열',1],[lab.first,'첫 저장',1],[lab.firstChecked,'첫 건 재확인',2],[lab.fields,'추가 열',2],[lab.entered,'3건 입력',2],[lab.threeChecked,'접수 대조',3],[lab.edited,'상태 수정',3],[lab.editedChecked,'상태 대조',4],[lab.filtered,'필터 적용',4],[lab.restored,'복원',4]].map(([ok,label,j])=>`${lab.joined>=j?'예제 제공 ·':ok?'✓':'○'} ${label}`).join('　');
-  const notes=['예시에서 프로젝터 점검의 제목을 눌러 담당자와 상태 확인',`앱 선택 문제 ${eco} / 4개 정답`,'열과 항목을 구분하는 문제에 답하기',labChecks,
-    `${lesson.checkedCopy&&lesson.copy.join()==='진행,완료,완료'?'✓':'○'} 사본에서 한 건 찾기　${lesson.decision===1?'✓':'○'} 새 상황 판단　${flags[3]&&lesson[routeKey('back')]&&(lesson.route||lesson.returned)?'✓':'○'} 대장 복귀　${lesson.partner?'✓':'○'} 짝 확인　${lesson.idea?'✓':'○'} 새 열 제안`];
+  const notes=['예시에서 제목을 눌러 담당자와 상태 확인',`앱별 업무 예시 ${eco} / 4개 열람`,'모형에서 새 항목을 추가하고 행 수 확인하기',labChecks,
+    `${lesson.checkedCopy&&lesson.copy.join()==='진행,완료,완료'?'✓':'○'} 사본에서 한 건 찾기　${flags[3]&&lesson[routeKey('back')]&&(lesson.route||lesson.returned)?'✓':'○'} 대장 복귀　${lesson.partner?'✓':'○'} 짝 확인　${lesson.idea?'✓':'○'} 새 열 제안`];
   const next=flags.indexOf(false);
   return `<p>${routes[lesson.route][0]} 기준입니다. 점수는 선택한 경로의 활동 확인이며 회사 숙련도 인증이 아닙니다. ${lesson.route?'회사 계정 실습은 본인이 확인한 결과입니다.':'가상 대장의 저장과 필터 결과를 확인합니다.'} 짝 활동과 실습지 작성은 직접 체크합니다.</p>
     ${lesson.route===2?'<p class="asideNote">제공받은 목록과 열은 직접 생성하지 않은 것으로 구분합니다. 첫 저장, 담당자와 마감일, 추가와 수정, 필터와 복원을 확인하면 예비 목록 경로를 마칩니다.</p>':''}
@@ -285,7 +273,7 @@ const panels={
     <p>글꼴 <a href="assets/font/OFL.txt" target="_blank" rel="noopener">Pretendard</a> · 아이콘 <a href="assets/icons/LICENSE.txt" target="_blank" rel="noopener">Lucide</a> · 3D <a href="assets/vendor/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js</a></p></div></details>
     <p class="smallprint">가상 예제만 사용합니다. 사이트 데이터 삭제나 기기 변경 시 기록이 이어지지 않으며, 오프라인에서는 외부 문서와 회사 서비스에 접속할 수 없습니다.</p>`],
   progress:['학습 확인 내역',evidence],
-  reset:['현재 기록을 초기화할까요?',()=>`<p>${projector?'수업 탭의':'이 브라우저의 개인 학습용'} 가상 대장, 다음 회차 연습본, 복습 사본, 문제 풀이와 실습 확인 표시를 지웁니다. 회사 사이트의 목록에는 영향을 주지 않습니다.</p><div class="row"><button class="secondary" id="cancelReset">취소</button><button class="primary" id="clear">기록 지우고 처음으로</button></div>`],
+  reset:['현재 기록을 초기화할까요?',()=>`<p>${projector?'수업 탭의':'이 브라우저의 개인 학습용'} 가상 대장, 다음 회차 연습본, 복습 사본, 열람 기록과 실습 확인 표시를 지웁니다. 회사 사이트의 목록에는 영향을 주지 않습니다.</p><div class="row"><button class="secondary" id="cancelReset">취소</button><button class="primary" id="clear">기록 지우고 처음으로</button></div>`],
   rest:['10분 휴식',()=>`<p>첫 요청 한 건을 접수로 저장했나요? 대장을 열어 두세요. 돌아오면 담당자와 마감일을 채웁니다.</p><output id="time" role="timer">10:00</output><div class="row timerBtns"><button class="primary" id="startTimer">시작</button><button class="secondary" id="timerReset">10분으로 재설정</button></div>`]
 };
 function popup(type){
@@ -343,7 +331,7 @@ $('#steps').innerHTML=units.map(([id,title])=>`<a href="${prefix}${id}" data-sec
 $('#sample').innerHTML=table(seed,'example');
 $('#models').innerHTML=models.map(([label],i)=>`<button data-model="${i}">${label}</button>`).join('');
 $('#workbench').tabIndex=-1;
-window.addEventListener('ecoprogress',e=>{eco=e.detail.correct;progress()});
+window.addEventListener('ecoprogress',e=>{eco=e.detail.read;progress()});
 window.addEventListener('labprogress',e=>{
   const before=lab.rows;
   lab=e.detail;
@@ -374,7 +362,7 @@ window.addEventListener('labprogress',e=>{
   refreshBack();progress();
 });
 function render(){
-  paths();draw(0);prediction();assignment();review();example(lesson.read?1:0);progress();
+  paths();draw(0);explainRows();assignment();review();example(lesson.read?1:0);progress();
 }
 function go(id){
  if(panel.open)panel.close();
@@ -421,10 +409,7 @@ function classroomClick(b,d){
   }else go(target);
  }else if(b.id==='classStart')window.switchCourse('fresh');
  else if(b.id==='classEnd')window.switchCourse('study');
- else if(d.decision!==undefined){
-   lesson.decision=Number(d.decision);save();assignment();progress();
-   $('#decision [aria-pressed="true"]').focus({preventScroll:true});
- }else if(b.id==='backToBoard'){
+ else if(b.id==='backToBoard'){
    const ok=needOriginal();
    $('#labReturn').innerHTML=`<p>${ok?'완료한 안내문과 대장 번호를 확인하세요.':'먼저 가상 대장의 미완료 필터와 해제를 마치세요.'}</p><button class="primary" id="returnReview">복습으로 돌아오기 ${icon('arrow-right')}</button>`;
    $('#labReturn').hidden=false;
@@ -469,11 +454,6 @@ document.addEventListener('click',e=>{
     const owner=b.parentNode;
     lesson.route=Number(d.route);save();paths();
     owner.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  }
-  if(d.answer!==undefined){
-    lesson.prediction=Number(d.answer);
-    save();prediction();progress();
-    $('#predict [aria-pressed="true"]').focus({preventScroll:true});
   }
   if(d.model!==undefined)draw(Number(d.model));
   switch(b.id){

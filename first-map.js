@@ -1,7 +1,7 @@
 // A self-contained first-day walkthrough. Buttons only change this dialog's fictional case.
 (() => {
   'use strict'
-  const pages = ['9회 과정','계정과 화면','핵심 앱 6개','업무 따라 하기','다른 앱','혼자 확인']
+  const pages = ['9회 과정','계정과 화면','핵심 앱 6개','업무 따라 하기','다른 앱','핵심 정리']
   const minutes = ['첫 10분 중 2분','10~12분','12~18분','18~21분','21~23분','23~25분']
   const terms = [
     ['Lists 관리대장 구축','리스트 · 기록하기','lists'],
@@ -99,14 +99,6 @@
     ['Power BI','파워 비아이','현황 분석','월별 숙소 요청 수와 처리 현황을 그래프와 보고서로 비교합니다.','자료가 마지막으로 갱신된 시각과 보고서 열람 조건을 확인합니다.'],
     ['Copilot','코파일럿','초안과 요약','허용된 범위에서 가상의 공지문을 요약하거나 표현을 다듬습니다.','사용 가능 여부를 먼저 확인합니다. 실제 고객 정보를 넣지 않고 결과의 날짜와 숫자를 사람이 대조합니다.']
   ]
-  const quiz = [
-    ['원래 받은 도착 변경 메일의 발신자와 보낸 시각을 찾습니다.',[0,1,2],0,'메일함에서 발신자·시각·제목을 확인합니다. 동료가 전달한 한 줄로는 원문을 확인하기 어렵습니다.'],
-    ['변경된 픽업 시각을 업무 채널에서 팀원에게 알리려 합니다.',[2,1,4],1,'채널은 팀이 한 주제로 소식을 나누는 공간입니다. 필요한 동료가 그 채널에 있는지도 확인합니다.'],
-    ['혼자 수정 중인 업무용 안내문 초안을 내 회사 파일 공간에 둡니다.',[3,4,2],2,'회사 OneDrive에서 내 파일을 관리합니다. 따로 공유할 때는 누가 볼 수 있는지 확인합니다.'],
-    ['야간 담당자도 팀의 같은 문서 보관함에서 안내문 최종본을 찾아야 합니다.',[3,2,0],3,'팀 자료는 채널에 연결된 SharePoint 사이트에서 찾을 수 있습니다. 제목이 같아도 저장 위치가 다르면 사본일 수 있습니다.'],
-    ['여덟 건 중 미완료 요청만 모아 담당자와 마감일을 다시 읽습니다.',[1,5,4],4,'요청을 한 줄씩 남긴 대장에 필터를 걸어 봅니다. 대화나 자동화 실행 기록만으로는 현재 업무 상태를 알기 어렵습니다.'],
-    ['새로 등록한 요청이 긴급이면 매번 같은 모양의 문구를 자동으로 만듭니다.',[4,5,1],5,'시작할 사건과 조건, 할 일을 정해 흐름을 만듭니다. 문구를 만드는 것과 보내는 것은 서로 다른 작업입니다.']
-  ]
   const walk = [
     ['도착 변경 메일이 왔습니다','해외 기술자 3명 · 12월 23일 김해공항 도착 18시 → 20시. 22일까지 차량을 바꿀 수 있는지 알려 주세요.','원문을 읽고 변경 시각 찾기','20시는 도착 예정 시각입니다. 회신을 확인할 기한은 그 전날인 22일입니다.'],
     ['동료에게 알릴 내용을 씁니다','교육용 채널에 남길 말입니다. “도착이 20시로 바뀌었습니다. 배차 확정 여부는 확인 중입니다.”','채널 공지 초안 보기','우리 팀에 알릴 문장이 준비됐습니다. 확인표에서 대장 칸을 보세요. 아직 0건입니다.'],
@@ -123,7 +115,7 @@
   const el = document.createElement('dialog')
   el.id='firstMap'
   el.setAttribute('aria-labelledby','fmHeading')
-  let active, topic=0, app=0, mode=0, extra=0, seq=0, done=false, quizAt=0, answers={}, prior, account=-1
+  let active, topic=0, app=0, mode=0, extra=0, seq=0, done=false, prior, account=-1
   const btn=(id,label,cur,css='')=>`<button type="button" data-fm="${id}" class="${css}" ${cur===undefined?'':`aria-pressed="${cur}"`}>${label}</button>`
   const dot=(entry)=>`<i class="fm-logo" style="--tone:${entry.color}">${icon(entry.key)}</i>`
   const heading=(text,second='')=>`<div class="fm-title"><h2 id="fmHeading" tabindex="-1">${text}</h2>${second?`<p>${second}</p>`:''}</div>`
@@ -146,12 +138,12 @@
   function foundations(){
     const [title,desc,diff,warn]=lessons[mode]
     const scene=[
-      `<b>회사 대장을 열 때 어떤 계정을 쓸까요?</b><div class="fm-options">
+      `<b>계정별 사용 범위</b><div class="fm-options">
         ${btn('account-0','개인 계정',account===0)}
         ${btn('account-1','회사 또는 학교 계정',account===1)}
         ${btn('account-2','확인하기 어려워요',account===2)}
       </div>
-      <p class="fm-result" role="status">${['내가 가입한 개인 공간입니다. 여기에는 회사 교육 자료를 올리지 않습니다.','맞습니다. 오른쪽 위 프로필에서 교육용 조직과 계정을 대조합니다.','교재 안의 가상 실습부터 시작하세요. 회사 자료나 암호를 입력할 필요가 없습니다.'][account]||'하나를 눌러 보세요. 실제 계정은 바뀌지 않습니다.'}</p>`,
+      <p class="fm-result" role="status">${['내가 가입한 개인 공간입니다. 여기에는 회사 교육 자료를 올리지 않습니다.','오른쪽 위 프로필에서 교육용 조직과 계정을 대조합니다.','교재 안의 가상 실습부터 시작하세요. 회사 자료나 암호를 입력할 필요가 없습니다.'][account]||'하나를 눌러 보세요. 실제 계정은 바뀌지 않습니다.'}</p>`,
       `<b>Chrome · 크롬의 탭</b><div class="fm-brow"><span>수업 교재</span><span>연습 대장</span><span>＋</span></div>
       <div class="fm-address">교육용 사이트 주소를 쓰는 곳</div>
       ${btn('shot-apps-1','점 아홉 개가 있는 실제 화면 보기',undefined,'fm-outline')}`,
@@ -214,28 +206,18 @@
         <a href="https://learn.microsoft.com/ko-kr/power-automate/overview-cloud" target="_blank" rel="noopener noreferrer">자동화 시작 방법</a>
       </details>`
   }
-  function test(){
-    const total=Object.keys(answers).length
-    const score=quiz.filter((q,i)=>answers[i]===q[2]).length
-    if(quizAt===quiz.length){
-      return heading('이제 첫 대장을 만들 준비를 확인합니다','틀린 문항이나 보류한 문항은 다시 눌러 보세요. 이 결과는 교재 창에서만 확인할 수 있습니다.')+
-      `<p class="fm-tally">${quiz.length}문제 중 ${score}개 정답　·　미응답 ${quiz.length-total}개</p>
-      <div class="fm-score">${quiz.map((q,i)=>btn('question-'+i,`<b>${i+1}　${answers[i]===undefined?'미응답':answers[i]===q[2]?'정답':'다시 확인'}</b><span>${q[0]}</span>`)).join('')}</div>
-      ${current('<b>다음 활동</b><span>이 창을 닫고 원래 교재에서 한 요청을 대장 한 줄에 기록하는 방법을 배웁니다.</span>')}`
-    }
-    const [q,opts,correct,why]=quiz[quizAt],ans=answers[quizAt],checked=ans!==undefined
-    return heading('혼자서 앱을 골라 봅시다','먼저 혼자 답해 보고 짝에게 이유를 말해 보세요. 답을 바꾸거나 다시 풀어도 실제 업무에는 영향이 없습니다.')+
-      `<div class="fm-questions">${quiz.map((it,i)=>btn('question-'+i,`${i+1}${answers[i]===undefined?'':answers[i]===it[2]?' ✓':' ↺'}`,quizAt===i)).join('')}
-      <span>${total} / ${quiz.length} 응답</span></div>
-      <h3 class="fm-question">${q}</h3>
-      <div class="fm-answer">${opts.map(i=>btn('answer-'+i,`${dot(apps[i])}<span>${appName(apps[i])}</span>`,i===ans)).join('')}</div>
-      ${current(checked?`<b>${ans===correct?'맞았습니다':'다시 골라요'}</b><span>${why}</span>`:'<b>해보기</b><span>할 일의 목적을 먼저 읽고 가장 잘 맞는 앱 하나를 누릅니다.</span>')}`
+  function recap(){
+    const uses=['도착 변경 메일과 원래 보낸 시각','팀이 함께 읽을 공지와 대화','내가 수정 중인 안내문 초안','팀이 관리하는 안내문 원본','담당자와 마감일, 현재 상태','긴급한 요청에 붙일 문구']
+    return heading('대화에서 합의하고 대장에 남깁니다','도착이 20시로 바뀌었다는 소식과 배차가 확정됐다는 답은 다릅니다. 앱 이름을 누르면 각 설명을 다시 볼 수 있습니다.')+
+      `<div class="fm-recap">${apps.map((v,i)=>btn('revisit-'+i,`${dot(v)}<span>${appName(v)}<strong>${uses[i]}</strong></span>`)).join('')}</div>
+       ${current('<b>첫 대장</b><span>공항 픽업 차량 변경　·　진행　·　본인　·　12월 22일 마감<br>차량 업체의 회신을 기다리는 동안은 ‘진행’으로 둡니다.</span>')}
+       <p class="fm-footnote">‘Lists 기초로’를 누르면 첫날 교재에서 요청 한 건을 한 줄로 정리하는 방법을 이어서 배웁니다.</p>`
   }
   function stepText(){
     if(active===1&&mode<2)return ['웹과 설치형','원본과 사본'][mode]
     if(active===2&&app<5)return apps[app+1].ko
     if(active===3&&(!done||seq<5))return done?apps[seq+1].ko:'이 단계 해보기'
-    if(active===5)return quizAt===quiz.length?'교재로 돌아가기':quizAt===quiz.length-1?'결과 보기':'다음 문제'
+    if(active===5)return 'Lists 기초로'
     return pages[active+1]
   }
   function open(index,appKey){
@@ -253,16 +235,16 @@
     }
     if(active===3){seq=0;done=false}
     if(active===4)extra=0
-    if(active===5)quizAt=0
+
     paint()
   }
   function paint(focus){
     const old=el.querySelector('.fm-body')?.scrollTop||0
-    const canStartOver=active===5||active===3
+    const canStartOver=active===3
     el.innerHTML=`<div class="fm-chrome">
       <header><div><b>첫날 · Microsoft 365</b><span>${minutes[active]}</span></div>${btn('close','교재로 '+icon('close'),undefined,'fm-close')}</header>
       <nav aria-label="첫날 소개 순서">${pages.map((s,i)=>btn('page-'+i,`<span>${i+1}</span>${s}`,i===active)).join('')}</nav>
-      <div class="fm-body">${[pathway,foundations,roles,walkThrough,companions,test][active]()}</div>
+      <div class="fm-body">${[pathway,foundations,roles,walkThrough,companions,recap][active]()}</div>
       <footer>${btn('prev',active===0?'‹ 교재로':'‹ 이전')}
       ${canStartOver?btn('reset','다시 하기',undefined,'fm-again'):`<span>${active+1} / ${pages.length}</span>`}
       ${btn('next',stepText()+' ›',undefined,'fm-at')}</footer>
@@ -273,7 +255,7 @@
     target.focus({preventScroll:true})
     if(focus&&body.clientWidth<720){
       const reveal=focus.startsWith('app-')?'.fm-apage':focus.startsWith('extra-')?'.fm-extra':
-        focus.startsWith('topic-')||focus.startsWith('answer-')||focus==='act'?'.fm-live':
+        focus.startsWith('topic-')||focus==='act'?'.fm-live':
         focus.startsWith('account-')?'.fm-result':focus.startsWith('mode-')?'.fm-pair':null
       if(reveal)body.querySelector(reveal)?.scrollIntoView({block:'nearest'})
     }
@@ -283,14 +265,14 @@
     else if(active===2&&app+step>=0&&app+step<apps.length)app+=step
     else if(active===3&&step>0&&!done){done=true;paint('act');return}
     else if(active===3&&seq+step>=0&&seq+step<walk.length){seq+=step;done=step<0}
-    else if(active===5&&quizAt+step>=0&&quizAt+step<=quiz.length)quizAt+=step
+    else if(active===5&&step>0){el.close();location.hash='1/3';return}
     else {
       if(active+step<0||active+step>=pages.length){el.close();return}
       active+=step
       if(active===1)mode=step>0?0:2
       if(active===2)app=step>0?0:apps.length-1
       if(active===3){seq=step>0?0:walk.length-1;done=step<0}
-      if(active===5)quizAt=0
+
     }
     paint()
   }
@@ -314,11 +296,9 @@
     if(action==='seq'){seq=i;done=false;paint();return}
     if(action==='continue'){seq=(seq+1)%walk.length;done=false;paint();return}
     if(action==='act')done=true
-    if(action==='question'){quizAt=i;paint();return}
-    if(action==='answer')answers[quizAt]=i
+    if(action==='revisit'){app=i;active=2;paint();return}
     if(action==='reset'){
       if(active===3){seq=0;done=false}
-      if(active===5){quizAt=0;answers={}}
       paint()
       return
     }

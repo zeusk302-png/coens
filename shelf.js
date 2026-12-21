@@ -100,7 +100,7 @@
       <p>전체 ${all.length}건 · ${counts} · 담당자 미지정 ${state.roles.filter(p => !p).length}건</p>`;
     const [title, rule, ids] = views[state.view];
     const result = shown.length ? `${shown.map(r => r.id).join('·')}번` : '없음';
-    const check = !state.view ? counts : `표시 ${result} · 정답 ${ids.join('·')}번`;
+    const check = !state.view ? counts : `표시 ${result} · 예시 ${ids.join('·')}번`;
     const correction = wrong ? `<p class="br-note">담당자를 다시 확인하세요. ${state.view ? '‘전체’에서 ' : ''}${wrong.id}번 ${wrong.title}의 담당자는 ${wrong.person}입니다.</p>` : '';
     return `<h3>3회차 · 미완료 보기 검산 <span>${state.checked.length} / 3 확인</span></h3>
       <div class="br-actions" role="group" aria-label="대장 보기">${views.map(([name], index) =>
