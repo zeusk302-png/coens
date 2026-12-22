@@ -52,10 +52,10 @@ const labBtn=()=>btn('lab',icon('practice')+'가상 실습','primary');
 const dates=outline.map(([d],i)=>(i<2?'2026':'2027')+'-'+d.split('/').map(x=>pad(+x)).join('-'));
 const dateHref=i=>'#'+dates[i-1];
 function dateRail(){
- return `<nav class="dateRail" aria-label="수업 날짜 선택">${outline.map(([date,title],i)=>`<a href="${dateHref(i+1)}" ${n===i+1?'aria-current="page"':''} aria-label="${dates[i]} · ${i+1}회차 ${title}"><time datetime="${dates[i]}">${date.replace('/','.')}</time><span>${i+1}회차</span></a>`).join('')}</nav>`
+ return `<nav class="dateRail" aria-label="수업 날짜 선택">${outline.map(([date,title],i)=>`<a href="${dateHref(i+1)}" ${n===i+1?'aria-current="page"':''} aria-label="${dates[i]} · ${i+1}회차 ${title}"><b>${i+1}회</b><span>${title}</span><time datetime="${dates[i]}">${date.replace('/','.')}</time></a>`).join('')}</nav>`
 }
 const covers=[
- ['Azure와 Microsoft 365<br>메일에서 업무 대장까지','공항 도착이 두 시간 늦어졌습니다. 회사 계정과 업무 앱이 어떻게 연결되는지 살펴보고, 가상 대장에 픽업 요청 한 건을 직접 남깁니다.'],
+ ['Azure와 Microsoft&nbsp;365<br>메일에서 업무 대장까지','공항 도착이 두 시간 늦어졌습니다. 회사 계정과 업무 앱이 어떻게 연결되는지 살펴보고, 가상 대장에 픽업 요청 한 건을 직접 남깁니다.'],
  ['여덟 건의 요청을<br>한눈에 보는 대장','준비된 대장 세 건에 업무 구분과 긴급도, 처리메모를 채웁니다. 새로 들어온 다섯 건은 그 아래에 이어 적습니다.'],
  ['남은 일만 골라 보는<br>세 가지 방법','교대까지 5분 남았습니다. 미완료 여섯 건에서 내 일, 긴급한 일, 기한이 지난 일을 각각 찾아 보기로 저장합니다.'],
  ['Teams에서 소식을<br>전할 곳 고르기','도착 변경 소식은 기존 글에 답하고, 새 무전기 견적은 글을 새로 씁니다. 개인 채팅과 채널에서 볼 수 있는 사람도 비교합니다.'],
@@ -76,17 +76,90 @@ const libraryLink=()=>n===1?'#1/2/apps':dayLink(1)+'/library';
 const dayLink=i=>'#'+n+'/'+i;
 const chapterTag=(slot)=>pad(slot.t)+'–'+pad(slot.end)+'분';
 const dayList=()=>`<ol class="chapterIndex">${slots.map((item,i)=>`<li class="${item.rest?'recess':''}"><a href="${dayLink(i+1)}"><time>${chapterTag(item)}</time><span>${item.title}</span>${item.mode?workshop.modeTag(item):''}</a></li>`).join('')}</ol>`;
-const readingBar=()=>`<div class="readingBar">
- <div class="barInner">
- <a class="nowDate" href="${dateHref(n)}" aria-label="날짜 선택으로 돌아가기">${outline[n-1][0]}<span> · ${n}회차</span></a>
- <label class="seek"><select id="chapterSeek" aria-label="시간별 수업 위치로 이동">${slots.map((item,i)=>`<option value="${i+1}">${chapterTag(item)}　${item.title}</option>`).join('')}${n===1?'<option value="reference">수업 후　앱별 기능과 예시</option>':'<option value="reference">수업 후　상세 순서와 사례</option>'}</select>${icon('right')}</label>
- ${btn('scale','가<sup>+</sup>','flowType')}
- </div><div class="readTrack"><i></i></div>
- </div>`;
+const shortTopics=[
+ ['첫 요청과 수업 소개','Azure와 회사 계정','Microsoft 365 앱','원본과 공유 권한','공항 픽업 변경','Excel과 Lists','완성 대장 읽기','Lists 화면 익히기','픽업 한 건 접수','담당자와 필터','다시 보기와 질문','오늘의 정리'],
+ ['준비한 세 건 읽기','업무 구분 열 만들기','긴급도와 처리메모','기존 세 건 보완','새 요청 두 건','그리드로 세 건 추가','여덟 건 대조'],
+ ['아침 대장 확인','정렬과 필터','내 미완료 보기','차량 두 건 대조','긴급 미완료 보기','기한 초과 보기','교대 준비'],
+ ['팀과 채널','누구에게 알릴까요?','채널 찾아가기','요청 세 건 구분','답글과 새 글','안내문과 출근 차량','자료 위치와 인계'],
+ ['하나의 원본 대장','숙소 두 건 구별','주소와 탭 위치','기존 목록 연결','주소와 마감일 대조','건수가 다른 이유','원본 위치 안내'],
+ ['두 사람의 역할','인계 전 세 칸 확인','숙소 한 건 인계','입실 시각과 객실 수','문의 기록 남기기','권한과 변경 기록','대장 복구와 정리'],
+ ['자동화할 일 찾기','긴급과 미완료 구분','시작 조건 정하기','제목과 문구 작성','빈 연습 목록 만들기','기준 한 건 저장','예상 결과 확인'],
+ ['대장과 흐름','새 항목과 기존 항목','연습 목록 연결','긴급도 비교','문구 작성과 저장','두 요청 시험하기','실행 결과 비교'],
+ ['세 항목과 두 실행','두 가지 성공 경로','예상과 다른 기록','연결 실패 확인','중복 실행 점검','인계와 흐름 끄기','아홉 번의 수업 정리']
+];
+const menu=$('#lessonNav'),toggleMenu=$('#navToggle'),shade=$('#navShade');
+const compact=matchMedia('(max-width:1023px)');
+let desktopOpen=true;
+function setMenu(open){
+ const overlay=open&&compact.matches;
+ document.documentElement.classList.toggle('menu-open',open);
+ shade.hidden=!overlay;
+ page.inert=overlay;
+ menu.hidden=!open;
+ toggleMenu.setAttribute('aria-expanded',String(open));
+ toggleMenu.setAttribute('aria-label',open?'목차 닫기':'목차 열기');
+ toggleMenu.title=open?'목차 닫기':'목차 열기';
+ if(open&&currentItem)followItem(currentItem);
+ queueSync()
+}
+function dismissMenu(){
+ if(compact.matches)setMenu(false);
+ const picker=$('#sideDates');
+ if(picker)picker.open=false
+}
+function drawMenu(){
+ const date=outline[n-1][0].split('/');
+ const list=slots.map((s,i)=>{
+  const label=s.rest?'휴식':shortTopics[n-1][s.i]||s.title;
+  const item=`<li class="${s.rest?'side-break':''}"><a href="${dayLink(i+1)}" data-anchor="chapter-${i+1}" title="${chapterTag(s)} · ${s.title}"><span>${s.rest?'–':pad(s.i+1)}</span>${label}</a></li>`;
+  const auto=n===1&&i===3?' <li class="side-sub"><a href="#1/4/automate" data-anchor="eco-automate" title="29–35분 · Power Automate와 Power Platform"><span>↳</span>Power Automate</a></li>':'';
+  return item+auto
+ }).join('');
+ menu.dataset.month=String(Math.ceil(n/3));
+ $('#navContent').innerHTML=`<details id="sideDates">
+   <summary><span><b>${n}회차</b>${date[0]}월 ${date[1]}일</span><span>회차 변경 ${icon('right')}</span></summary>
+   ${dateRail()}
+ </details>
+ <nav id="chapterLinks" aria-label="${n}회차 수업 목차">
+  <a class="side-home" href="${dateHref(n)}" data-anchor="start">${icon('book')} 수업 시작</a>
+  <ol>${list}</ol>
+  <a class="side-library" href="${libraryLink()}" data-anchor="${n===1?'eco-apps':'ws-library'}">${icon('folder')} 수업 후 참고 자료</a>
+ </nav>`;
+ currentItem=null;
+ menuTargets=Array.from(menu.querySelectorAll('[data-anchor]'),link=>({link,el:link.dataset.anchor==='start'?null:document.getElementById(link.dataset.anchor)}));
+ $('#sideDates').addEventListener('toggle',e=>{
+  if(!e.target.open&&currentItem)followItem(currentItem)
+ })
+}
+function followItem(link){
+ if(menu.hidden||$('#sideDates').open)return;
+ const pane=$('#chapterLinks'),box=pane.getBoundingClientRect(),item=link.getBoundingClientRect();
+ if(item.top<box.top)pane.scrollTop+=item.top-box.top-4;
+ else if(item.bottom>box.bottom)pane.scrollTop+=item.bottom-box.bottom+4
+}
+toggleMenu.addEventListener('click',()=>{
+ const open=menu.hidden;
+ if(!compact.matches)desktopOpen=open;
+ const anchor=currentItem&&menuTargets.find(entry=>entry.link===currentItem)?.el;
+ const before=anchor?.getBoundingClientRect().top;
+ setMenu(open);
+ if(!compact.matches&&anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before)
+});
+shade.addEventListener('click',()=>{dismissMenu();toggleMenu.focus({preventScroll:true})});
+compact.addEventListener('change',()=>setMenu(!compact.matches&&desktopOpen));
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||menu.hidden||document.querySelector('dialog[open]'))return;
+ const dates=$('#sideDates');
+ if(dates.open){dates.open=false;dates.querySelector('summary').focus();return}
+ if(compact.matches){dismissMenu();toggleMenu.focus({preventScroll:true})}
+});
+menu.addEventListener('click',e=>{
+ if(e.target.closest('a')&&!e.ctrlKey&&!e.metaKey)dismissMenu()
+});
+
 function home(){
  const [title,copy]=covers[n-1], [year,month,day]=dates[n-1].split('-').map(Number);
  return `<div class="dayView stream${Math.ceil(n/3)}${n===1?' openingDay':' workshop'}">
- ${dateRail()}
  <section class="dayHero">
  <div class="heroCopy"><h1>${title}</h1>
  <div class="dayWhen"><time datetime="${dates[n-1]}">${year}년 ${month}월 ${day}일 수요일</time><span>${n}회차 · 120분</span></div>
@@ -103,7 +176,6 @@ function home(){
  ${n===1?`<div class="d1-route"><h3>오늘의 핵심 구간</h3><a href="#1/2"><b>05–15분</b> Azure · 회사 계정과 권한</a><a href="#1/3"><b>15–25분</b> Microsoft 365 업무 앱</a><a href="#1/4"><b>25–29분</b> 원본과 공유</a><a href="#1/4/automate"><b>29–35분</b> Power Automate · Power Platform</a><a href="#1/10"><b>80–100분</b> 첫 요청 직접 접수</a><a href="#1/2/apps"><b>복습용</b> 앱별 기능과 화면</a></div><p>아래로 내리면 수업이 이어집니다. 사진과 그림은 보면서 설명을 듣고, ‘직접 실습’에서만 가상 대장을 엽니다.</p>`:workshop.schedule(n,slots,chapterTag)}
  <p>가상의 요청만 사용합니다. 실명이나 예약 번호 등은 입력하지 마세요.</p>
  </div></section>
- ${readingBar()}
  <div class="longCourse">${slots.map(renderChapter).join('')}</div>
  <footer class="courseClose"><h2>${n}회차를 마치며</h2><p>${data.finish}</p>
  <div class="groupBtn">${link('handout.html#s'+n,'실습지에 기록하기 ↗')}${btn('table','예제 8건 대조표')}${link(dateHref(n),'맨 위로','quiet')}</div>
@@ -229,22 +301,19 @@ function focusPart(key,text){
  };
  return Math.max(0,rules[key]?.findIndex(rule=>rule?.test(text))??0)
 }
-let release=[],chapters=[],nav,progress,frame=0;
+let release=[],chapters=[],frame=0,menuTargets=[],currentItem=null;
 function syncReader(){
  frame=0;
- const y=nav.offsetHeight+Math.min(118,innerHeight*.2);
- const inLibrary=$('.d1-library').getBoundingClientRect().top<=y;
- if(inLibrary!==nav.classList.contains('d1-review')){
-  nav.classList.toggle('d1-review',inLibrary);
-  $('#chapterSeek').value=inLibrary?'reference':String(u)
- }
+ const y=Math.min(108,innerHeight*.19);
  const next=chapters.findLastIndex(ch=>ch.getBoundingClientRect().top<=y)+1||1;
- if(next!==u){
-  u=next;step=slots[u-1];if(!inLibrary)$('#chapterSeek').value=String(u)
+ if(next!==u){u=next;step=slots[u-1]}
+ const {link}=menuTargets.findLast(({el})=>!el||el.getBoundingClientRect().top<=y);
+ if(currentItem!==link){
+  currentItem?.removeAttribute('aria-current');
+  link.setAttribute('aria-current','location');
+  currentItem=link;
+  followItem(link)
  }
- const start=chapters[0].getBoundingClientRect().top;
- const end=chapters.at(-1).getBoundingClientRect().bottom;
- progress.style.transform='scaleX('+Math.max(0,Math.min(1,(y-start)/Math.max(1,end-start-innerHeight*.6)))+')'
 }
 function queueSync(){if(!frame)frame=requestAnimationFrame(syncReader)}
 function seek(i,focus){
@@ -253,7 +322,7 @@ function seek(i,focus){
  const target=topic||chapters[i-1];
  if(target){
   if(focus)(topic||target.querySelector('h2')).focus({preventScroll:true});
-  window.scrollTo({top:Math.round(target.getBoundingClientRect().top+scrollY-nav.offsetHeight-6),behavior:'instant'})
+  window.scrollTo({top:Math.round(target.getBoundingClientRect().top+scrollY-12),behavior:'instant'})
  }else{
   if(focus)page.focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'})
@@ -261,6 +330,7 @@ function seek(i,focus){
  queueSync()
 }
 function render(event){
+ if(event)dismissMenu();
  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
  const m=location.hash.match(/^#([1-9])(?:[/](\d+)(?:[/][a-z]+)?)?$/);
  const day=Number(m?.[1])||dates.indexOf(location.hash.slice(1))+1||1;
@@ -269,11 +339,8 @@ function render(event){
   n=day;data=classroom[n];slots=agenda(n);u=1;step=slots[0];record=0;
   document.title=outline[n-1][0]+' · '+n+'회차 '+outline[n-1][1]+' · 코엔스 Microsoft 365';
   page.innerHTML=home();
-  const rail=$('.dateRail'),current=rail.querySelector('[aria-current]');
-  rail.scrollLeft=current.offsetLeft-(rail.clientWidth-current.offsetWidth)/2;
-  nav=$('.readingBar');progress=$('.readTrack i');
   chapters=Array.from(page.querySelectorAll('.chapter'));
-  nav.querySelector('[data-do=scale]').setAttribute('aria-pressed',document.documentElement.classList.contains('big'));
+  drawMenu();
   for(const [mount,element] of [[window.mountPort,$('#portStage')],[window.mountLessonModel,$('#lesson3d')],[window.mountEcosystem,$('#ecoMap')],...(n===1?[[window.mountCloudModel,$('#cloudModel')]]:[])]){
    try{release.push(mount(element,n))}catch(e){console.warn('입체 화면 대신 본문 설명을 표시합니다.',e)}
   }
@@ -291,16 +358,6 @@ function render(event){
   })
  }
 }
-document.addEventListener('change',event=>{
- if(event.target.id==='chapterSeek'){
-  if(event.target.value==='reference'){
-   if(location.hash===libraryLink())seek(n===1?2:1,true);else location.hash=libraryLink()
-   return
-  }
-  const i=Number(event.target.value);
-  if(dayLink(i)===location.hash)seek(i,true);else location.hash=dayLink(i)
- }
-});
 window.addEventListener('scroll',queueSync,{passive:true});
 window.addEventListener('resize',queueSync);
 
@@ -383,12 +440,11 @@ function act(cmd,button){
   case 'zoom':v?windowReader.open(v,Number(button.dataset.part||0)):windowReader.enlarge();break;
   case 'unzoom':photo.close();break;
   case 'scale':{
-    const anchor=nav.classList.contains('d1-review')?
-        Array.from(page.querySelectorAll('.ws-guide,#ws-examples,.sr-example')).findLast(el=>el.getBoundingClientRect().top<=nav.offsetHeight+105)||$('.d1-library'):chapters[u-1],
-        offset=anchor.getBoundingClientRect().top;
+    const anchor=Array.from(page.querySelectorAll('.chapter,.ws-guide,#ws-examples,.sr-example,.em-topic,.fdi-app')).findLast(el=>el.getBoundingClientRect().top<=110);
+    const offset=anchor?.getBoundingClientRect().top;
     const big=document.documentElement.classList.toggle('big');
     document.querySelectorAll('[data-do=scale]').forEach(b=>b.setAttribute('aria-pressed',big));
-    if(scrollY>nav.offsetTop-1)window.scrollBy(0,anchor.getBoundingClientRect().top-offset);
+    if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-offset);
     queueSync();break
   }
   case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{button.title='브라우저의 F11을 사용하세요'});break
@@ -396,7 +452,7 @@ function act(cmd,button){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do]');if(b)act(b.dataset.do,b);
- if(e.target.closest('a[href^="#"]')&&modal.open)modal.close();
+ if(e.target.closest('a[href^="#"]')&&modal.open){modal.close();dismissMenu()}
  const jump=e.target.closest('a[href^="#"]');
  if(jump&&!jump.classList.contains('skip')&&jump.hash===location.hash&&!e.ctrlKey&&!e.metaKey){
   e.preventDefault();seek(Number(jump.hash.split('/')[1])||0,true)
@@ -406,6 +462,7 @@ document.addEventListener('click',e=>{
 $('#close').onclick=()=>modal.close();
 for(const d of [modal,photo])d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)d.close()}});
 window.addEventListener('hashchange',render);
+setMenu(!compact.matches);
 render();
 const query=new URLSearchParams(location.search),reply=query.get('reply');
 if(query.has('screen'))windowReader.open(query.get('screen'),Math.max(0,(Number(query.get('part'))||1)-1),['info','example','try'].indexOf(query.get('mode')));

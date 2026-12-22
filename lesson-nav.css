@@ -1,0 +1,85 @@
+/* The reader owns the whole page height. Only the left navigation stays in view. */
+:root{--menu-width:clamp(224px,18.7vw,276px);--menu-gap:0px}
+:root.menu-open{--menu-gap:var(--menu-width)}
+body{padding-left:var(--menu-gap)}
+#class.onDate{container:course / inline-size;padding-inline:clamp(22px,2.8vw,48px)}
+#lessonNav{position:fixed;inset:0 auto 0 0;width:var(--menu-width);z-index:35;background:#fff;border-right:1px solid #d6e1e1;display:flex;flex-direction:column;--local:#00695e;--light:#e1f2ed;--inset:13px;color:#183548;font-size:clamp(15px,1.08vw,17px);line-height:1.36;letter-spacing:-.018em;overscroll-behavior:contain}
+#lessonNav[data-month="2"]{--local:#474d91;--light:#edecfb}
+#lessonNav[data-month="3"]{--local:#165f9f;--light:#e4f0fc}
+#navToggle{position:fixed;left:12px;top:14px;z-index:36;display:flex;gap:6px;align-items:center;justify-content:center;padding:9px 12px;min-height:40px;border:1px solid #becfce;background:white;border-radius:10px;box-shadow:0 2px 9px #12344017;font-size:15px;font-weight:720;color:#194157}
+#navToggle svg{width:19px;height:19px}
+#navToggle[aria-expanded=true]{left:calc(var(--menu-width) - 46px);top:12px;width:38px;height:38px;min-height:38px;border:none;background:transparent;box-shadow:none;padding:6px}
+#navToggle[aria-expanded=true] :is(span,path:first-child),#navToggle[aria-expanded=false] path:last-child{display:none}
+#navToggle:hover,#lessonNav a:hover,#lessonNav button:hover,#sideDates summary:hover{color:var(--local,#00695e);background:#eef5f4}
+#navToggle:focus-visible,#lessonNav :focus-visible{outline-offset:-2px}
+.nav-brand{height:62px;flex:none;display:flex;align-items:center;padding-left:calc(var(--inset) + 3px)}
+#logo{display:flex;align-items:center;gap:5px;text-decoration:none;color:#143344;font-weight:810;letter-spacing:-.052em;font-size:clamp(15px,1.17vw,18px);white-space:nowrap}
+#logo svg{width:26px;height:26px;margin-right:2px}
+#logo span{color:#006c61;font-size:.93em;font-weight:710;letter-spacing:-.04em}
+#navContent{min-height:0;flex:1;display:flex;flex-direction:column}
+#sideDates{margin-inline:var(--inset);min-height:0;flex:none}
+#sideDates summary{display:flex;align-items:center;justify-content:space-between;padding:.74em .62em;border:1px solid #d5e0e0;border-radius:9px;gap:5px;list-style:none;line-height:1.4}
+#sideDates summary::-webkit-details-marker{display:none}
+#sideDates summary span{display:flex;align-items:center;gap:.45em;white-space:nowrap}
+#sideDates summary span:first-child{font-size:.92em;font-weight:610}
+#sideDates summary b{font-size:1.13em;letter-spacing:-.03em;color:var(--local)}
+#sideDates summary span:last-child{font-size:.86em;font-weight:600;gap:1px;color:#526779}
+#sideDates summary svg{width:1.2em;height:1.2em;transform:rotate(90deg)}
+#sideDates[open] summary svg{transform:rotate(-90deg)}
+#sideDates[open]{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#sideDates[open] summary{position:sticky;top:0;background:white}
+#sideDates[open]+#chapterLinks{display:none}
+.dateRail{padding:.7em 0;display:grid;gap:.25em}
+.dateRail a{display:grid;align-items:center;grid-template-columns:1.8em 1fr auto;gap:.46em;padding:.82em .55em;color:#243d52;border-radius:7px;text-decoration:none;font-size:.93em}
+.dateRail a[aria-current]{background:var(--light);color:var(--local);font-weight:740}
+.dateRail time{font-size:.9em;color:#49616e;font-variant-numeric:tabular-nums}
+#chapterLinks{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b4cdca transparent;min-height:0;padding:.7em var(--inset) .9em;flex:1}
+#chapterLinks ol{margin:0;padding:0;list-style:none}
+#chapterLinks a{display:flex;align-items:center;text-decoration:none;gap:.63em;min-height:clamp(34px,4.95dvh,45px);border-radius:7px;padding:.45em .76em .45em .66em;font-weight:570;color:#30485a;text-wrap:pretty}
+#chapterLinks a>span,#chapterLinks a>svg{font-size:.87em;text-align:center;flex:0 0 1.5em;min-width:1.5em;font-weight:620;font-variant-numeric:tabular-nums;color:#637e8a}
+#chapterLinks a>svg{height:1.35em}
+#chapterLinks a[aria-current=location]{background:var(--light);color:var(--local);font-weight:770;box-shadow:inset 3px 0 var(--local)}
+#chapterLinks a[aria-current]>*{color:inherit}
+#chapterLinks .side-sub a{color:var(--local)}
+#chapterLinks .side-break{margin-block:.32em;border-block:1px dashed #d4dfdf}
+#chapterLinks .side-break a{color:#81572b;font-size:.96em}
+#chapterLinks .side-library{margin-top:.55em}
+#actions{padding:.7em var(--inset) max(.76em,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:2px;border-top:1px solid #dce6e6;flex:none}
+#actions button{display:flex;justify-content:flex-start;align-items:center;gap:.4em;font-size:.93em;font-weight:630;color:#294a5b;white-space:nowrap;border:0;background:none;padding:.55em .32em;border-radius:7px;min-height:36px}
+#actions button svg{width:1.25em;height:1.25em;flex-shrink:0;color:var(--local)}
+#actions button[aria-pressed=true]{background:var(--light);color:var(--local)}
+@media(min-width:1024px){
+ :root:not(.menu-open) #navToggle{top:46%;left:0;writing-mode:vertical-rl;text-orientation:upright;gap:8px;padding:11px 6px;border-radius:0 8px 8px 0;border-left:0}
+ :root:not(.menu-open) #class.onDate{padding-inline:clamp(40px,3.25vw,56px)}
+}
+@media(max-width:1023px){
+ :root,:root.menu-open{--menu-gap:0px;--menu-width:min(298px,88vw)}
+ :root.menu-open{overflow:hidden}
+ #navShade{position:fixed;inset:0;background:#0a253950;z-index:34}
+ #navToggle[aria-expanded=false]{top:auto;bottom:max(13px,env(safe-area-inset-bottom));left:10px}
+ #class.onDate{padding-inline:var(--pad)}
+ #lessonNav{font-size:16px;--inset:14px;box-shadow:4px 0 24px #09253218}
+ #chapterLinks a{min-height:42px}
+ #actions button{min-height:40px}
+ #logo{font-size:18px}
+ #main{padding-bottom:90px}
+}
+@media(max-height:780px) and (min-width:1024px){
+ #lessonNav{--inset:11px}
+ #chapterLinks{padding-block:.45em}
+ #chapterLinks a{min-height:33px;padding-block:.38em}
+ #actions{padding-block:.42em}
+ #actions button{min-height:32px;padding-block:.4em}
+ .nav-brand{height:54px}
+ #navToggle[aria-expanded=true]{top:8px}
+}
+@media(max-height:530px){
+ #lessonNav{overflow-y:auto}
+ #navContent{flex:none}
+ #chapterLinks,#sideDates[open]{overflow:visible}
+ #navToggle[aria-expanded=true]{background:white}
+}
+@media print{
+ body{padding-left:0}
+ #lessonNav,#navToggle,#navShade{display:none!important}
+}

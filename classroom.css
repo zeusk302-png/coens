@@ -45,17 +45,6 @@
 .skip {position:fixed;top:-10rem;left:8px;z-index:60;padding:10px 18px;background:white}
 .skip:focus {top:8px}
 .inner {width:min(100%,1600px);margin-inline:auto;padding-inline:var(--pad)}
-#top {position:sticky;top:0;z-index:20;background:white;border-bottom:1px solid var(--line)}
-#top .inner {height:calc(var(--top) - 1px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-#logo,#actions,#actions button {display:flex;align-items:center;white-space:nowrap}
-#logo {gap:.36em;color:var(--ink);text-decoration:none;font-size:22px;letter-spacing:-.05em;font-weight:820}
-#logo svg {margin-right:.09em;flex-shrink:0}
-#logo span {font-size:.93em;color:var(--green);font-weight:720;letter-spacing:-.035em}
-#actions {gap:clamp(2px,.88vw,17px);font-size:17px}
-#actions button {justify-content:center;gap:.43em;min-width:42px;min-height:44px;padding:.42em .62em;color:#24465a;background:none;border:0;border-radius:8px;font-weight:660}
-#actions button:hover,#actions button[aria-pressed=true] {color:var(--deep);background:var(--soft)}
-#actions [data-do=scale] {font-size:19px;gap:1px;border:1px solid var(--line);line-height:1.1}
-#actions sup {font-size:.77em;align-self:flex-start}
 :is(button,a,h2,h3) svg[aria-hidden] {display:inline-block;vertical-align:-.2em;width:1.2em;height:1.2em;flex:none}
 #class {display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--gap);align-items:start}
 #rail {position:sticky;top:var(--top);height:calc(100dvh - var(--top));overflow:auto;scrollbar-width:thin;scrollbar-color:#b3cdca transparent;border-right:1px solid var(--line);padding:32px 21px 40px 0;min-width:0}
@@ -337,16 +326,12 @@ body:has(dialog[open]) {overflow:hidden}
 @media (max-width:1050px) {
   #class {display:block}
   #rail {display:none}
-  #actions {gap:2px}
-  #actions button {font-size:16px}
   .lead h1 {font-size:clamp(31px,3.65vw,38px)}
   #inside>.courses {display:block}
   #inside>.courses h3 {margin-top:.72em}
 }
 @media (max-width:890px) {
   :root {--pad:19px;--gap:20px}
-  #actions button {padding-inline:7px}
-  #logo {font-size:20px}
   .twoCol {grid-template-columns:1fr}
   .art {aspect-ratio:1.26}
   .route button {font-size:16px;padding:6px 9px;gap:7px}
@@ -362,20 +347,10 @@ body:has(dialog[open]) {overflow:hidden}
   .letter {padding:0;border:0}
 }
 @media (max-width:805px) {
-  #logo span {display:none}
 }
 @media (max-width:690px) {
   :root {--top:94px;--pad:16px;font-size:17px}
   :root.big {font-size:20px}
-  #logo span {display:inline}
-  #logo {font-size:18px;line-height:1.2}
-  #logo svg {width:27px;height:27px}
-  #top .inner {flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding-top:6px}
-  #actions {width:100%;justify-content:space-between}
-  #actions button,#actions [data-do=scale] {font-size:15px;padding-inline:5px;min-width:38px;gap:4px}
-  #actions [data-do=scale] {padding-inline:5px;border:none;gap:0}
-  #actions sup {align-self:center;margin-top:-10px}
-  #actions button svg {width:18px;height:18px}
   #main {padding-block:20px 48px}
   .flag {font-size:.83rem;gap:5px 8px;margin-bottom:18px}
   .cover {grid-template-columns:1fr;gap:21px}
@@ -434,12 +409,9 @@ body:has(dialog[open]) {overflow:hidden}
 
 }
 @media (max-width:510px) {
-  #actions button:is([data-do=photos],[data-do=extras]) span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media (max-width:375px) {
   :root {--pad:12px}
-  #actions button,#actions [data-do=scale] {font-size:14px;padding-inline:3px;min-width:32px}
-  #actions button:is([data-do=all],[data-do=requests]) svg {display:none}
   .lead h1 {font-size:28px}
   .activity .between h2 {font-size:1.08rem}
   .viewer .quiet {font-size:.84rem}

@@ -4,16 +4,8 @@
 .dayView{--accent:#006c61;--pale:#e6f3ee;--space:clamp(32px,4.4vw,64px)}
 .stream2{--accent:#474d91;--pale:#eeeef9}
 .stream3{--accent:#105ca2;--pale:#e6f0fb}
-.dateRail{position:relative;display:flex;border-bottom:1px solid var(--line);overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#97bfb8 transparent}
-.dateRail a{position:relative;display:flex;align-items:baseline;justify-content:center;flex:1 0 auto;gap:.48em;text-decoration:none;padding:1.08rem .35rem;color:var(--muted);font-size:.87rem;line-height:1.3}
-.dateRail time{font-variant-numeric:tabular-nums;color:var(--ink);font-size:1.24em;font-weight:720}
-.dateRail a:hover{background:var(--pale)}
-.dateRail [aria-current]{background:var(--pale);color:var(--accent);font-weight:700}
-.dateRail [aria-current] time{color:inherit}
-.dateRail [aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--accent)}
-.dateRail a:focus-visible{outline-offset:-4px}
 .dayHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,48%);align-items:center;gap:var(--space);padding-block:var(--space)}
-.heroCopy h1{font-size:clamp(2.25rem,4.1vw,3.5rem);font-weight:800;line-height:1.16;letter-spacing:-.039em;text-wrap:balance}
+.heroCopy h1{font-size:clamp(2.25rem,4.6cqi,3.5rem);font-weight:800;line-height:1.16;letter-spacing:-.039em;text-wrap:balance}
 .dayWhen{display:flex;gap:4px .85em;align-items:center;flex-wrap:wrap;margin-top:1.2rem;font-size:1.03rem;font-weight:690;color:var(--accent)}
 .dayWhen time{font-variant-numeric:tabular-nums}
 .dayWhen span{color:var(--muted);font-size:.94em}
@@ -27,26 +19,19 @@
 .firstOverview{justify-content:space-between;padding-block:1.4rem;border-top:1px solid var(--line)}
 #takeaway{margin:1.4rem 0}
 .dayView ::selection{background:#cceadf;color:var(--ink)}
-@media(max-width:1100px){
- .dateRail a{flex-direction:column;align-items:center;gap:.23rem;padding:.68rem 1rem}
+@container course (max-width:1100px){
  .dayView{--space:32px}
  .heroLinks :is(.primary,.quiet){padding:.58em .9em;font-size:.97rem}
 }
-@media(max-width:805px){
- .dateRail a{min-width:78px;padding-inline:.6em}
+@container course (max-width:805px){
  .dayHero{grid-template-columns:minmax(0,1fr)}
- .heroCopy h1{font-size:clamp(2.02rem,6vw,2.66rem)}
+ .heroCopy h1{font-size:clamp(2.02rem,6cqi,2.66rem)}
  .heroCopy p{max-width:38em;font-size:1.02rem;margin:.72em 0 1.16em}
  .dayWhen{margin-top:.9rem;font-size:.96rem}
  .dayView{--space:24px}
 }
-@media(max-width:460px){
- .dateRail a{flex:0 0 20%;min-width:0;padding:.57rem .12rem;scroll-snap-align:center}
- .dateRail{scroll-snap-type:x proximity}
- .big .dateRail a{flex-basis:calc(100% / 3)}
- .dateRail time{font-size:1.13em}
- .dateRail span{font-size:.91em}
- .heroCopy h1{font-size:clamp(1.6rem,8.4vw,2rem)}
+@container course (max-width:460px){
+ .heroCopy h1{font-size:clamp(1.6rem,8.4cqi,2rem)}
  .dayWhen{font-size:.92rem;gap:.55em}
  .heroLinks{gap:.42em}
  .heroLinks :is(.primary,.quiet){flex:1 1 auto;min-height:48px;padding:.67rem .45rem;font-size:.91rem;gap:.3em}

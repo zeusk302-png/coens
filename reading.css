@@ -1,6 +1,5 @@
 /* 한 날짜의 수업 전체가 하나의 문서다. */
-:root {scroll-padding-top:78px;scrollbar-color:#90b7b4 var(--sheet)}
-#top{position:relative;top:auto}
+:root {scroll-padding-top:16px;scrollbar-color:#90b7b4 var(--sheet)}
 #main .dayHero{gap:clamp(28px,3.5vw,60px);grid-template-columns:minmax(0,1fr) minmax(0,50%);padding-block:clamp(28px,3.7vw,52px)}
 #main .heroLinks .primary svg{transform:rotate(90deg)}
 #portStage{display:grid;isolation:isolate;background:linear-gradient(160deg,#ceeef1,#eaf4ef 54%,#fff0d6);aspect-ratio:1.58;overflow:hidden;border-radius:20px;position:relative}
@@ -22,18 +21,6 @@
 .getReady p{font-size:1.06rem;color:#395260;margin:1rem 0;line-height:1.75}
 .getReady .readGuide{padding-block:1.25rem;border-block:1px solid var(--line)}
 .getReady b,.readSteps b{color:var(--accent)}
-#main .readingBar{z-index:18;position:sticky;top:0;background:#113145;color:white;border-radius:0;margin-inline:calc(-1 * var(--pad));box-shadow:0 5px 14px rgb(25 56 69/.09)}
-.barInner{display:flex;align-items:center;gap:1rem;width:min(100%,calc(1160px + 2 * var(--pad)));padding:.56rem var(--pad);margin:auto}
-.nowDate{font-weight:740;text-decoration:none;white-space:nowrap;color:#b2f4df;min-height:42px;display:flex;align-items:center;gap:.3em}
-.nowDate:hover{text-decoration:underline}
-.seek{display:flex;align-items:center;flex:1;min-width:0;position:relative;max-width:50rem}
-.seek select{appearance:none;width:100%;text-overflow:ellipsis;font-weight:640;letter-spacing:-.01em;font-size:1.04rem;line-height:1.38;padding:.42em 1.85em .42em .7em;background:#22485c;color:white;border:1px solid #466575;border-radius:7px;min-height:42px}
-.seek svg{position:absolute;right:.5rem;pointer-events:none;transform:rotate(90deg)}
-#main .flowType{border:1px solid #64808d;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:42px;white-space:nowrap;padding:0 .7rem;color:white;font-variant-numeric:tabular-nums}
-#main .flowType{margin-left:auto}
-#main .flowType:hover,#main .flowType[aria-pressed=true]{background:#365f71}
-.readTrack{height:4px;background:#25495a}
-.readTrack i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#62d7b7}
 .chapter{padding-block:clamp(42px,5vw,78px);border-bottom:1px solid #abc5c6}
 .chapterHead{display:flex;gap:1.25rem;align-items:baseline}
 .chapterHead time{color:var(--accent);font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1.18rem}
@@ -47,7 +34,7 @@
 .readSteps>li{display:flex;gap:.81rem;counter-increment:manual}
 .readSteps>li+li{margin-top:.91rem}
 .readSteps>li::before{content:counter(manual);color:var(--accent);background:var(--pale);font-size:.84em;display:grid;place-items:center;border-radius:50%;font-weight:740;align-self:flex-start;min-width:1.98em;height:1.98em;margin-top:.048em;font-variant-numeric:tabular-nums}
-.readPic{position:sticky;top:calc(80px + .85rem);min-width:0}
+.readPic{position:sticky;top:1rem;min-width:0}
 .readPic figcaption{font-weight:700;line-height:1.45;margin-bottom:.72rem;color:#1a3c50}
 .readPic figcaption span{font-size:.88rem;font-weight:630;color:var(--accent);margin-right:.7rem}
 #main .readShot{background:white;width:100%;display:grid;border:1px solid #c7d7db;border-radius:12px;padding:.65rem;cursor:zoom-in;min-height:6rem;place-items:center}
@@ -83,16 +70,17 @@
 .courseClose{padding-block:3.2rem}
 .courseClose .fix{margin-top:2rem}
 .courseClose .stepbar{margin:2rem 0 0}
-@media(max-width:960px){
- .barInner{gap:.6em}
+@container course (min-width:806px){
+ .openingDay .heroCopy h1{font-size:clamp(2rem,4.1cqi,3.5rem)}
+}
+@container course (max-width:960px){
  .readPair{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:1.15em}
  .readSteps{font-size:1.06rem}
- .nowDate span{display:none}
  .heroCopy h1{font-size:2.03rem}
  .readPlan{gap:1.4rem}
  .chapterHead{gap:.8em}
 }
-@media(max-width:805px){
+@container course (max-width:805px){
  #main .dayHero,.readPlan,.readPair{grid-template-columns:minmax(0,1fr)}
  #main .dayHero{gap:1.2em}
  .readPic{position:static}
@@ -113,12 +101,7 @@
  .inlineLedger td:first-child{font-weight:740}
  .inlineLedger td:empty{display:none}
 }
-@media(max-width:650px){
- .barInner{gap:6px;padding:.42rem var(--pad)}
- #main .flowType{display:none}
- .nowDate{font-size:.88rem}
- .seek select{font-size:.91rem;padding-inline:.42rem 1.45rem}
- .seek svg{right:.17rem;width:1rem}
+@container course (max-width:650px){
  .heroCopy h1{font-size:clamp(1.52rem,8.1vw,2.1rem)}
  .readPlan{padding-block:1.65rem}
  .readPair{gap:1.22em}
@@ -133,7 +116,7 @@
  .readLetters article span{margin-top:.4rem}
 }
 @media print{
- .readingBar,#top,.dateRail,.readTip,.heroLinks,.stepbar{display:none!important}
+ .readTip,.heroLinks,.stepbar{display:none!important}
  .readPic{position:static}
  .readPair,.readSteps li,.sr-example,.readEnd,.lm,.chapterHead{break-inside:avoid}
  .chapter{break-before:page}

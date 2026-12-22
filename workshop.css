@@ -60,8 +60,8 @@
 .ws-split b{color:var(--accent)}
 .ws-split li+li:before{content:"";display:block;transform:rotate(45deg);border-top:2px solid #7594a4;border-right:2px solid #7594a4;width:.42em;height:.42em;margin-right:.72em}
 .ws-help{color:#315263;margin:1em 0 0;border-top:1px solid var(--lesson-rule);padding-top:.86em;font-size:.99em}
-@media(min-width:851px){.wd-grid.before .wd-line{grid-template-columns:repeat(4,1fr)}.wd-grid.before .wd-line .vacant{display:none}}
-@media(max-width:570px){.ws-split{gap:.35em .68em;font-size:.94em}.ws-split li+li:before{display:none}.ws-split li{padding:.15em .48em;background:var(--pale)}}
+@container course (min-width:851px){.wd-grid.before .wd-line{grid-template-columns:repeat(4,1fr)}.wd-grid.before .wd-line .vacant{display:none}}
+@container course (max-width:570px){.ws-split{gap:.35em .68em;font-size:.94em}.ws-split li+li:before{display:none}.ws-split li{padding:.15em .48em;background:var(--pale)}}
 /* Eight illustrated comparisons. The text remains selectable and grows with the page. */
 .wd{margin:1.6rem 0 2.1rem;min-width:0;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,var(--pale),#f8fbfa);border:1px solid var(--lesson-rule);padding:clamp(1em,2.2vw,1.86em);padding-bottom:0;--g:clamp(1em,2.2vw,1.86em);font-variant-numeric:tabular-nums}
 .wd h3{font-size:clamp(1.35em,2.2vw,1.82em);margin:0;line-height:1.31;letter-spacing:-.035em;text-wrap:balance}
@@ -137,7 +137,7 @@
 .wd-report dl{display:grid;grid-template-columns:5.2em 1fr;gap:.7em .35em;border-top:1px solid var(--line);margin-top:.86em;padding-top:1em}
 .wd-report dt{color:var(--muted)}
 .wd-report dd{font-weight:650}
-@media(max-width:1040px){
+@container course (max-width:1040px){
  .workshop .readPlan{grid-template-columns:1fr 1fr}
  .workshop .chapterIndex a>.ws-mode{display:none}
  .wd-window{gap:.75em}
@@ -146,7 +146,7 @@
  .wd-tiles li b{font-size:1.23em}
  .wd-rooms>div{padding:.9em}
 }
-@media(max-width:850px){
+@container course (max-width:850px){
  .workshop .readPlan,.workshop .ws-teach,.ws-toc,.wd-window,.wd-report,.wd-rooms,.wd-audience,.wd-flow{grid-template-columns:minmax(0,1fr)}
  .ws-stamp{flex-direction:row;align-items:center;gap:.68em}
  .ws-teach.readPair{padding-top:1.12em}
@@ -175,7 +175,7 @@
  .wd-time li strong{grid-column:3;margin:0;padding:.45em}
  .wd-time::before{top:10%;bottom:10%;left:1.93em;right:auto;border-top:none;border-left:2px dashed #80a6c5}
 }
-@media(max-width:560px){
+@container course (max-width:560px){
  .workshop .readLab .readSteps{font-size:1.02rem}
  .wd{--g:.86em; padding:var(--g) var(--g) 0}
  .wd h3{font-size:1.25em}
