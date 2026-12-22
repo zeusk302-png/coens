@@ -31,7 +31,6 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
   const board = ()=>'업무요청_'+seat(pair);
   const item = r=>`<div class="tl-item"><strong>${esc(r.title)}</strong><p>${esc([r.category,r.urgency,r.date].join(' · '))}</p>
     <dl><dt>담당자</dt><dd>${role(r.person==='본인')}</dd><dt>상태</dt><dd>${esc(r.status)}</dd><dt>처리메모</dt><dd>${esc(r.memo)}</dd></dl></div>`;
-  const scenes = (start=0,end=4)=>`<div class="tl-actions">${window.courseScenes[n].tabs.slice(start,end).map((t,i)=>`<button type="button" data-scene="${n}" data-index="${start+i}">${start+i+1}. ${esc(t.title)} ↗</button>`).join('')}</div>`;
   const field = (key,label,placeholder='',maxlength=120) => `<label class="tl-field">${esc(label)}
     <input type="text" autocomplete="off" spellcheck="false" data-tl-text="${key}" maxlength="${maxlength}" value="${esc(input[key])}" placeholder="${esc(placeholder)}"></label>`;
   const choice=(key,label,options)=>`<label class="tl-field">${esc(label)}<select data-tl-text="${key}">${options.map(s=>`<option ${input[key]===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`;
@@ -89,7 +88,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
   ];
   function people() {
     const [name, members, detail] = audiences[pick];
-    return task('대화할 곳을 하나씩 눌러 보세요. 참여자 번호와 업무 예시가 바뀝니다.')+`
+    return task('대화할 곳을 하나씩 눌러 보세요. 참여자와 대화 내용이 바뀝니다.')+`
       <div class="tl-split"><div class="tl-options">${audiences.map(([label],i)=>act('aud'+i,label,'',pick===i)).join('')}</div>
       <div class="tl-box" aria-live="polite">${info(name+' · 참여자 '+members.length+'명',detail)}
       <div class="tl-people">${Array.from({length:11},(_,i)=>{
@@ -97,7 +96,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
         return `<span class="${on?'tl-here':''}">${on?'✓ ':''}${seat(i+1)}</span>`;
       }).join('')}</div>
       <p>우리 팀 01~10번 · 다른 팀 11번</p>
-      ${info('바다 07 · 대화 예시',examples[pick])}</div></div>
+      ${info('대화 예시',examples[pick])}</div></div>
       <div class="tl-actions">${jump(2)}</div>`;
   }
 
@@ -127,7 +126,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
       ${data.mode==='new'?editing:''}
       ${data.post?`<div class="tl-post"><small>새 글 · 초안</small><b>${esc(data.post.subject)}</b><p>${esc(data.post.message)}</p></div>`:''}
       <div class="tl-post"><small>이동 담당 A · 원래 글</small><b>12월 23일 도착 변경</b>
-        <p>바다 07 세 명의 김해공항 도착 예정이 18시에서 20시로 바뀌었습니다.</p>
+        <p>해외 기술자 세 명의 김해공항 도착 예정이 18시에서 20시로 바뀌었습니다.</p>
         ${data.reply?`<div class="tl-indent"><b>내 답글 · 초안</b><p>${esc(data.reply)}</p></div>`:''}
         ${data.mode==='reply'?editing:act('reply','↳ 회신')}
       </div>
@@ -152,9 +151,17 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
       <p>제목은 ‘현장 통역 일정 확인’, 긴급도는 ‘긴급’입니다.</p>${field('title','제목','현장 통역 일정 확인')}
       <div class="tl-list">${choice('day','답변 마감일',['선택','12월 23일','12월 24일'])}${choice('urgency','긴급도',['선택','일반','긴급'])}</div>
       <p>처리메모　24일 아침, 기술자 3명 통역 가능 여부</p>${go('submitForm','가상 양식 제출')}`:
-      `<b>가상 대장 · 1건 추가</b><div class="tl-highlight">${esc(input.title)} · ${esc(input.day)} · ${esc(input.urgency)} · 접수</div>
-      <p>‘대장 확인’에서 같은 제목을 찾으세요. 이번 제출과 수업의 원문 8건은 별개입니다.</p>${act('resetForm','양식 다시 쓰기')}`}</div>
-      <p>업무 예시에서 아래 순서대로 마감일과 주황색 줄의 의미를 확인하세요. 예시를 닫으면 이 화면으로 돌아옵니다.</p>${scenes()}`;
+      `<b>통역 요청 대장 · 1건</b>
+      <div class="${data.plain?'tl-item':'tl-highlight'}">${esc(input.title)} · ${esc(input.day)} 마감 · ${esc(input.urgency)} · 접수</div>
+      <div class="tl-actions">${act('highlight',data.plain?'긴급 강조 켜기':'긴급 강조 끄기')}</div>
+      <p>이 대장에서는 긴급한 요청에 주황색을 입혔습니다. 강조를 꺼도 요청의 상태와 건수는 그대로입니다.</p>
+      <div class="tl-label">달력 보기 · 답변 마감일 기준</div>
+      <div class="tl-list">
+        <div class="tl-box">${info('12월 23일 수요일',input.title+' · 오늘까지 가능 여부 회신')}</div>
+        <div class="tl-box">${info('12월 24일 목요일','마감하는 요청 없음 · 통역이 필요한 날')}</div>
+      </div>
+      <p>통역 요청은 별도 목록에만 저장했습니다. 기존 업무 대장의 여덟 건은 그대로입니다.</p>
+      ${act('resetForm','양식 다시 쓰기')}`}</div>`;
   }
   function doFour(k){
     if(page===1 && /^aud[0-3]$/.test(k))pick=Number(k.slice(-1));
@@ -206,7 +213,8 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
       if(input.urgency!=='긴급')return tell('긴급으로 표시한 요청입니다. 긴급도를 다시 보세요.');
       data.form=true;tell('한 번 제출해 한 줄이 추가됐습니다. 주황색은 이 예시에서 긴급인 줄에 정한 색입니다.',true);
     }
-    if(k==='resetForm'){data.form=false;input.title='';input.day=input.urgency='선택';}
+    if(k==='highlight')data.plain=!data.plain;
+    if(k==='resetForm'){data.form=false;data.plain=false;input.title='';input.day=input.urgency='선택';}
   }
 
   const site='https://training.example/sites/class';
@@ -313,11 +321,18 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
         <div class="tl-rows">${rows.map(r=>act('row'+r.id,r.title,'',r.id===data.target)).join('')}</div></div>
         <div>${target?item(data.target===2?base:target):info('이동 담당 A와 숙소 담당 B','다섯 쌍은 각각 A 번호의 대장을 씁니다. 실제 이름과 예약 정보는 적지 마세요.')}${data.target===2?jump(1):''}</div></div>`;
     }
-    if(page===3)return task('이 탭은 B가 보기만 가능한 별도 상황입니다. A가 기록한 이력을 확인하세요.')+`
-      <div class="tl-box">${info('권한과 승인 · 업무 예시','여기서는 원본에 접근 가능한 A가 B의 보고를 대신 적었습니다. 본 인계 실습에서는 B도 편집할 수 있다고 가정합니다.')}
-      <p>1. B가 고칠 수 있는지 봅니다.　2. 16시와 16시 10분의 수정을 비교합니다.</p>
-      <p>3. 상태가 실제 바뀐 시각을 찾습니다.　4. 남은 한 객실에 대한 승인과 거부를 비교합니다.</p>${scenes()}
-      <p>승인 예시의 선택은 실습 대장을 바꾸지 않습니다.</p>${jump(4)}</div>`;
+    if(page===3)return task('B에게 읽기 권한만 있다면 누가 기록을 바꿀 수 있을까요?')+`
+      <div class="tl-box">${info('권한','이번에는 B가 숙소에 문의한 뒤 편집 권한이 있는 A에게 결과를 알렸습니다. 앞서 B가 직접 저장한 실습과 비교해 보세요.')}
+      <div class="tl-label">버전 기록 · 숙소 늦은 입실 확인</div>
+      <div class="tl-list">
+        <div class="tl-box">${info('16시 · A가 수정','담당자 A → B. 상태는 접수 그대로입니다.')}</div>
+        <div class="tl-box">${info('16시 10분 · A가 수정','상태 접수 → 진행. B가 문의했고 숙소 답변을 기다립니다.')}</div>
+      </div>
+      ${info('알림 규칙','‘상태가 진행으로 바뀌면 알린다’는 규칙이 있다면 두 번째 변경에만 해당합니다.')}
+      ${info('기본 승인','두 객실만 가능하다는 답이 왔습니다. 남은 한 객실을 위해 다른 숙소를 알아봐도 되는지 검토를 요청했습니다.')}
+      <div class="tl-actions">${act('approve','승인','',data.decision==='approve')}${act('reject','거부','',data.decision==='reject')}</div>
+      <p aria-live="polite">${data.decision==='approve'?'다른 숙소에 문의할 수 있습니다. 방을 예약한 것은 아니므로 숙소의 회신을 확인합니다.':data.decision==='reject'?'다른 숙소를 알아보는 일은 보류합니다. 한 객실이 아직 미정이라는 사실과 거부 사유를 담당자에게 전달합니다.':'승인과 거부를 번갈아 눌러 다음 할 일을 비교하세요. 실제 요청은 전송되지 않습니다.'}</p>
+      ${jump(4)}</div>`;
     if(data.restored)return both('복구 완료 · 담당자 A, 접수, 처음 메모입니다.',info('원본 값 확인','같은 제목을 그대로 유지했습니다. 다른 일곱 건의 값도 바뀌지 않았습니다.')+go('reset','다른 조로 다시 연습'));
     if(page===1&&!data.assigned)return both('숙소 늦은 입실 확인 한 건의 담당자만 B로 바꾸세요.',
       `<b>담당자</b><div class="tl-actions">${['A','B'].map(s=>act('owner'+s,role(s==='A'),'',data.assignee===s)).join('')}</div>
@@ -338,6 +353,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
       field('restoreMemo','처리메모')+`<div class="tl-actions">${act('fillOrigin','처음 메모 넣기')}${go('restore','복구한 값 확인')}</div>`);
   }
   function doSix(k){
+    if(k==='approve'||k==='reject')data.decision=k;
     if(k.startsWith('pair')){
       const i=+k.slice(-1);
       if(data.assigned&&i!==pair)return tell('진행 중인 대장이 있습니다. 지금 조를 마치거나 처음부터를 누르세요.');
@@ -412,6 +428,7 @@ window.makeTeamsLab = function makeTeamsLab(root, lesson, rows, activity) {
     if(key==='reply'||key==='newPost'){
       const writer=lab.querySelector('.tl-editor input');writer.focus({preventScroll:true});writer.scrollIntoView({block:'center'});return;
     }
+    if(key==='highlight'||key==='approve'||key==='reject')return;
     const cue=note?feedback:lab.querySelector('.tl-task')||body;
     cue.scrollIntoView?.({block:'nearest',inline:'nearest'});
   });

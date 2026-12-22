@@ -15,7 +15,7 @@
   window.makeListsLab = (root, lesson, rows, activity) => {
     const board = document.createElement('section');
     board.className = 'listlab';
-    board.setAttribute('aria-label', '바다 07 · 업무요청_03 가상 실습');
+    board.setAttribute('aria-label', '업무요청_03 가상 실습');
     root.replaceChildren(board);
     const source = rows.map(r => ({...r})).sort((a,b) => a.id-b.id);
     const editing = Number(lesson) === 2;
@@ -44,7 +44,7 @@
     };
     const head = (title, progress) => `
       <div class="ll-bar"><strong>${title}</strong><span>${progress}</span>${button('reset','처음부터')}</div>
-      <p class="ll-small">바다 07 · 2026년 12월 23일 아침을 가정한 가상 실습입니다. 회사 목록에 저장되지 않으며 교재를 새로고침하면 기록이 사라집니다.</p>`;
+      <p class="ll-small">2026년 12월 23일 아침을 가정한 가상 실습입니다. 회사 목록에 저장되지 않으며 교재를 새로고침하면 기록이 사라집니다.</p>`;
     const notice = '<p role="status" aria-live="polite" aria-atomic="true" class="ll-note"></p>';
     // The comparison strip keeps source numbers fixed even when the table is sorted.
     function filterTrace(list){
@@ -375,7 +375,7 @@
       else if(key==='group'||key.startsWith('sort-')){
         if(key==='group') group=!group;
         else order=key==='sort-1'?1:-1;
-        drawViews('현재 '+matches(filters).length+'건입니다. 번호 그림은 원문 순서, 아래 표는 선택한 순서입니다. 그룹을 접어도 요청은 그대로입니다.');
+        drawViews('현재 '+matches(filters).length+'건입니다. 번호 그림은 요청 번호 순서, 아래 표는 선택한 순서입니다. 그룹을 접어도 요청은 그대로입니다.');
       }else{
         if(key==='all') target=-1;
         if(key==='next') target=saved.findIndex(s=>!s);

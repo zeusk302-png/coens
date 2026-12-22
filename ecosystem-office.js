@@ -13,7 +13,7 @@
       ${badge('Word','워드','3번 요청 → 첫 출근 안내문','M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h4')}
       <div class="eo-example">
         <div class="eo-paper">
-          <span>바다 07　·　현장 운영팀</span>
+          <span>현장 운영팀</span>
           <strong>첫 출근 안내</strong>
           <table aria-label="수정한 안내문">
             <tbody>
@@ -83,7 +83,7 @@
       ${badge('PowerPoint','파워포인트','미완료 요청 → 교대 회의 한 장','M3 4h18v13H3zM12 17v4M8 21h8M7 13V9M12 13V7M17 13v-2')}
       <div class="eo-example">
         <div class="eo-slide">
-          <span>바다 07　·　12월 23일 오전 회의</span>
+          <span>12월 23일 오전 회의</span>
           <strong>남은 요청 <em>${open.length}건</em></strong>
           <div>긴급한 배차 ${urgent.length}건부터 확인</div>
           ${shuttle}

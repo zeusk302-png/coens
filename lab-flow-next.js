@@ -60,7 +60,7 @@ window.makeFlowLab = (root, lesson, rows, activity) => {
   ]
   const lab = document.createElement('section')
   lab.className = 'flowlab'
-  lab.setAttribute('aria-label', '바다 07 이동과 숙소 요청 자동화 가상 실습')
+  lab.setAttribute('aria-label', '이동과 숙소 요청 자동화 가상 실습')
   root.replaceChildren(lab)
 
   // All inputs and identity choices are fictional. Keep drafts in this instance only.

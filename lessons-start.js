@@ -2,7 +2,7 @@ window.classroom=window.classroom||{};
 
 window.classroom[1]={
   goal:'회사 계정으로 쓰는 앱과 자료가 있는 곳을 구별하고, 교재에서 픽업 요청 한 건을 접수한 뒤 다시 찾습니다.',
-  bring:'이 교재만 열어 두시면 됩니다. 회사 계정에 로그인하거나 Azure에 가입할 필요가 없습니다. 80분부터 이 페이지의 가상 대장에 픽업 한 건을 남깁니다.',
+  bring:'오늘은 설명과 실습 110분, 휴식 10분입니다. 이 교재만 열어 두세요. 회사 계정에 로그인하거나 Azure에 가입할 필요가 없습니다. 85분부터 이 페이지의 가상 대장에 픽업 한 건을 남깁니다.',
   finish:'공항 픽업 차량 변경 한 건을 저장하고 제목을 다시 열어 ‘접수’를 확인했다면 오늘 할 일은 끝났습니다. 2회차에는 미리 준비한 세 건을 바탕으로 열을 만들고 요청을 여덟 건까지 늘립니다. 오늘의 연습값은 자동으로 넘어가지 않습니다.',
   blocks:[
     {
@@ -11,15 +11,15 @@ window.classroom[1]={
     },
     {
       id:'cloud',minutes:10,title:'Azure와 Microsoft 365는 어떻게 연결될까요?',pics:['apps'],
-      why:'회사 계정 하나로 메일과 사내 업무 사이트를 모두 열 수 있는 이유부터 알아봅니다. 누가 로그인했는지 확인하는 서비스가 Microsoft Entra ID(엔트라 아이디)입니다.'
+      why:'Microsoft 365(마이크로소프트 365, 줄여서 M365)는 회사에서 메일을 읽고, 문서를 만들고, 팀원과 일할 때 쓰는 앱과 서비스 모음입니다. 앱은 일할 때 여는 프로그램입니다. 같은 회사 계정으로 여러 앱을 열 수 있는 이유부터 살펴봅니다.'
     },
     {
       id:'office',minutes:10,title:'Microsoft 365 앱은 어떤 일을 나눠 맡을까요?',pics:['apps','teams-channel'],
-      why:'메일에서 읽은 도착 시각, 동료에게 보낼 공지, 계속 확인할 배차 상태는 서로 다른 기록입니다. 픽업 한 건을 따라가며 각 앱에 무엇을 남기는지 살펴봅니다.'
+      why:'도착 시각은 메일에서 확인하고, 바뀐 사실은 팀에 알립니다. 다음 근무자가 배차 진행 상황을 확인할 수 있게 대장에도 한 줄 남깁니다. 그림에서 누구의 손을 거쳐 기록이 생기는지 따라가 보세요.'
     },
     {
-      id:'files',minutes:10,title:'공유한 원본과 Power Automate의 역할',pics:['teams-sharepoint','sp-site','flow-branch'],
-      why:'동료가 수정한 안내문을 보려면 같은 원본을 열어야 합니다. 새 요청이 들어올 때마다 긴급한 건을 찾아 문구까지 만들려면 Power Automate(파워 오토메이트)에 작업 순서를 정합니다.'
+      id:'files',minutes:10,title:'팀의 원본과 Power Automate의 역할',pics:['teams-sharepoint','sp-site','flow-branch'],
+      why:'팀이 함께 고치는 자료를 원본이라고 부르겠습니다. Teams에서 원본을 여는 것과 파일을 새로 올리는 것에는 어떤 차이가 있을까요?'
     },
     {
       id:'case',minutes:10,title:'공항 도착 변경을 다음 근무자에게 알리기',pics:['teams-chat','lists-three'],
@@ -34,11 +34,11 @@ window.classroom[1]={
       why:'다음은 12월 23일 오전 10시의 완성 예시입니다. 세 분을 위한 업무지만 픽업, 숙소, 집결지 안내는 각각 따로 확인할 일이어서 세 줄입니다. 지금은 눈으로만 봅니다.'
     },
     {
-      id:'tour',minutes:10,title:'Lists에서 대장이 만들어지는 과정 보기',pics:['sp-site','lists-start','lists-status','lists-empty'],
-      why:'사진에서 이름을 정하는 곳, 상태를 고르는 곳, 새 요청을 여는 곳을 찾습니다. 잠시 후 쓸 연습 대장에는 제목과 상태가 준비되어 있습니다. 직접 만들지 않아도 됩니다.'
+      id:'tour',minutes:15,title:'Lists를 배우는데 왜 SharePoint부터 열까요?',pics:['sp-site','lists-start','lists-status','lists-empty'],
+      why:'다음 근무자가 같은 대장을 열어야 하기 때문입니다. SharePoint에서 어느 팀의 자료인지 먼저 확인한 뒤, 그 안에서 Lists로 요청을 관리합니다. 지금은 사진을 보면서 위치만 익힙니다.'
     },
     {
-      id:'practice',minutes:20,title:'직접 실습 · 픽업 한 건 저장하고 다시 찾기',pics:['lists-first','lists-save'],
+      id:'practice',minutes:15,title:'직접 실습 · 픽업 한 건 저장하고 다시 찾기',pics:['lists-first','lists-save'],
       why:'메일이 처음 도착했던 시점으로 돌아갑니다. 아직 차량 업체에 문의하기 전이니 상태는 ‘접수’입니다. 가상 대장에는 제목과 상태만 남깁니다.',
       virtual:[
         '가상 실습에서 업무요청_03의 ‘+ 신규’를 누릅니다. 같은 제목이 이미 한 줄 보이면 새로 만들지 말고 그 제목을 여세요.',
@@ -49,7 +49,7 @@ window.classroom[1]={
     },
     {
       id:'observe',minutes:10,title:'완성 예시로 담당자·마감일·필터 살펴보기',pics:['lists-three','lists-filtered','lists-clear'],
-      why:'여기부터는 세 줄짜리 별도 예시입니다. 업체에 차량 변경을 요청한 뒤 담당자가 상태를 ‘진행’으로 고쳤습니다. 방금 접수한 내 연습값은 그대로입니다.'
+      why:'이번에는 다음 날 아침의 대장 세 줄을 봅니다. 업체에 변경을 요청한 뒤 담당자가 상태를 ‘진행’으로 고쳤습니다. 내 연습 대장에 방금 저장한 ‘접수’는 그대로입니다.'
     },
     {
       id:'catchup',minutes:5,title:'놓친 부분 다시 보기와 자유 질문',pics:['lists-first'],

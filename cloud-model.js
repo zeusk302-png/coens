@@ -13,8 +13,8 @@
       <svg class="cm-branches" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"></svg>
       <canvas aria-hidden="true"></canvas>
       <div class="cm-id">${art('id')}<div>
-        <strong>Microsoft Entra ID</strong><b>이전 이름 Azure AD</b>
-        <p>회사 계정으로 본인을 확인합니다.</p>
+        <strong>Microsoft Entra ID</strong><b>회사 계정을 확인합니다</b>
+        <p>본인 확인 뒤에도 자료별 접근 권한이 필요합니다.</p>
       </div></div>
       <div class="cm-side cm-work">${art('work')}<div>
         <strong>Microsoft 365</strong><b>직원이 업무 앱을 씁니다</b>
@@ -22,10 +22,10 @@
       </div></div>
       <div class="cm-side cm-azure">${art('cloud')}<div>
         <strong>Microsoft Azure</strong><b>회사가 시스템을 구축합니다</b>
-        <p>예를 들어 IT팀이 배차 시스템에 쓸 서버와 데이터베이스를 따로 준비합니다.</p>
+        <p>IT팀이 차량을 조회할 웹사이트를 만들고 운영할 수 있습니다.</p>
       </div></div>
     </div>
-    <figcaption><div class="cm-tip" aria-live="polite" aria-atomic="true"><strong>사원증에 비유하면</strong><span>본인을 확인해도 방마다 출입 권한이 필요합니다. 그림을 누르면 업무 예시가 보입니다.</span></div><div class="cm-controls"></div></figcaption>
+    <figcaption><div class="cm-tip" aria-live="polite" aria-atomic="true"><strong>사원증에 비유하면</strong><span>본인을 확인해도 방마다 출입 권한이 필요합니다. 그림을 누르면 각 서비스의 역할을 볼 수 있습니다.</span></div><div class="cm-controls"></div></figcaption>
   </figure>`
 
   window.mountCloudModel = host => {
@@ -48,7 +48,7 @@
       const button=document.createElement('button')
       button.type='button'
       button.className='cm-choose'
-      button.setAttribute('aria-label',choices[i][0]+' 업무 예시')
+      button.setAttribute('aria-label',choices[i][0]+'의 역할')
       button.setAttribute('aria-pressed','false')
       button.title=choices[i][0]+' 예시 보기'
       place.append(button)

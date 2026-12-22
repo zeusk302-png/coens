@@ -13,19 +13,6 @@
   arrow:'M3 16h25 M19 7l9 9-9 9'
  }
  const icon=k=>`<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="${paths[k]}"/></svg>`
- const tools=[
-  ['form','세 사람에게 같은 질문을 보냅니다','Forms','탑승 인원과 큰 짐 개수를 양식으로 받습니다. 응답을 Lists에 적는 방법은 따로 정합니다.'],
-  ['task','누가 언제까지 확인할지 나눕니다','Planner · To Do','Planner에서 팀원에게 차량 확인을 맡깁니다. To Do에서는 오늘 내가 챙길 회신을 봅니다.'],
-  ['note','회의 내용을 함께 정리합니다','OneNote · Loop · Whiteboard','OneNote에는 회의록을 남기고 Loop에서는 공동 체크리스트를 고칩니다. Whiteboard에는 집결 경로를 그립니다.'],
-  ['spark','바뀐 내용을 공지로 정리합니다','Microsoft 365 Copilot','사용할 수 있는 환경이라면 가상 메일을 요약해 공지 초안을 만듭니다. 사람이 날짜와 시각을 원문과 대조합니다.']
- ]
- function toolbox(){
-  return `<section class="ew ew-tools"><h3>요청을 받기 전과 회의가 끝난 뒤에는 어떤 앱을 쓸까요?</h3>
-   <p>이동 지원 담당자가 세 사람의 짐을 확인하고, 차량 담당자와 집결 장소를 정하는 상황입니다.</p>
-   <dl>${tools.map(([key,task,name,body])=>`<div><dt>${icon(key)}<span>${task}<strong>${name}</strong></span></dt><dd>${body}</dd></div>`).join('')}</dl>
-   <p class="ew-tip">회의에서 합의한 담당자와 진행 상태는 팀이 정한 원본 대장에도 남깁니다. 앱마다 볼 수 있는 자료와 사용 가능한 기능은 다를 수 있습니다.</p>
-  </section>`
- }
  function family(){
   const items=[
    ['plan','Power Apps','입력 화면 만들기','차량 담당자가 휴대전화로 배차 상태와 회신만 입력할 수 있는 화면을 만듭니다.'],
@@ -55,22 +42,15 @@
  }
  function automate(){
   return `<section class="ew ew-flow">
-   <div class="ew-time">29–35분　·　Power Platform과 자동화</div>
+   <div class="ew-time">30–35분　·　Power Platform과 자동화</div>
    <h3>Power Automate는 언제 움직일까요?</h3>
-   <p><b>파워 오토메이트</b>는 미리 정한 순서로 일을 처리합니다. 그 순서를 <b>흐름</b>, 흐름을 시작하는 일을 <b>트리거</b>라고 합니다. 이 예에서는 SharePoint 목록에 새 요청이 저장될 때마다 시작합니다.</p>
+   <p><b>파워 오토메이트</b>는 미리 정한 순서로 일을 처리합니다. 그 순서를 <b>흐름</b>, 흐름을 시작하는 일을 <b>트리거</b>라고 합니다. 여기서는 SharePoint 목록에 새 요청을 저장할 때 시작하도록 정했습니다. 아래 세 버튼을 차례로 눌러 어떤 경우에 문구가 만들어지는지 비교해 보세요.</p>
    <figure class="ew-board"><div class="ew-choices" role="group" aria-label="한 번에 한 상황씩 실행 결과 비교">
     ${trials.map(([name],index)=>`<button type="button" data-trial="${index}" aria-pressed="${index===0}">${name}</button>`).join('')}</div>
     <div aria-live="polite" aria-atomic="true">${result(0)}</div>
    </figure>
    <p class="ew-tip"><b>한 번의 저장을 가정한 그림입니다.</b> 실제 대장이나 가상 실습 값은 바뀌지 않습니다. 차량이 배정됐는지는 담당자가 업체 회신을 확인합니다.</p>
-   <h4>시작하는 방법은 업무에 맞춰 고릅니다</h4>
-   <dl class="ew-triggers">
-   <div><dt>자동화된 흐름</dt><dd><b>새 요청이 들어오면</b> 그 한 건의 긴급도를 확인합니다. 이번 과정에서 쓸 방식입니다.</dd></div>
-   <div><dt>인스턴트 흐름</dt><dd><b>담당자가 버튼을 누르면</b> 선택한 요청의 인계 문구를 만듭니다.</dd></div>
-   <div><dt>예약된 흐름</dt><dd><b>평일 오전 10시마다</b> 미완료 요청을 찾아 목록을 정리합니다.</dd></div>
-   </dl>
-   <p>앱과 흐름을 이어 주는 도구를 <b>커넥터</b>라고 합니다. 이 예에서는 SharePoint 커넥터로 대장을 읽습니다. 연결한 계정이 해당 목록을 읽을 수 있어야 하며, 사용권과 조직 정책에 따라 쓸 수 있는 연결이 달라집니다.</p>
-   <p class="ew-links"><a href="#1/2/flow">Power Automate 실제 화면과 기능</a>　<a href="#1/4/platform">Power Apps와 Power BI 비교 ↓</a></p>
+   <p>자동화가 이 목록을 읽으려면 <b>SharePoint 연결</b>이 필요합니다. 그 연결에 사용한 계정에 권한이 있어야 합니다. 회사의 사용권과 정책에 따라 가능한 작업도 달라집니다.</p>
   </section>`
  }
  document.addEventListener('click',event=>{
@@ -80,5 +60,5 @@
   box.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
   box.querySelector('[aria-live]').innerHTML=result(+b.dataset.trial)
  })
- window.ecoWork={toolbox,automate,family}
+ window.ecoWork={automate,family}
 })()

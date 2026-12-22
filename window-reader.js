@@ -72,6 +72,19 @@
   current=key; mode=[0,1,2].includes(initial)?initial:0;
   body.classList.remove('double');zoom.textContent='두 배로 보기';zoom.setAttribute('aria-pressed','false');
   q('#imageTitle').textContent=item.where;
+  // First-day photos only expand the image. The instructions stay in the lesson.
+  if(document.querySelector('.openingDay')){
+   selected=item.parts[index]?index:0
+   const [x,y,w,h,label]=item.parts[selected]
+   body.innerHTML=`<div class="wg-stage d1-zoom"><div class="wg-map">
+    <img src="assets/classroom/${key}.jpg" alt="${item.where} · ${label}">
+    <span aria-hidden="true" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>
+   </div></div>`
+   if(!dialog.open)dialog.showModal()
+   body.scrollTop=0
+   watchPhoto()
+   return
+  }
   const spot=(p,i)=>`<button data-part="${i}" class="wg-area" tabindex="-1" aria-label="${i+1}번 ${p[4]}" title="${p[4]}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%"></button>`;
   body.innerHTML=`<div class="wg-layout">
    <div class="wg-main">
@@ -92,6 +105,9 @@
   if(!dialog.open)dialog.showModal();
   body.scrollTop=0;
   pick(index);
+  watchPhoto();
+ }
+ function watchPhoto(){
   const img=q('.wg-map img');
   img.onload=fit;observer.observe(q('.wg-stage'));fit();
  }
@@ -110,7 +126,7 @@
  });
  body.addEventListener('change',e=>{if(e.target.matches('.wg-pick select')){open(e.target.value,0,mode);q('.wg-pick select').focus({preventScroll:true})}});
  dialog.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select'))return;
+  if(body.querySelector('.d1-zoom')||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select'))return;
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();pick(selected+(e.key==='ArrowLeft'?-1:1),true)}
  });
  window.windowReader={open,enlarge};

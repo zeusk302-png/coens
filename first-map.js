@@ -1,58 +1,46 @@
-// The reference pages follow the timed lesson. All details are readable without opening a dialog.
+// Optional app controls live beside the concepts, with deep links for review.
 (() => {
   'use strict'
   const apps = [
     {
       key:'outlook', name:'Outlook', ko:'아웃룩', verb:'메일과 일정', color:'#1765ac', shot:['apps',3],
-      goal:'언제, 누구에게서 온 소식일까요?',
       what:'받은 편지함에서 도착 변경 메일을 찾고 달력에서 약속과 회의 시간을 확인합니다.',
       process:['메일 받기','제목·시간 대조','답장 또는 일정'],
-      scene:'“23일 20시 김해공항 도착” 메일을 엽니다. 차량을 바꿀 수 있는지 22일까지 답을 받아야 합니다.',
       limit:'메일에 읽음 표시가 있어도 배차가 확정된 것은 아닙니다. 업체 회신과 대장의 상태를 따로 확인합니다.',
       pair:'빠른 팀 공지는 Teams에서, 원래 요청의 내용과 발신자는 메일에서 찾습니다.'
     },
     {
       key:'teams', name:'Teams', ko:'팀즈', verb:'대화와 회의', color:'#5350a3', shot:['teams-channel',1],
-      goal:'이 소식을 누가 함께 봐야 할까요?',
       what:'정해진 사람과 채팅하고, 팀이라는 모임 안에서 주제별 대화 공간인 채널을 열어 공지·답글·자료를 함께 봅니다. 모임에서는 영상과 화면을 공유할 수 있습니다.',
       process:['대상 고르기','대화·공지','회신 확인'],
-      scene:'공항 도착 변경은 교육용 팀 채널에서 함께 봅니다. 객실 담당 한 명에게만 물을 일은 그 사람과의 채팅을 고릅니다.',
       limit:'채널에 알렸어도 모두 읽었다고 단정할 수 없습니다. 별도 설정 없이 대장 값이 바뀌지도 않습니다.',
       pair:'대화는 Teams에, 한 건의 현재 상태와 담당자는 Lists에 남깁니다.'
     },
     {
       key:'onedrive', name:'OneDrive', ko:'원드라이브', verb:'내 업무 파일', color:'#076ca5', shot:['apps',4],
-      goal:'내가 작성 중인 파일은 어디에 둘까요?',
       what:'회사 계정으로 내 업무 파일을 온라인에 저장합니다. 필요한 사람에게 보기 또는 편집 권한을 정해 링크를 공유할 수 있습니다.',
       process:['초안 저장','공유 대상 확인','같은 파일 열기'],
-      scene:'내가 고치는 첫 출근 안내문 초안을 둡니다. Teams 개인 채팅에 PC 파일을 새로 첨부하면 올린 사람의 회사 OneDrive에 저장됩니다.',
       limit:'공유 대상을 잘못 고르면 원치 않는 사람이 파일을 볼 수 있습니다. 회사 계정의 파일에는 회사 관리 정책이 적용됩니다.',
       pair:'개인이 작업하는 초안은 OneDrive, 팀이 계속 관리할 최종 자료는 SharePoint에 둘 수 있습니다.'
     },
     {
       key:'sharepoint', name:'SharePoint', ko:'셰어포인트', verb:'팀 자료 보관', color:'#087568', shot:['sp-site',0],
-      goal:'교대해도 동료가 찾아야 하는 원본은 어디에 있을까요?',
       what:'팀이 함께 쓰는 웹 공간을 사이트라고 합니다. 사이트의 문서 보관함에 파일을 두고 업무 대장도 함께 관리할 수 있습니다.',
       process:['팀 사이트','문서·목록','권한 있는 동료'],
-      scene:'Teams 채널에 새로 올린 동문 안내문은 그 채널에 연결된 SharePoint에 저장됩니다. 같은 팀의 요청 대장도 교육 사이트에서 찾습니다.',
       limit:'주소를 알아도 접근 권한이 필요합니다. 읽을 수 있어도 편집이 제한될 수 있습니다.',
       pair:'SharePoint는 함께 쓰는 장소이고, Lists는 그 안의 요청을 표로 정리하는 도구입니다.'
     },
     {
       key:'lists', name:'Lists', ko:'리스트', verb:'업무 대장', color:'#a03972', shot:['lists-three',0],
-      goal:'한 건의 담당자와 현재 상태를 어떻게 찾을까요?',
       what:'목록은 여러 요청을 모은 표입니다. 가로 한 줄은 요청 한 건, 세로 한 칸씩 이어진 열은 제목·상태·담당자처럼 공통으로 묻는 정보입니다.',
       process:['요청 한 줄','상태 수정','남은 일 보기'],
-      scene:'픽업은 진행, 숙소는 접수, 동문 안내는 완료입니다. 완료를 가리면 두 건만 보이고 가리기를 풀면 세 건이 다시 보입니다.',
       limit:'담당자를 지정해도 목록 권한이 자동으로 생기지 않습니다. 상태를 완료로 바꾸기 전에 실제 회신을 확인합니다.',
       pair:'업무별 진행 상황을 찾을 때는 Lists, 운임을 계산하거나 합계를 낼 때는 Excel이 편리합니다.'
     },
     {
       key:'flow', name:'Power Automate', ko:'파워 오토메이트', verb:'반복 작업', color:'#235bb6', shot:['flow-branch',0],
-      goal:'어떤 일이 생기면 무엇을 반복할까요?',
       what:'자동으로 진행할 순서를 흐름이라고 합니다. 무엇이 시작시키는지, 어떤 조건을 살필지, 맞으면 무엇을 할지를 정합니다.',
       process:['새 요청 저장','긴급인가요?','맞으면 문구 작성'],
-      scene:'새 요청이 긴급이면 “긴급 확인 | 공항 픽업 차량 변경”을 만듭니다. 일반 요청은 문구 만드는 단계만 건너뜁니다.',
       limit:'회사 정책과 사용권, 연결 계정의 권한에 따라 가능한 작업이 다릅니다. 흐름 성공만으로 배차가 확정되지는 않습니다.',
       pair:'Lists는 값을 저장합니다. Power Automate는 연결한 뒤 설정한 조건대로 움직입니다.'
     }
@@ -86,31 +74,31 @@
     ['apps',319,365,'회사 앱 메뉴에서 오른쪽 첫 줄의 Outlook','화면 왼쪽 위 점 아홉 개를 누르면 앱 메뉴가 열립니다. 사진 오른쪽 첫 줄의 Outlook이 메일 입구입니다. 보이는 순서는 계정마다 다릅니다.'],
     ['teams-channel',435,171,'일반 채널의 게시물과 공유, 탭 추가','상단의 ‘일반’이 채널 이름입니다. 밑줄 친 ‘게시물’은 대화, ‘공유’는 파일과 링크를 보는 탭입니다. 이 줄의 ＋는 채널에 도구를 더하는 자리입니다.'],
     ['apps',319,365,'회사 앱 메뉴에서 왼쪽 둘째 줄의 OneDrive','앱 메뉴 왼쪽 둘째 줄의 구름이 OneDrive입니다. 채팅에서 보낸 파일을 다시 찾을 때는 누가 올렸는지도 확인합니다.'],
-    ['sp-site',560,315,'SharePoint 사이트 콘텐츠와 문서','왼쪽의 ‘사이트 콘텐츠’가 현재 위치입니다. 오른쪽 ‘콘텐츠’에 문서 보관함과 대장이 모입니다. 팀과 사이트 이름부터 확인하세요.'],
+    ['sp-site',560,315,'SharePoint 사이트 콘텐츠와 문서','왼쪽에서 ‘사이트 콘텐츠’를 선택한 화면입니다. 오른쪽에 ‘문서’와 ‘사이트 자산’이 보입니다. 이 사진은 대장을 만들기 전입니다.'],
     ['lists-three',862,277,'업무요청_03에 등록된 세 건과 각각의 상태','‘제목’ 아래 세 건, ‘상태’ 아래 진행·접수·완료가 보입니다. 촬영본의 담당자 칸은 개인정보 보호를 위해 비웠습니다. 실제 교육 대장에서는 허용된 연습 계정만 사용합니다.'],
     ['flow-true',600,485,'조건의 True 쪽에만 작성 작업이 들어 있는 편집 화면','왼쪽 True(트루)는 조건이 맞을 때, 오른쪽 False(폴스)는 맞지 않을 때입니다. 왼쪽에만 ‘작성’이 있습니다. 맨 위 ‘잘못된 매개 변수’는 연결 설정 전 촬영한 편집 화면의 경고입니다. 실행 결과는 가상 사례로 살펴봅니다.']
   ]
-  function firstRoles(){
-    return `<section class="fdi-unit">
-      <h3>여섯 앱에서 자주 쓰는 기능을 찾아봅시다</h3>
-      <p>실제 화면에서 위치를 먼저 찾고, 아래의 작은 그림으로 기능을 쓰면 어떤 결과가 남는지 살펴보세요. 사진 속 버튼을 눌러도 회사 자료는 바뀌지 않습니다.</p>
-      ${apps.map((a,i)=>{
+  function role(keyName){
+        const i=apps.findIndex(a=>a.key===keyName),a=apps[i]
         const [key,w,h,alt,caption]=introShots[i]
-        return `<div class="fdi-app fdi-${a.key}" id="eco-${a.key}" tabindex="-1" style="--fd-color:${a.color}">
+        return `<details class="d1-option" id="eco-${a.key}" style="--fd-color:${a.color}">
+          <summary><span>${a.name}</span> ${a.verb} · 더 보기</summary>
+          <div class="fdi-app fdi-${a.key}">
           <h4><span class="fdi-symbol">${icon(a.key)}</span><b>${a.name}</b><span>${a.ko}</span><strong>${a.verb}</strong></h4>
           <div class="fdi-layout">
             <div class="fdi-explain">
               <p>${a.what}</p>
               ${introSteps(a.process)}
-              <dl>${[['업무 예시',a.scene],['한계',a.limit],['구별하기',a.pair]].map(([title,text])=>`<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}</dl>
+              <dl>${[['주의할 점',a.limit],['함께 쓰는 앱',a.pair]].map(([title,text])=>`<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}</dl>
             </div>
             <figure><div class="fdi-image"><img decoding="async" width="${w}" height="${h}" src="assets/classroom/${key}.jpg" alt="${alt}"></div>
               <figcaption><b>실제 화면</b>　${caption}</figcaption></figure>
           </div>
           ${window.ecoFeatures(a.key)}
-        </div>`
-      }).join('')}
-    </section>`
+          </div></details>`
+  }
+  function roles(...names){
+    return `<div class="d1-options">${names.map(role).join('')}</div>`
   }
   function firstExtras(){
     const groups=[
@@ -118,7 +106,7 @@
       ['누가 무엇을 할지 나눌 때',[4,5,6]],
       ['입력 화면과 보고 자료를 만들 때',[9,10,11]]
     ]
-    return `<section class="fdi-unit em-catalog" id="eco-other" tabindex="-1">
+    return `<section class="fdi-unit em-catalog">
       <h3>다른 도구는 언제 꺼내 쓸까요?</h3>
       <p>담당자와 기한은 Lists에 남겨 두고, 필요한 작업에 따라 다른 앱을 함께 씁니다. 회사의 사용권과 설정에 따라 표시되는 앱은 다를 수 있습니다.</p>
       ${groups.map(([label,rows])=>`<h4 class="em-extra">${label}</h4><div class="fdi-more">${rows.map(index=>{
@@ -127,12 +115,18 @@
       }).join('')}</div>`).join('')}
     </section>`
   }
-  window.firstDayLibrary=readScene=>`<aside class="d1-library" id="eco-apps" tabindex="-1" aria-label="수업 후 참고 자료">
-   <h2>수업 후 찾아보는 앱별 기능</h2>
-   <p>120분 수업은 여기까지입니다. 아래 화면과 추가 사례는 복습할 때 필요한 부분만 찾아보세요.</p>
-   <nav class="d1-index" aria-label="앱별 참고 자료">${apps.map(a=>`<a href="#1/2/${a.key}">${a.name}</a>`).join('')}<a href="#1/2/documents">Word·Excel·PowerPoint</a><a href="#1/2/other">그 밖의 앱</a><a href="#1/2/examples">업무 예시</a><a href="#1">수업 맨 위로</a></nav>
-   <div class="fdi em-reading">${firstRoles()}<div id="eco-documents" tabindex="-1">${window.ecoOffice()}</div>${firstExtras()}</div>
-   <div id="eco-examples" tabindex="-1"><h2>업무 예시 네 가지</h2>${[0,1,2,3].map(k=>readScene(1,k)).join('')}</div>
-   <div class="groupBtn"><a class="quiet" href="#1">첫 화면으로</a><a class="primary" href="#2">2회차로 이동</a></div>
-  </aside>`
+  window.firstAppGuide={roles,firstExtras}
+  const videos=[
+    ['BB8IACp6pdQ',59,'00:59–03:25','SharePoint에서 팀이 함께 쓰는 공간 찾기','SharePoint의 구성과 팀 사이트의 쓰임을 정리합니다.','DEEX Korea 딕스코리아'],
+    ['Dg3L_WfqY0E',17,'00:17–01:19','Teams에 올린 파일은 어디에 있을까?','내 파일, 채팅에 첨부한 파일, 채널에 올린 파일을 비교합니다.','코파일럿 한숟갈'],
+    ['GGYWgP5RL9U',48,'00:48–01:28','Lists에서 새 항목과 열 구별하기','팀 사이트에 목록을 두고, 한 건을 수정하고, 열을 추가하는 순서를 봅니다.','코파일럿 한숟갈']
+  ]
+  window.firstVideos=()=>`<section class="d1-library d1-videos" id="eco-videos" tabindex="-1" aria-label="복습 영상">
+   <h2>수업 후 다시 볼 영상</h2>
+   <p>궁금한 주제를 고르면 YouTube가 새 탭에서 열립니다. 표시한 시간은 각 영상에서 추천하는 구간입니다.</p>
+   ${videos.map(([id,start,duration,title,desc,channel])=>`<a class="d1-video" href="https://www.youtube.com/watch?v=${id}&amp;t=${start}s" target="_blank" rel="noopener noreferrer">
+    <span class="d1-play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>${duration}</span>
+    <span><strong>${title}</strong><span>${desc}</span><small>${channel}</small></span>
+    <b aria-hidden="true">↗</b></a>`).join('')}
+  </section>`
 })()

@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>바다 07 · 코엔스 Microsoft 365 실습실</title>
-<meta name="description" content="해외 기술진의 입국부터 현장 지원까지, 여덟 가지 가상 업무로 배우는 코엔스 Microsoft Lists·Teams·Power Automate 9회 과정">
+<title>코엔스 Microsoft 365 실습실</title>
+<meta name="description" content="해외 기술진의 이동과 현장 지원 업무로 배우는 코엔스 Microsoft Lists·Teams·Power Automate 9회 과정">
 <meta name="theme-color" content="#0b3746">
 <link rel="icon" href="assets/port.svg">
 <script>if(location.hash.startsWith('#/lesson/1')||new URLSearchParams(location.search).has('guide'))location.replace('basics.html'+location.search+location.hash)</script>
 <link rel="stylesheet" href="classroom.css">
 <link rel="stylesheet" href="window-reader.css">
 <link rel="stylesheet" href="class-help.css">
-<link rel="stylesheet" href="examples.css">
 <link rel="stylesheet" href="lab-start-next.css">
 <link rel="stylesheet" href="lab-lists-next.css">
 <link rel="stylesheet" href="lab-teams-next.css">
@@ -23,7 +22,6 @@
 <link rel="stylesheet" href="ecosystem-files.css">
 <link rel="stylesheet" href="ecosystem-office.css">
 <link rel="stylesheet" href="ecosystem-features.css">
-<link rel="stylesheet" href="scene-reading.css">
 <link rel="stylesheet" href="lesson-model.css">
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="first-day.css">
@@ -55,13 +53,8 @@
 <script defer src="uses-lists.js"></script>
 <script defer src="uses-teams.js"></script>
 <script defer src="uses-flow.js"></script>
-<script defer src="scenes-start.js"></script>
-<script defer src="scenes-middle.js"></script>
-<script defer src="scenes-flow.js"></script>
 <script defer src="class-captures.js"></script>
 <script defer src="window-reader.js"></script>
-<script defer src="scene-practice.js"></script>
-<script defer src="examples.js"></script>
 <script defer src="class-help.js"></script>
 <script defer src="ecosystem-map.js"></script>
 <script defer src="ecosystem-files.js"></script>
@@ -89,8 +82,6 @@
  <div id="navContent"></div>
  <nav id="actions" aria-label="교재 도구">
   <button data-do="all"><i data-i="grid"></i>전체 과정</button>
-  <button data-do="requests"><i data-i="letter"></i>원문 8건</button>
-  <button data-do="photos" aria-label="실제 화면과 창 해설"><i data-i="image"></i><span>화면 해설</span></button>
   <button data-do="extras" aria-label="자료실"><i data-i="folder"></i><span>자료실</span></button>
   <button data-do="scale" aria-pressed="false" title="글자 크기" aria-label="본문 글자 크게"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m2 19 6-15 6 15M5 14h7m3-5h7m-3.5-3.5v7"/></svg>글자 크기</button>
   <button data-do="full" title="전체 화면" aria-label="전체 화면"><i data-i="full"></i>전체 화면</button>
@@ -101,7 +92,6 @@
 </div>
 <noscript>브라우저에서 JavaScript를 허용하면 자료와 실습이 열립니다. <a href="files/coens-practice.csv">실습용 가상 요청 8건 내려받기</a></noscript>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogTop"><h2 id="dialogTitle"></h2><button data-do="context" class="contextBtn">이 창 설명</button><button id="close" aria-label="창 닫기"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
-<dialog id="photo" aria-labelledby="imageTitle"><div class="dialogTop"><strong id="imageTitle" tabindex="-1" autofocus></strong><button data-do="zoom">두 배로 보기</button><button data-do="unzoom" aria-label="창 해설 닫기"><i data-i="close"></i></button></div><div id="focusPhoto"></div></dialog>
+<dialog id="photo" aria-labelledby="imageTitle"><div class="dialogTop"><strong id="imageTitle" tabindex="-1" autofocus></strong><button data-do="zoom">두 배로 보기</button><button data-do="unzoom" aria-label="확대 화면 닫기"><i data-i="close"></i></button></div><div id="focusPhoto"></div></dialog>
 <dialog id="explain" aria-labelledby="explainTitle"><div class="dialogTop"><h2 id="explainTitle" tabindex="-1" autofocus></h2><button id="explainClose" aria-label="설명 닫고 돌아가기"><i data-i="close"></i></button></div><div id="explainBody"></div></dialog>
-<dialog id="scene" aria-labelledby="sceneName"><div class="dialogTop"><h2 id="sceneName" tabindex="-1" autofocus></h2><button id="sceneClose" aria-label="업무 예시 닫기"><i data-i="close"></i></button></div><div id="sceneBody"></div></dialog>
 </body></html>

@@ -120,7 +120,7 @@
    button.type='button'
    button.className='em-choose'
    button.title=title+' 예시 보기'
-   button.setAttribute('aria-label',title+' 업무 예시')
+   button.setAttribute('aria-label',title+'의 역할')
    button.setAttribute('aria-pressed','false')
    const options={signal:events.signal}
    button.addEventListener('pointerenter',()=>{over=i;motion?.refresh()},options)

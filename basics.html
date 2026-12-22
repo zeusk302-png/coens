@@ -15,6 +15,18 @@
 <link rel="stylesheet" href="screenwalk.css">
 <link rel="stylesheet" href="facilities.css">
 <link rel="stylesheet" href="shelf.css">
+<script>
+if (new URLSearchParams(location.search).has('guide') || location.hash === '#app-guides') {
+  document.documentElement.classList.add('guide-only')
+  document.title = '앱별 기능과 한계 | 코엔스 Microsoft 365'
+}
+</script>
+<style>
+html:not(.guide-only) #app-guides,.guide-only body > :is(.skip,#mast,.shell){display:none}
+#app-guides{max-width:45rem;margin:clamp(2rem,10vh,6rem) auto;padding:0 1.25rem}
+#app-guides h1{margin:.25em 0 .5em}
+#app-guides .row{margin-block:1.45em;flex-wrap:wrap;gap:.6em}
+</style>
 <script defer src="session.js"></script>
 <script defer src="assets/vendor/three.min.js"></script>
 <script defer src="references.js"></script>
@@ -37,7 +49,7 @@
 <header id="mast">
   <div class="bar">
     <button id="menu" class="plain mini" aria-label="수업 목차 열기" aria-expanded="false" aria-controls="toc"><i data-icon="menu"></i></button>
-    <a class="brand" href="index.html"><i data-icon="book-open-check"></i>바다 07 <span>전체 과정</span></a>
+    <a class="brand" href="index.html"><i data-icon="book-open-check"></i>코엔스 <span>전체 과정</span></a>
     <nav class="mastnav" aria-label="과정 메뉴">
       <button class="now" id="agendaToggle" data-popup="agenda"><span>120분 수업</span><i data-icon="chevron-down"></i></button>
       <button class="walkbar" data-walk="1">화면 따라가기</button>
@@ -186,5 +198,25 @@
 </div>
 
 <dialog class="courseModal" id="panel" aria-labelledby="panelTitle"><div class="panelTop"><h2 id="panelTitle"></h2><button class="mini" id="dismiss" aria-label="닫기" autofocus>×</button></div><div id="panelBody"></div></dialog>
+<section id="app-guides" aria-labelledby="guideTitle">
+  <p class="eyebrow">코엔스 Microsoft 365</p>
+  <h1 id="guideTitle" tabindex="-1">앱별 기능과 한계</h1>
+  <p>앱을 선택하고 궁금한 기능을 찾아보세요. 수업 중 열었다면 이 탭을 닫아 원래 보던 강의로 돌아갈 수 있습니다.</p>
+  <div class="row">
+    <button class="secondary" data-guide="apps">Microsoft 365</button>
+    <button class="secondary" data-guide="lists">Lists</button>
+    <button class="secondary" data-guide="teams">Teams</button>
+    <button class="secondary" data-guide="automate">Power Automate</button>
+  </div>
+  <a href="index.html#1">1회차 강의 열기</a>
+</section>
 <dialog id="atlas" aria-label="앱별 기능과 한계"></dialog>
+<script>
+if (document.documentElement.classList.contains('guide-only')) {
+  document.getElementById('atlas').addEventListener('close', () => {
+    if (!location.hash) history.replaceState(history.state, '', '#app-guides')
+    document.getElementById('guideTitle').focus({preventScroll:true})
+  })
+}
+</script>
 </body></html>

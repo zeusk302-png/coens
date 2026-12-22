@@ -118,6 +118,6 @@
 @media print{
  .readTip,.heroLinks,.stepbar{display:none!important}
  .readPic{position:static}
- .readPair,.readSteps li,.sr-example,.readEnd,.lm,.chapterHead{break-inside:avoid}
+ .readPair,.readSteps li,.readEnd,.lm,.chapterHead{break-inside:avoid}
  .chapter{break-before:page}
 }

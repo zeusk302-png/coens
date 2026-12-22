@@ -46,8 +46,8 @@
 .ws-library :is(h2,h3,h4){line-height:1.33}
 .ws-library>p{margin-block:.8em}
 .ws-library .ws-kicker{font-size:1em;color:var(--accent);font-weight:690;margin-top:0}
-.ws-library :is(.ws-guide,#ws-examples){border-top:1px solid var(--line);padding:2.1em 0 3em}
-.ws-library :is(.ws-guide,#ws-examples)>h2{font-size:clamp(1.4rem,2.3vw,2rem);letter-spacing:-.032em}
+.ws-library .ws-guide{border-top:1px solid var(--line);padding:2.1em 0 3em}
+.ws-library .ws-guide>h2{font-size:clamp(1.4rem,2.3vw,2rem);letter-spacing:-.032em}
 .ws-guide header,.ws-back{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex-wrap:wrap;margin-bottom:.82em;color:var(--accent);font-weight:690}
 .ws-back{margin:1.4em 0 0}
 .ws-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2em;margin:1em auto 2.3em}
