@@ -12,7 +12,7 @@
   8:'새 요청 두 건으로 흐름을 시험해 긴급 문구가 한 번만 만들어지는지 봅니다.',
   9:'두 실행을 대조해 다음 담당자에게 남길 내용을 정리하고 연습 흐름을 끕니다.'
  }
- // The timer runs through the photo explanation, practice and check together.
+ // The recommended minutes include the explanation, practice and check.
  const pace=({minutes:m})=>{
    const read=m<=10?3:m>=25?6:5,check=m<=10?2:m>=25?4:3
    return {read,work:m-read-check,check}

@@ -17,7 +17,13 @@
 .cm-board .cm-id b {font-size:.93em;margin-top:.2em;color:#3f625e;font-weight:600}
 .cm-board p {margin-top:.34em;line-height:1.47;text-wrap:pretty}
 .cm-board .cm-id p {font-weight:660;color:#123b41}
-.cm-figure figcaption {display:flex;gap:1em;align-items:baseline;background:#12384b;color:#fff;padding:.8em 1.3em;line-height:1.5}
+.cm-figure figcaption {position:relative;background:#12384b;color:#fff;padding:.8em calc(1.3em + 44px) .8em 1.3em;line-height:1.5;min-height:58px}
+.cm-figure .cm-tip {display:flex;align-items:baseline;gap:1em}
+.cm-figure .cm-controls {position:absolute;width:54px;height:54px;right:2px;top:50%;transform:translateY(-50%)}
+.cm-board :is(.cm-id,.cm-side) {position:relative}
+#main .cm-board .cm-choose {position:absolute;inset:0;z-index:3;background:transparent;border:0;border-radius:12px;cursor:pointer;padding:0;outline-offset:-4px}
+#main .cm-board .cm-choose:is(:hover,:focus-visible,[aria-pressed=true]) {background:color-mix(in srgb,var(--cm-tint) 4%,transparent);box-shadow:inset 0 0 0 2px var(--cm-tint)}
+#main .cm-board .cm-choose[aria-pressed=true] {box-shadow:inset 0 0 0 3px var(--cm-tint)}
 .cm-figure figcaption strong {color:#95f1dd;flex:none}
 @container (max-width:970px) {
  .cm-board {grid-template-columns:34% 6% 60%}
@@ -34,7 +40,8 @@
  .cm-board .cm-id .cm-art {height:27cqi}
  .cm-board .cm-art {height:25cqi}
  .cm-board .cm-work {border-top:1px solid #c4d8e6}
- .cm-figure figcaption {display:block;padding:.75em 1em}
+ .cm-figure figcaption {padding:.75em 58px .75em 1em}
+ .cm-figure .cm-tip {display:block}
  .cm-figure figcaption strong {display:block;margin-bottom:.18em}
 }
 @container (max-width:460px) {
@@ -43,12 +50,13 @@
  .cm-board .cm-id .cm-art,.cm-board .cm-art {height:43cqi}
  .cm-board .cm-art svg {max-height:100px}
  .cm-board .cm-side {margin-inline:6cqi}
- .cm-board .cm-id>div:last-child {margin-inline:4cqi}
+ .cm-board .cm-id>div:nth-child(2) {margin-inline:4cqi}
  .cm-board b {font-size:1em}
  .cm-board p {font-size:.96em}
 }
 @media print {
  .cm-figure {break-inside:avoid}
+ .cm-controls,.cm-choose {display:none}
  .cm-board.cm-drawn canvas {display:none}
  .cm-board.cm-drawn .cm-art svg {visibility:visible}
  .cm-figure figcaption,.cm-figure figcaption strong {color:#123548}

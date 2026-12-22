@@ -25,7 +25,7 @@
         <p>예를 들어 IT팀이 배차 시스템에 쓸 서버와 데이터베이스를 따로 준비합니다.</p>
       </div></div>
     </div>
-    <figcaption><strong>사원증에 비유하면</strong><span>본인 확인을 해도 출입할 수 있는 방은 다릅니다. 로그인한 뒤에도 앱과 자료마다 권한이 필요합니다.</span></figcaption>
+    <figcaption><div class="cm-tip" aria-live="polite" aria-atomic="true"><strong>사원증에 비유하면</strong><span>본인을 확인해도 방마다 출입 권한이 필요합니다. 그림을 누르면 업무 예시가 보입니다.</span></div><div class="cm-controls"></div></figcaption>
   </figure>`
 
   window.mountCloudModel = host => {
@@ -33,8 +33,39 @@
     if(!board)return ()=>{}
     const canvas=board.querySelector('canvas'),routes=board.querySelector('.cm-branches')
     const anchors=[...board.querySelectorAll('.cm-art')]
-    const T=window.THREE, motion=matchMedia('(prefers-reduced-motion: reduce)')
-    let renderer,scene,camera,observer,sizer,frame=0,disposed=false,visible=false,dirty=true,attempted=false
+    const T=window.THREE
+    let renderer,scene,camera,sizer,motion,disposed=false,dirty=true,attempted=false
+    const tip=host.querySelector('.cm-tip')
+    const choices=[
+      ['Microsoft Entra ID','배차 사이트에 회사 계정으로 로그인해도 다른 팀의 대장을 보려면 해당 자료에 대한 권한이 필요합니다.'],
+      ['Microsoft 365','Outlook에서 바뀐 도착 시각을 읽은 직원이 Teams에 알리고 Lists에서 픽업 요청을 고칩니다.'],
+      ['Microsoft Azure','IT팀이 별도 배차 사이트를 만들 수 있습니다. 대장을 읽으려면 조회 기능과 권한도 따로 설정해야 합니다.']
+    ]
+    const intro=tip.innerHTML,events=new AbortController()
+    let selected=-1,over=-1
+    const buttons=anchors.map((a,i)=>{
+      const place=a.parentElement
+      const button=document.createElement('button')
+      button.type='button'
+      button.className='cm-choose'
+      button.setAttribute('aria-label',choices[i][0]+' 업무 예시')
+      button.setAttribute('aria-pressed','false')
+      button.title=choices[i][0]+' 예시 보기'
+      place.append(button)
+      return button
+    })
+    buttons.forEach((button,i)=>{
+      const show=val=>{over=val;motion?.refresh()}
+      const options={signal:events.signal}
+      button.addEventListener('pointerenter',()=>show(i),options)
+      button.addEventListener('pointerleave',()=>show(-1),options)
+      button.addEventListener('click',()=>{
+        selected=i===selected?-1:i
+        buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)))
+        tip.innerHTML=selected===-1?intro:'<strong>'+choices[i][0]+'</strong><span>'+choices[i][1]+'</span>'
+        motion?.refresh()
+      },options)
+    })
     const geometries=new Map(), materials=new Map(),models=[],changes=[],pulses=[]
     function geo(id,build) {
       if(!geometries.has(id))geometries.set(id,build())
@@ -102,7 +133,7 @@
       hoop(key,gold,-.606,0,0,.319,.14).rotation.x=Math.PI/2
       box(key,gold,.383,0,0,1.377,.232,.269,.076)
       for(const x of [.596,.952])box(key,gold,x,0,.188,.207,.206,.337)
-      changes.push(p=>key.position.x=.21*p+.075)
+      changes.push(p=>{key.position.x=.23*p+.075;ok.scale.setScalar(1+.08*p)})
     }
     function office(g) {
       stand(g,0x6963b5,0xced2ff)
@@ -135,7 +166,7 @@
       box(doc,0x00826d,0,0,0,.929,1.12,.161,.08)
       box(doc,white,0,.109,.097,.769,.897,.078,.039)
       for(let j=0;j<3;j++)box(doc,[0x6597cf,gold,green][j],j*.181-.181,-.09+.079*j,.171,.135,.316+j*.146,.101)
-      changes.push(p=>{lid.rotation.x=-.215+.138*p; bubble.position.y=1.27+.16*p})
+      changes.push(p=>{lid.rotation.x=-.215+.106*p; bubble.position.y=1.27+.143*p;mail.position.y=.07-.106*p})
     }
     function azure(g) {
       stand(g,0x096ac5,0xacdcfe)
@@ -168,7 +199,7 @@
 
     function init(){
       attempted=true
-      if(!T?.RoundedBoxGeometry||motion.matches)return
+      if(!T?.RoundedBoxGeometry)return
       const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
       if(!context)return
       renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
@@ -216,18 +247,17 @@
           <circle fill="${color}" stroke="#fff" stroke-width="2" r="5.5" opacity="0"/>`)
       }
       routes.innerHTML=art.join('')
-      if(!stack)for(const c of routes.querySelectorAll('circle')){
+      for(const c of routes.querySelectorAll('circle')){
         const path=c.previousElementSibling.previousElementSibling
         pulses.push([c,path,path.getTotalLength()])
       }
     }
-    function paint(){
-      frame=0
-      if(disposed||!visible)return
-      const rect=board.getBoundingClientRect()
-      if(!rect.width||!rect.height)return
+    function paint({phase,x,y}){
+      if(disposed)return
       if(!attempted)try{init()}catch{drop()}
       if(dirty){
+        const rect=board.getBoundingClientRect()
+        if(!rect.width||!rect.height)return
         dirty=false
         const slots=anchors.map(a=>{
           const r=a.getBoundingClientRect()
@@ -247,50 +277,53 @@
           })
         }
       }
-      const progress=motion.matches ? .5 : Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)))
-      const p=2*progress-1
-      for(const [el,path,len] of pulses){
-        const pos=path.getPointAtLength(Math.min(1,Math.max(0,(progress-.17)/.66))*len)
+      // One shared identity, two distinct authorizations. Signals travel outwards.
+      const angle=phase*Math.PI*2
+      const focus=over>=0?over:selected
+      pulses.forEach(([el,path,len],i)=>{
+        const travel=(phase*3+i*.22)%1
+        const pos=path.getPointAtLength(travel*len)
         el.setAttribute('cx',pos.x);el.setAttribute('cy',pos.y)
-        el.setAttribute('opacity',motion.matches?0:Math.min(1,Math.max(0,Math.min(progress-.17,.83-progress)*17)))
-      }
+        el.setAttribute('r',focus===i+1?7.5:5.5)
+        el.setAttribute('opacity',Math.min(1,Math.min(travel,1-travel)*12)*(focus>0&&focus!==i+1 ? .35 : 1))
+      })
       if(renderer){
-        models.forEach((g,i)=>g.rotation.set((i ? .357 : .304)+.038*p,[.296,-.386,-.451][i]+.256*p,0))
-        changes.forEach(f=>f(p))
+        models.forEach((g,i)=>{
+          const a=angle+i*1.15
+          const tilt=focus===i ? .31 : .13
+          g.rotation.set((i ? .35 : .30)+.042*Math.cos(a)+y*tilt*.26,
+            [.27,-.32,-.42][i]+.20*Math.sin(a)+x*tilt+(focus===i?(i ? .12 : -.12):0),0)
+          changes[i](Math.sin(a*2))
+        })
         try{renderer.render(scene,camera);board.classList.add('cm-drawn')}catch{drop()}
+      }else{
+        anchors.forEach((a,i)=>{a.firstElementChild.style.transform='rotate('+(Math.sin(angle+i)*4+x*6)+'deg) translateY('+Math.cos(angle*2+i)*4+'px)'})
       }
     }
-    function request(){if(!disposed&&!frame&&visible)frame=requestAnimationFrame(paint)}
-    function resize(){dirty=true;request()}
-    function listen(){
-      window.removeEventListener('scroll',request)
-      if(!motion.matches&&visible)window.addEventListener('scroll',request,{passive:true})
-      if(!renderer&&!motion.matches)attempted=false
-      resize()
-    }
+    function resize(){dirty=true;motion?.refresh()}
+    function lost(event){event.preventDefault();drop();resize()}
+    function restored(){attempted=false;resize()}
     function release(){
+      if(disposed)return
       disposed=true
-      cancelAnimationFrame(frame)
-      observer?.disconnect();sizer?.disconnect()
-      window.removeEventListener('scroll',request)
+      events.abort()
+      motion?.destroy()
+      sizer?.disconnect()
+      buttons.forEach(b=>b.remove())
+      tip.innerHTML=intro
       window.removeEventListener('resize',resize)
-      canvas.removeEventListener('webglcontextlost',drop)
-      motion.removeEventListener?.('change',listen)
+      canvas.removeEventListener('webglcontextlost',lost)
+      canvas.removeEventListener('webglcontextrestored',restored)
       drop()
     }
-    canvas.addEventListener('webglcontextlost',drop)
-    motion.addEventListener?.('change',listen)
+    canvas.addEventListener('webglcontextlost',lost)
+    canvas.addEventListener('webglcontextrestored',restored)
     window.addEventListener('resize',resize)
     if(window.ResizeObserver){
       sizer=new ResizeObserver(resize)
       sizer.observe(board);anchors.forEach(a=>sizer.observe(a))
     }
-    if(window.IntersectionObserver){
-      observer=new IntersectionObserver(([entry])=>{
-        if(!disposed){visible=entry.isIntersecting;listen()}
-      },{rootMargin:'150px'})
-      observer.observe(board)
-    }else{visible=true;listen()}
+    motion=window.courseMotion({surface:board,controls:host.querySelector('.cm-controls'),label:'회사 계정과 클라우드',duration:12000,paint})
     return release
   }
 })()

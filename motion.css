@@ -1,0 +1,6 @@
+.motion-surface {touch-action:pan-y pinch-zoom}
+.motion-surface.motion-tap {cursor:pointer}
+#main .motion-switch {position:absolute;z-index:5;top:10px;right:10px;background:#fff;color:#12384f;display:grid;place-items:center;box-shadow:0 2px 8px #14304718;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:1px solid #aec4ce;border-radius:50%;cursor:pointer;pointer-events:auto;line-height:1}
+#main .motion-switch:hover,#main .motion-switch:focus-visible{background:#163f54;color:white}
+#main .motion-switch svg {position:static;display:block;width:19px;height:19px;pointer-events:none}
+@media print{#main .motion-switch{display:none}}

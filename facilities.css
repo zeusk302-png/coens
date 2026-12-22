@@ -14,7 +14,7 @@ input,textarea{caret-color:var(--teal)}
 .hero .row{margin-top:1.27em;gap:.7em}
 #launch{border:1px solid #9ac5bb;color:#f4fffc;border-radius:8px;font-size:.98rem;line-height:1.34;font-weight:650;min-height:46px;padding:.72em 1.12em}
 #launch:hover{background:#1f5d58}
-.toolstrip,.actionrow,.pace,#labReturn{display:flex;flex-wrap:wrap;gap:.35em 1.2em;align-items:center}
+.toolstrip,.actionrow,#labReturn{display:flex;flex-wrap:wrap;gap:.35em 1.2em;align-items:center}
 .toolstrip{border-bottom:1px solid var(--line);padding:.73rem .1rem;gap:.45em 1.65em;font-size:.93em}
 .toolstrip .plain{color:#30505e}
 .toolstrip #restart{color:var(--teal);margin-left:auto}
@@ -55,9 +55,6 @@ input,textarea{caret-color:var(--teal)}
 .slot:hover{background:#edf6f3}
 .slot span:first-child{color:var(--teal);font-weight:680;font-variant-numeric:tabular-nums}
 .slot small{display:block;color:var(--muted);font-size:.91em;margin-top:.12em}
-.slot.live{background:#dcf2e7}
-.pace{margin-bottom:.72em;gap:.85em}
-.pace output{font-variant-numeric:tabular-nums;font-weight:750;font-size:1.58em;color:var(--teal)}
 .courseModal{width:min(900px,95vw)}
 .big .courseModal{width:min(1080px,95vw);font-size:.94rem}
 .big .hero h1{font-size:4.65cqw}

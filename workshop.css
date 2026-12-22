@@ -52,7 +52,6 @@
 .ws-back{margin:1.4em 0 0}
 .ws-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2em;margin:1em auto 2.3em}
 .ws-toc a{display:flex;align-items:baseline;text-decoration:none;gap:.6em;color:var(--ink);font-weight:635;border-top:1px solid var(--line);padding:.86em .22em}
-.workshop .readingBar.d1-review .flowClock{visibility:hidden}
 #explainBody .readSteps{--accent:var(--green);--pale:var(--soft);font-size:1rem;margin:.78em 0 1.3em}
 #explainBody .readSteps>li+li{margin-top:.58em}
 

@@ -182,8 +182,6 @@
 .between {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .between>.flag {margin:0}
 .flag .quiet {padding:.47em .74em;min-height:40px}
-.timer {display:inline-flex;align-items:center;gap:.5em;background:#f8f2e5;color:#724519;min-height:42px;padding:.5em .85em;font-weight:710;font-variant-numeric:tabular-nums}
-.timer:hover {background:#f5e8cc}
 .lessonH {font-size:clamp(1.8rem,2.76vw,2.4rem);margin:.63em 0 .35em;line-height:1.25}
 .question {font-size:1.07rem;max-width:55em;line-height:1.66;color:#354e5e}
 .activity {display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:var(--gap);align-items:start;border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.28rem}
@@ -402,7 +400,6 @@ body:has(dialog[open]) {overflow:hidden}
   .question {font-size:1rem}
   .activity {margin-top:1.1rem;padding-top:.9rem}
   .between {gap:7px}
-  .between .timer {font-size:.9rem;padding:.4em .55em}
   .steps button {gap:.63em}
   .viewer {padding:0 .75rem .8rem}
   .viewer .shot {min-height:90px}

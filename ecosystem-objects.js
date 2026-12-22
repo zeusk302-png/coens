@@ -3,12 +3,12 @@
 (()=>{
  'use strict'
  window.mountEcosystem=host=>{
-  if(!host||!window.THREE)return
-  const T=window.THREE,canvas=host.querySelector('canvas'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+  if(!host)return
+  const T=window.THREE,canvas=host.querySelector('canvas')
   const anchors=Array.from(host.querySelectorAll('[data-figure]'))
   const geos=new Map(),mats=new Map(),groups=[],ticks=[]
-  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,2700)
-  cam.position.z=1400
+  const scene=T&&new T.Scene(),cam=T&&new T.OrthographicCamera(-1,1,1,-1,.1,2700)
+  if(cam)cam.position.z=1400
   const white=0xfffcf5,navy=0x0b447c,blue=0x0867bd,gold=0xffa228,teal=0x007977,rose=0xac2262
   function geom(key,create){if(!geos.has(key))geos.set(key,create());return geos.get(key)}
   function put(g,c,geo,x,y,z){
@@ -94,8 +94,53 @@
     box(g,0x97f4d8,-.48,-.34,.68,.96,.15,.069)
    }
   }
-  let renderer,io,ro,frame=0,built=false,dirty=true,visible=false,dead=false
+  let renderer,ro,motion,attempted=false,dirty=true,dead=false
+  let selected=-1,over=-1
+  const events=new AbortController()
+  const tools=document.createElement('figcaption')
+  tools.className='em-explainer'
+  tools.innerHTML='<span class="em-detail" aria-live="polite" aria-atomic="true"></span><div class="em-controls"></div>'
+  host.append(tools)
+  const detail=tools.querySelector('.em-detail')
+  const prompt='<strong>그림을 눌러 보세요</strong> 공항 픽업 시간이 바뀌었을 때 각 앱으로 무엇을 할 수 있는지 살펴봅니다.'
+  detail.innerHTML=prompt
+  const cases={
+   mail:'메일에 적힌 20시는 새 도착 예정 시각입니다. 차량을 변경할 수 있는지는 업체에 확인해야 합니다.',
+   team:'“도착은 20시로 변경, 배차는 회신 대기”라고 전합니다. 같은 주제의 글에 답하면 변경 이력이 이어집니다.',
+   list:'이미 적은 픽업 요청을 다시 열어 배차 회신 대기로 수정합니다. 새 요청을 한 줄 더 만들지 않습니다.',
+   rule:'새 요청의 긴급도가 ‘긴급’일 때만 확인 문구를 만듭니다. 이 예시에는 메일이나 채팅 전송 단계가 없습니다.',
+   word:'기술자 세 명이 읽을 집결지 안내문을 작성합니다. 입구 이름과 픽업 차량 시각을 구별해 적습니다.',
+   cloud:'혼자 수정 중인 안내문 초안을 둡니다. 팀에 공개할 때는 누구에게 읽기나 편집을 허용할지 정합니다.',
+   folder:'팀 안내문 파일과 업무 대장을 한 사이트에서 관리합니다. 각 자료를 읽으려면 해당 권한이 필요합니다.'
+  }
+  const picks=anchors.map((a,i)=>{
+   const place=a.parentElement
+   const button=document.createElement('button')
+   const title=place.querySelector('strong').textContent
+   button.type='button'
+   button.className='em-choose'
+   button.title=title+' 예시 보기'
+   button.setAttribute('aria-label',title+' 업무 예시')
+   button.setAttribute('aria-pressed','false')
+   const options={signal:events.signal}
+   button.addEventListener('pointerenter',()=>{over=i;motion?.refresh()},options)
+   button.addEventListener('pointerleave',()=>{over=-1;motion?.refresh()},options)
+   button.addEventListener('click',()=>{
+    selected=selected===i?-1:i
+    picks.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)))
+    if(selected===-1)detail.innerHTML=prompt
+    else {
+     const key=document.createElement('strong')
+     key.textContent=title
+     detail.replaceChildren(key,' '+cases[a.dataset.figure])
+    }
+    motion?.refresh()
+   },options)
+   place.append(button)
+   return button
+  })
   function init(){
+   if(!T?.RoundedBoxGeometry)return false
    const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
    if(!gl)return false
    renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
@@ -108,14 +153,26 @@
    })
    return true
   }
-  function draw(){
-   frame=0
-   if(!visible||dead)return
+  function draw({phase,x,y}){
+   if(dead)return
+   const angle=phase*2*Math.PI
+   const focus=over>=0?over:selected
+   const current=focus>=0?focus:Math.floor(phase*4)
+   if(current!==prev){
+    anchors.forEach((a,i)=>a.parentElement.classList.toggle('em-lit',i===current))
+    prev=current
+   }
    try{
-    if(!built){if(!init())return stop();built=true}
-    const rect=host.getBoundingClientRect()
-    if(!rect.width||!rect.height)return
+    if(!attempted){attempted=true;init()}
+    if(!renderer){
+     anchors.forEach((a,i)=>{
+      a.firstElementChild.style.transform='rotate('+(Math.sin(angle-i)*5+x*7)+'deg) translateY('+Math.cos(angle*2-i)*5+'px)'
+     })
+     return
+    }
     if(dirty){
+     const rect=host.getBoundingClientRect()
+     if(!rect.width||!rect.height)return
      const w=rect.width,h=rect.height
      renderer.setPixelRatio(Math.min(2,devicePixelRatio||1,2300/Math.max(w,h)))
      renderer.setSize(w,h,false)
@@ -127,41 +184,53 @@
      })
      dirty=false
     }
-    const p=motion.matches?0:Math.max(-1,Math.min(1,(innerHeight/2-rect.y-rect.height/2)*1.9/innerHeight))
-    groups.forEach((g,i)=>g.rotation.set(.214+p*.052,(i%2?-.3:.3)+.152*p,(i%2?1:-1)*.038))
-    ticks.forEach(f=>f(p))
+    groups.forEach((g,i)=>{
+     const a=angle-i*1.1,sign=i%2?-1:1
+     const influence=focus===i?1:.48
+     g.rotation.set(.21+Math.cos(a)*.065+y*.21*influence,
+       sign*.25+Math.sin(a)*.215+x*.39*influence,
+       -sign*.04+.038*Math.sin(2*a))
+    })
+    ticks.forEach((f,i)=>f(Math.sin(2*angle-i)))
     renderer.render(scene,cam)
     host.classList.add('em-ready')
-   }catch(e){stop()}
+   }catch(e){disposeGraphics()}
   }
-  function queue(){if(!frame&&!dead&&visible)frame=requestAnimationFrame(draw)}
-  function resize(){dirty=true;queue()}
-  function watch(){
-   window.removeEventListener('scroll',queue)
-   if(visible&&!motion.matches)window.addEventListener('scroll',queue,{passive:true})
-   resize()
+  let prev=-1
+  function resize(){dirty=true;motion?.refresh()}
+  function disposeGraphics(){
+   host.classList.remove('em-ready')
+   geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose())
+   geos.clear();mats.clear()
+   groups.length=ticks.length=0
+   scene?.clear()
+   renderer?.dispose()
+   if(dead)renderer?.forceContextLoss()
+   renderer=null
   }
+  function lost(e){e.preventDefault();disposeGraphics();resize()}
+  function restored(){attempted=false;resize()}
   function stop(){
    if(dead)return
-   dead=true;host.classList.remove('em-ready')
-   cancelAnimationFrame(frame);io?.disconnect();ro?.disconnect()
-   window.removeEventListener('scroll',queue)
+   dead=true
+   motion?.destroy()
+   events.abort()
+   picks.forEach(b=>b.remove())
+   tools.remove()
+   anchors.forEach(a=>a.parentElement.classList.remove('em-lit'))
+   ro?.disconnect()
    window.removeEventListener('resize',resize)
-   motion.removeEventListener?.('change',watch)
-   canvas.removeEventListener('webglcontextlost',stop)
-   geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose())
-   renderer?.dispose();renderer?.forceContextLoss()
+   canvas.removeEventListener('webglcontextlost',lost)
+   canvas.removeEventListener('webglcontextrestored',restored)
+   disposeGraphics()
   }
-  canvas.addEventListener('webglcontextlost',stop)
-  motion.addEventListener?.('change',watch)
+  canvas.addEventListener('webglcontextlost',lost)
+  canvas.addEventListener('webglcontextrestored',restored)
   window.addEventListener('resize',resize)
   if(window.ResizeObserver){
    ro=new ResizeObserver(resize);ro.observe(host);anchors.forEach(a=>ro.observe(a))
   }
-  if(window.IntersectionObserver){
-   io=new IntersectionObserver(([e])=>{if(!dead){visible=e.isIntersecting;watch()}},{rootMargin:'180px'})
-   io.observe(host)
-  }else{visible=true;watch()}
+  motion=window.courseMotion({surface:host,controls:tools.querySelector('.em-controls'),label:'앱별 업무 흐름',duration:14000,paint:draw})
   return stop
  }
 })()

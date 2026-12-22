@@ -34,7 +34,6 @@ const differences=[
   ['기한과 저장','예시 날짜로 실습하고 기기에 저장합니다.','달력에서 날짜를 입력합니다. 저장하면 해당 목록의 권한을 가진 다른 사람도 볼 수 있습니다.'],
   ['검사와 개수','입력 예시를 안내합니다. 기본 실습은 세 건입니다.','설정한 필수 입력, 유효성 등으로 검사합니다. 이 수업의 건수나 처리 순서는 제품 한도가 아닙니다.']
 ];
-const agendaLabel=()=>window.coensClass?'수업 시계':'120분 수업';
 const issuesBody=()=>`<p>현재 증상을 고른 뒤 해당 단계의 메뉴 위치를 확인하세요.</p>`+issues.map(([q,a,b,n])=>`<details class="help"><summary>${q}</summary><div><p>${a}</p><p class="asideNote">${b}</p><button data-walk="${n}" class="plain">해당 단계 살펴보기</button></div></details>`).join('')+`<div class="actionrow"><button class="plain" data-popup="join">가상 예제로 합류</button><button class="plain" data-popup="compare">제품과 실습 비교</button></div>`;
 const ref=(n,t)=>`<a href="${references[n][1]}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
 const preflight=[
@@ -44,40 +43,10 @@ const preflight=[
  ['예비 목록','목록 생성이 안 되는 참가자에게는 제목·상태·담당자·마감일 네 열을 미리 갖춘 빈 목록을 자리별로 배정합니다. 같은 목록에 열 명이 세 건씩 넣으면 30건이 됩니다.'],
  ['보이는 내용','공개 교재에는 사내 주소나 실제 요청을 입력하지 않습니다. 회사 주소록이나 알림을 그대로 투사하지 않도록 주의하세요. 연습 때와 수업 때는 ‘새 수업 시작’으로 기록을 분리합니다.']
 ];
-let pace=0,base=0;
-try{
- const old=JSON.parse(sessionStorage.getItem('coens:pace'));
- if(old&&Number.isFinite(old.elapsed)&&Number.isFinite(old.base)){pace=old.elapsed;base=old.base}
-}catch{}
-function elapsed(){return Math.max(0,Math.floor((pace+(base?Date.now()-base:0))/1000))}
-function current(){
-  const t=elapsed()/60;
-  return Math.max(0,blocks.findLastIndex(b=>b[0]<=t));
-}
-function showClock(){
- const t=elapsed();
- const clock=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
- const text=t>=7200?'120분 경과':(base||pace?clock:agendaLabel());
- const top=$('#agendaToggle span');
- if(top.textContent!==text)top.textContent=text;
- $('#agendaToggle').title=blocks[current()][2]==='rest'?'10분 휴식':blocks[current()][3]+' · 120분 시간표';
- if($('#overall'))$('#overall').textContent=clock;
- document.querySelectorAll('.slot').forEach((row,i)=>row.classList.toggle('live',!!(base||pace)&&i===current()&&t<7200));
-}
-function timer(action){
- if(action==='start'&&!base)base=Date.now();
- if(action==='pause'&&base){pace+=Date.now()-base;base=0}
- if(action==='reset'){base=0;pace=0}
- try{sessionStorage.setItem('coens:pace',JSON.stringify({elapsed:pace,base}))}catch{}
- showClock();
-}
-setInterval(showClock,1000);
-showClock();
 window.lessonTools={
- timer,showClock,blocks,
+ blocks,
  panels:{
-  agenda:['오늘의 120분',()=>`<div class="pace"><output id="overall" role="timer"></output><button class="primary" data-pace="${base?'pause':'start'}">${base?'멈추기':pace?'계속':'시간 재기'}</button><button class="plain" data-pace="reset">시계 초기화</button></div>
-    <p class="smallprint">휴식 10분을 포함한 경과 시간입니다. 활동을 눌러 이동하세요. 시계가 화면을 자동으로 넘기지는 않습니다.</p>
+  agenda:['오늘의 120분',()=>`<p class="smallprint">휴식 10분이 포함된 시간표입니다. 활동을 누르면 해당 구간으로 이동합니다.</p>
     ${blocks.map(([a,b,key,title,text],n)=>`<button class="slot" data-slot="${n}"><span>${a}~${b}분</span><span><strong>${title}</strong><small>${text}</small></span></button>`).join('')}
     <p class="asideNote">늦어지면 상세 기능 탐색은 복습으로 남깁니다. 마지막 20분에는 미완료를 찾고 전체로 돌아와 그 이유를 설명해 보세요.</p>`],
   prep:['시작 전에 확인할 것',()=>`<p>혼자 공부할 때는 첫 질문부터 읽고, ‘화면 따라가기’에서 실제 메뉴 순서를 익힌 뒤, 가상 대장에서 도움말 없이 한 번 더 해 보세요.</p>
@@ -88,7 +57,7 @@ window.lessonTools={
     <p>${ref(0,'Microsoft 목록 만들기')}　${ref(7,'목록과 항목 권한')}</p>
     <a class="primary" href="#/lesson/1/start">첫 질문으로</a>`],
   newSession:['빈 화면으로 수업을 시작할까요?',()=>`<p>이 탭의 수업용 기록으로 전환합니다. <b>개인 학습 기록은 보존</b>하고 열람 기록과 가상 대장을 비운 상태로 시작합니다.</p>
-    <p>크게 보기가 켜집니다. 첫 화면에서 접속 QR을 띄우고 상단 ‘수업 시계’에서 ‘시간 재기’를 누르세요. 수강생은 본인 기기에서 ‘혼자 공부하기’로 시작합니다.</p>
+    <p>크게 보기가 켜집니다. 첫 화면에서 접속 QR을 띄우고 상단 ‘120분 수업’에서 순서를 확인하세요. 수강생은 본인 기기에서 ‘혼자 공부하기’로 시작합니다.</p>
     <p class="asideNote">수업 기록은 현재 탭 전용입니다. 수업을 종료하거나 새 수업으로 교체하면 사라집니다. 회사 사이트의 실제 목록에는 영향을 주지 않습니다.</p><div class="row"><button class="primary" id="classStart">새 수업 시작</button><button class="secondary" id="cancelReset">취소</button></div>`],
   endSession:['수업을 종료할까요?',()=>`<p>이 탭의 수업 진행 기록과 가상 대장, 복습 사본을 지우고 이전 개인 학습으로 돌아갑니다. 다음 차시 예제는 다시 불러올 수 있습니다. 회사 사이트의 실제 목록에는 영향을 주지 않습니다.</p><div class="row"><button class="secondary" id="cancelReset">계속 수업하기</button><button class="primary" id="classEnd">종료하고 학습으로</button></div>`],
   records:['프로젝터 점검 한 건에 남는 기록',()=>`<dl class="records">

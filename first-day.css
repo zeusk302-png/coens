@@ -62,22 +62,6 @@
 .d1-branches>div>div:first-child span {color:#375671;font-size:.94em}
 .d1-branches>div>div:last-child {display:flex;padding:1em;gap:.55em;background:white;border-radius:11px;color:var(--wire);align-items:flex-start;height:100%}
 .d1-branches>div p {font-size:.94em;margin-top:.2em}
-.d1-reading .d1-rule {margin:1.27em 0;display:grid;grid-template-columns:1fr .67fr 1.2fr;align-items:center;padding:1.4em;gap:2.68em;background:#ecf2fb;border-radius:16px}
-.d1-event {display:flex;gap:.65em;align-items:flex-start}
-.d1-event svg,.d1-if svg {width:2em;height:2em;color:#1b509a}
-.d1-event b,.d1-if b {color:#21549b;display:block}
-.d1-event strong,.d1-if strong {display:block;font-size:1.15em;line-height:1.43;margin:.22em 0}
-.d1-event span {color:#375370}
-.d1-if {text-align:center;position:relative}
-.d1-if svg {margin:auto}
-.d1-if::before,.d1-if::after {position:absolute;content:'';width:2.35em;height:1em;top:50%;background:#336d99;clip-path:polygon(0 42%,74% 42%,74% 0,100% 50%,74% 100%,74% 58%,0 58%)}
-.d1-if::before {right:100%}
-.d1-if::after {left:100%}
-.d1-split {display:grid;gap:.65em}
-.d1-split>div {padding:.83em 1em;background:white;border-radius:10px}
-.d1-split b {color:#0b6453}
-.d1-split>div+div b {color:#425368}
-.d1-split p {margin-top:.15em}
 .d1-reading .d1-return {font-size:.98em;margin-top:-1em}
 .d1-return a,.d1-index a {color:var(--green);text-underline-offset:.23em;font-weight:650}
 .d1-compare {margin-top:1.18em}
@@ -127,11 +111,9 @@
  .fdi .d1-bridge {grid-template-columns:30% 1fr;padding:1em}
  .d1-branches>div {grid-template-columns:1fr 1.17fr;padding-left:1.1em}
  .d1-branches>div>div:last-child {flex-direction:column}
- .fdi .d1-rule {padding:1.2em;gap:2.1em}
- .d1-if::before,.d1-if::after{width:1.8em}
 }
 @container(max-width:820px){
- .d1-sides,.d1-outcomes,.d1-duo,.d1-compare,.d1-letter,.fdi .d1-trace,.fdi .d1-bridge,.fdi .d1-rule {grid-template-columns:1fr}
+ .d1-sides,.d1-outcomes,.d1-duo,.d1-compare,.d1-letter,.fdi .d1-trace,.fdi .d1-bridge {grid-template-columns:1fr}
  .d1-letter {gap:1em;padding:1em}
  .d1-stamp {flex-wrap:wrap;gap:.38em .6em;padding:.75em 1em}
  .d1-stamp time {margin:0;font-size:.91em}
@@ -144,13 +126,6 @@
  .d1-branches>div {grid-template-columns:1fr 1.34fr;padding:0}
  .fdi .d1-bridge {gap:1em}
  .d1-branches>div>div:last-child {padding:.78em}
- .fdi .d1-rule {gap:2.6em}
- .d1-if::before,.d1-if::after {top:auto;left:50%;transform:translateX(-50%) rotate(90deg)}
- .d1-if::before {bottom:calc(100% + .9em)}
- .d1-if::after {top:calc(100% + .9em)}
- .d1-if,.d1-event {text-align:left;display:flex;gap:.68em;align-items:center;flex-wrap:wrap}
- .d1-if svg {margin:0}
- .d1-event>div {flex:1 1 70%}
  .d1-flight {padding:.65em 1em}
 }
 @container(max-width:475px){
@@ -159,7 +134,7 @@
  .d1-branches>div>div:first-child::after {display:none}
  .d1-grid>div {font-size:clamp(14px,4.4cqi,1em);grid-template-columns:.75fr .6fr 1.14fr 1.22fr}
  .d1-grid>div>* {padding:.7em .2em}
- .d1-compare article,.fdi .d1-rule,.d1-reading .d1-note,.fdi .d1-bridge {padding:.8em}
+ .d1-compare article,.d1-reading .d1-note,.fdi .d1-bridge {padding:.8em}
  .d1-sample div>*:last-child {margin-inline:.4em}
  .d1-sample div>span {padding-inline:.4em}
 }
@@ -174,5 +149,4 @@
 .openingDay #chapter-2>.d1-reading {margin-top:.9em}
 .openingDay #chapter-3 .eo-check {margin-top:.9em}
 .openingDay .chapterHead h2,.openingDay .readWhy {word-break:keep-all;overflow-wrap:anywhere}
-.openingDay .readingBar.d1-review .flowClock {visibility:hidden}
 .openingDay .readingBar.d1-review .readTrack i {transform:scaleX(1)!important}

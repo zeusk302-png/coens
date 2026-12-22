@@ -3,12 +3,12 @@
 'use strict';
 window.mountPort=(host,day)=>{
  const T=window.THREE;
- if(!host||!T)return ()=>{};
+ if(!host||!T||!window.courseMotion)return ()=>{};
  const canvas=host.querySelector('canvas');
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
  if(!gl)return ()=>{};
  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ renderer.setPixelRatio(Math.min(1.65,devicePixelRatio||1));
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=T.PCFSoftShadowMap;
  const scene=new T.Scene(),root=new T.Group(),cam=new T.OrthographicCamera(-6,6,4,-4,.1,80);
@@ -43,7 +43,7 @@ window.mountPort=(host,day)=>{
   let m=mesh(g,new T.ExtrudeGeometry(s,{depth:t,bevelEnabled:true,bevelSegments:2,bevelThickness:.013,bevelSize:.012}),c,0,y,0);m.rotation.x=-Math.PI/2;return m
  }
  const hemi=new T.HemisphereLight(dusk?0xd6dcff:0xfffefa,0xa0c7e5,1.86),sun=new T.DirectionalLight(dusk?0xffd6aa:0xfff1d7,2.35);
- sun.position.set(-5,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
+ sun.position.set(-5,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:35});
  sun.shadow.normalBias=.016;sun.shadow.bias=-.00019;
  const rim=new T.DirectionalLight(0xc5eaff,1.15);rim.position.set(2,5,-7);
@@ -59,7 +59,8 @@ window.mountPort=(host,day)=>{
   box(root,white,0,.215,-.4+side*.452,9.37,.012,.022);
   for(let j=0;j<7;j++)box(root,white,side*4.43,.223,-.726+j*.105,.35,.013,.045);
  }
- for(let i=0;i<29;i++)box(root,i%2?0xa2ede2:0xc7f9e8,-4.65+((i*17)%29)*.32,-.136,1.24+((i*7)%13)*.106,.11+(i%4)*.081,.013,.018);
+ const waves=[];
+ for(let i=0;i<29;i++)waves.push(box(root,i%2?0xa2ede2:0xc7f9e8,-4.65+((i*17)%29)*.32,-.136,1.24+((i*7)%13)*.106,.11+(i%4)*.081,.013,.018));
  // Terminal and a faceted control tower.
  const terminal=obj(root,-2.43,.18,.55);
  box(terminal,white,0,.28,0,2.34,.56,.76,.055);
@@ -74,7 +75,10 @@ window.mountPort=(host,day)=>{
  cyl(tower,blue,0,2.18,0,.5,.405,.38,8);
  cyl(tower,white,0,2.4,0,.52,.55,.105,8);
  cyl(tower,navy,0,2.65,0,.02,.035,.46);
- ball(tower,orange,0,2.9,0,.06);
+ const beacon=ball(tower,orange,0,2.9,0,.06);
+ const radar=obj(tower,0,2.64,0);
+ box(radar,navy,0,0,0,.47,.103,.057,.018);
+ box(radar,white,0,0,.029,.39,.06,.014);
  // The city's towers and trees.
  const block=(x,z,w,h,c)=>{
   const g=obj(root,x,.177,z);box(g,c,0,h/2,0,w,h,.73,.045);
@@ -99,9 +103,13 @@ window.mountPort=(host,day)=>{
   beam(g,orange,[0,1.12,.16],[.04,1.71,.16],.083);
   beam(g,navy,[.04,1.69,.16],[1.22,1.17,.16],.03);
   beam(g,navy,[.04,1.69,.16],[-.5,1.17,.16],.03);
-  box(g,navy,1.01,.875,.17,.024,.51,.02);box(g,gold,1.01,.635,.17,.145,.14,.11)
+  const trolley=obj(g,1.01,1.103,.17);
+  box(trolley,navy,0,-.021,0,.24,.05,.2,.012);
+  const wire=box(trolley,navy,0,0,0,.024,1,.023);
+  const hook=box(trolley,gold,0,0,0,.155,.135,.11,.015);
+  return {trolley,wire,hook}
  }
- crane(3.88,.31,-1);
+ const {trolley,wire,hook}=crane(3.88,.31,-1);
  for(let i=0;i<9;i++)box(root,[accent,orange,gold,mint,white][i%5],.73+(i%4)*.59,.34+Math.floor(i/4)*.315,.57,.53,.303,.48,.03);
  const vessel=obj(root,-.6,-.15,1.92);
  box(vessel,navy,0,.205,0,3.02,.41,.69,.18);
@@ -124,6 +132,7 @@ window.mountPort=(host,day)=>{
   foil(wing,0xeaf2ef,[[.64,.145],[-.58,2.12],[-.82,2.12],[-.32,.19]],-.05,.087);
   foil(wing,0xeaf2ef,[[-1.45,.06],[-2.1,.92],[-2.31,.91],[-1.96,.08]],.083,.048);
   box(wing,orange,-.722,.1,2.106,.24,.29,.046,.016).rotation.x=.26;
+  ball(wing,side>0?0x058779:0xfb5540,-.65,.225,2.14,.046);
   let engine=cyl(wing,accent,.11,-.228,1.06,.19,.167,.69);
   engine.rotation.z=-Math.PI/2;
   cyl(wing,navy,.463,-.229,1.06,.147,.148,.029).rotation.z=-Math.PI/2;
@@ -135,39 +144,67 @@ window.mountPort=(host,day)=>{
  }
  plane.rotation.order='YXZ';
  const clouds=[];
- for(const [x,y,z] of [[-2.78,2.45,-2.35],[2.22,3.16,-1.76]]){
+ for(const [x,y,z] of [[-3.75,2.56,-2.48],[2.22,3.16,-1.76]]){
   let g=obj(root,x,y,z);clouds.push(g);
   for(let k=-1;k<=1;k++){let puff=ball(g,white,k*.35,k===0?.085:0,0,k===0?.38:.29,k===0?.3:.176,.22);puff.castShadow=false}
  }
- const mq=matchMedia('(prefers-reduced-motion: reduce)');
- let living=true,active=false,raf=0,progress=0;
- cam.position.set(5.8,7.45,17.5);cam.lookAt(0,.985,0);
- function paint(){
-  raf=0;if(!living||!active)return;
-  const phase=mq.matches?0:progress;
-  plane.position.x=-.51+phase*1.9+(day%3)*.15;
-  plane.position.y=2.48-.72*phase;plane.rotation.y=-.09+phase*.05;plane.rotation.x=.15-.1*phase;plane.rotation.z=-.023+.08*phase;
-  root.rotation.y=-.055+(day%3-1)*.068+phase*.14;
-  vessel.position.x=-.99+day*.143+phase*.83;
-  clouds[0].position.x=-3.38-phase*.65;
-  clouds[1].position.x=1.75+phase*.62;
-  renderer.render(scene,cam)
+ // Keep the runway and waterline anchored while the visitor orbits the model.
+ const caption=host.querySelector('figcaption');
+ const {sin,cos}=Math;
+ let width=0,height=0,overhead=false,blend=0,ready=false;
+ function paint({phase,x,y,dt,paused}){
+  const w=host.clientWidth,h=host.clientHeight;
+  if(!w||!h)return;
+  if(w!==width||h!==height){
+   width=w;height=h;renderer.setSize(w,h,false);
+  }
+  const t=phase*Math.PI*2;
+  blend+=(Number(overhead)-blend)*(paused?1:1-Math.exp(-dt/240));
+  const angle=.34+.048*(day%3-1)+.125*sin(t)+x*.235-.56*blend;
+  const altitude=.336+.022*sin(t*2)+.072*y+.155*blend;
+  const a=sin(angle),b=cos(angle),c=sin(altitude),d=cos(altitude);
+  cam.position.set(20*d*a,20*c,20*d*b);
+  cam.lookAt(0,0,0);
+  // Fit both views to the actual space above the caption, including at large font sizes.
+  const top=Math.max(3.02*d+c*(2.7*b+4.28*a),3.69*d+c*(2*b-(a>0?1.35:3.02)*a),3.44*d+c*(.7*b+2.9*a));
+  const bottom=-.84*d-c*(5*Math.abs(a)+2.78*b);
+  const captionSpace=Math.min(h*.23,(caption?.offsetHeight||0)+h*.013);
+  const area=h-captionSpace;
+  const scale=Math.max(11.84/w,(top-bottom)*1.042/area);
+  const center=(top+bottom-captionSpace*scale)/2;
+  Object.assign(cam,{left:-scale*w/2,right:scale*w/2,top:center+scale*h/2,bottom:center-scale*h/2});
+  cam.updateProjectionMatrix();
+  // Match the aircraft's bank to its turn. The vessel is moored at the quay.
+  plane.position.set(.03+.48*sin(t-.62),2.4+.115*cos(2*t),-.27+.14*cos(t));
+  plane.rotation.set(.064+.13*cos(t),-.055+.16*sin(t),.025+.037*sin(t*2),'YXZ');
+  vessel.position.set(-1.12+day*.126+.105*sin(2*t),-.157+.032*sin(t*4),1.93+.05*cos(2*t));
+  vessel.rotation.set(.023*sin(t*4),.018*cos(2*t),.015*sin(t*3));
+  clouds[0].position.x=-3.75+.39*sin(t);
+  clouds[1].position.x=2.17+.52*cos(t);
+  radar.rotation.y=t*5;
+  beacon.scale.setScalar(.057+.035*Math.pow(.5+.5*sin(t*9),4));
+  waves.forEach((bar,i)=>bar.scale.x=(.12+i%4*.07)*(.74+.34*sin(i*2.1+t*4)));
+  // Raise the empty hook before travelling over the stack of containers.
+  const lift=.5+.5*cos(t*2);
+  trolley.position.x=.76+.52*lift;
+  const length=.15+.61*Math.pow(1-lift,3);
+  wire.scale.y=length;wire.position.y=-length/2;hook.position.y=-length;
+  renderer.render(scene,cam);
+  if(!ready){ready=true;host.classList.add('is3d')}
  }
- function request(){if(active&&!raf)raf=requestAnimationFrame(paint)}
- function onScroll(){const b=host.getBoundingClientRect();progress=Math.min(1,Math.max(0,(150-b.top)/(b.height+150)));request()}
- function size(){
-  const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-  const s=Math.max(5.95,3.57*w/h);
-  Object.assign(cam,{left:-s,right:s,top:s*h/w,bottom:-s*h/w});
-  cam.updateProjectionMatrix();renderer.setSize(w,h,false);request()
- }
- const ro=new ResizeObserver(size);ro.observe(host);size();
- const io=new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active)onScroll()});io.observe(host);
- window.addEventListener('scroll',onScroll,{passive:true});
- active=true;onScroll();host.classList.add('is3d');
+ const hint='마우스를 움직여 둘러보세요. 클릭하거나 터치하면 항공기와 부두 쪽 시점을 전환합니다.';
+ host.title=hint;
+ const motion=window.courseMotion({surface:host,controls:host,label:'공항과 항구',duration:18000,paint,
+  onTap(){overhead=!overhead}
+ });
+ const onLoss=()=>{motion.destroy();host.classList.remove('is3d');host.removeAttribute('title')};
+ canvas.addEventListener('webglcontextlost',onLoss);
  return ()=>{
-  living=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();window.removeEventListener('scroll',onScroll);
-  root.traverse(o=>o.geometry?.dispose());mats.forEach(m=>m.dispose());sun.shadow.dispose();renderer.dispose();renderer.forceContextLoss()
+  canvas.removeEventListener('webglcontextlost',onLoss);
+  onLoss();
+  const resources=new Set();
+  root.traverse(o=>{if(o.geometry)resources.add(o.geometry)});
+  resources.forEach(o=>o.dispose());mats.forEach(m=>m.dispose());sun.shadow.dispose();renderer.dispose();renderer.forceContextLoss()
  }
 };
 })();

@@ -4,7 +4,7 @@
 const profile='coens:projector:v1';
 const teaching=location.hash==='#/lesson/1/fresh';
 const inStudy=location.hash==='#/lesson/1/study';
-const tabKeys=['coens:course:v3','coens:eco:v2','coens:lab:v2','coens:bridge:v1','coens:pace','coens:big'];
+const tabKeys=['coens:course:v3','coens:eco:v2','coens:lab:v2','coens:bridge:v1','coens:big'];
 let active=teaching;
 try{
   if(teaching||inStudy){

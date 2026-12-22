@@ -18,8 +18,8 @@ window.classroom[1]={
       why:'메일에서 읽은 도착 시각, 동료에게 보낼 공지, 계속 확인할 배차 상태는 서로 다른 기록입니다. 픽업 한 건을 따라가며 각 앱에 무엇을 남기는지 살펴봅니다.'
     },
     {
-      id:'files',minutes:10,title:'공유한 원본과 자동으로 바뀌는 값',pics:['teams-sharepoint','sp-site','flow-branch'],
-      why:'같은 이름의 안내문을 보고도 동료의 화면에는 집결지가 비어 있습니다. 두 사람이 연 파일의 위치부터 확인해 봅시다.'
+      id:'files',minutes:10,title:'공유한 원본과 Power Automate의 역할',pics:['teams-sharepoint','sp-site','flow-branch'],
+      why:'동료가 수정한 안내문을 보려면 같은 원본을 열어야 합니다. 새 요청이 들어올 때마다 긴급한 건을 찾아 문구까지 만들려면 Power Automate(파워 오토메이트)에 작업 순서를 정합니다.'
     },
     {
       id:'case',minutes:10,title:'공항 도착 변경을 다음 근무자에게 알리기',pics:['teams-chat','lists-three'],
@@ -70,6 +70,15 @@ window.classroom[1]={
     ['Microsoft Graph를 통한 목록 항목 조회','https://learn.microsoft.com/ko-kr/graph/api/listitem-list?view=graph-rest-1.0'],
     ['Exchange Online과 Outlook','https://learn.microsoft.com/ko-kr/exchange/exchange-online'],
     ['SharePoint에서 자동화가 시작되는 조건','https://learn.microsoft.com/en-us/sharepoint/dev/business-apps/power-automate/sharepoint-connector-actions-triggers'],
+    ['Microsoft Forms 응답과 Power Automate','https://learn.microsoft.com/ko-kr/power-automate/forms/overview'],
+    ['업무용 입력 화면을 만드는 Power Apps','https://learn.microsoft.com/ko-kr/power-apps/powerapps-overview'],
+    ['보고서와 차트를 만드는 Power BI','https://learn.microsoft.com/ko-kr/power-bi/fundamentals/power-bi-overview'],
+    ['Power Platform 제품과 기능','https://learn.microsoft.com/ko-kr/power-platform/'],
+    ['Planner에서 팀 작업 관리','https://support.microsoft.com/ko-kr/planner'],
+    ['To Do에서 개인 할 일 관리','https://support.microsoft.com/ko-kr/todo'],
+    ['OneNote로 필기하기','https://support.microsoft.com/ko-kr/onenote'],
+    ['Loop의 공동 작업','https://support.microsoft.com/ko-kr/loop'],
+    ['Microsoft Copilot 개요','https://learn.microsoft.com/ko-kr/copilot/overview'],
     ['Power Automate에서 문구 작성하기','https://learn.microsoft.com/ko-kr/power-automate/data-operations'],
     ['개인 계정과 회사 계정 구별하기','https://support.microsoft.com/ko-kr/accounts-billing/manage/what-s-the-difference-between-a-microsoft-account-and-a-work-or-school-account'],
     ['Teams 채팅과 채널의 파일 저장 위치','https://support.microsoft.com/ko-kr/teams/files/file-storage-in-microsoft-teams'],

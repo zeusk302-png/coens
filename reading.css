@@ -26,12 +26,12 @@
 .barInner{display:flex;align-items:center;gap:1rem;width:min(100%,calc(1160px + 2 * var(--pad)));padding:.56rem var(--pad);margin:auto}
 .nowDate{font-weight:740;text-decoration:none;white-space:nowrap;color:#b2f4df;min-height:42px;display:flex;align-items:center;gap:.3em}
 .nowDate:hover{text-decoration:underline}
-.seek{display:flex;align-items:center;flex:1;min-width:0;position:relative;max-width:35rem}
+.seek{display:flex;align-items:center;flex:1;min-width:0;position:relative;max-width:50rem}
 .seek select{appearance:none;width:100%;text-overflow:ellipsis;font-weight:640;letter-spacing:-.01em;font-size:1.04rem;line-height:1.38;padding:.42em 1.85em .42em .7em;background:#22485c;color:white;border:1px solid #466575;border-radius:7px;min-height:42px}
 .seek svg{position:absolute;right:.5rem;pointer-events:none;transform:rotate(90deg)}
-#main .flowClock,#main .flowType{border:1px solid #64808d;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:42px;white-space:nowrap;padding:0 .7rem;color:white;font-variant-numeric:tabular-nums}
-#main .flowClock{margin-left:auto}
-#main .flowClock:hover,#main .flowType:hover,#main .flowType[aria-pressed=true]{background:#365f71}
+#main .flowType{border:1px solid #64808d;border-radius:7px;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:42px;white-space:nowrap;padding:0 .7rem;color:white;font-variant-numeric:tabular-nums}
+#main .flowType{margin-left:auto}
+#main .flowType:hover,#main .flowType[aria-pressed=true]{background:#365f71}
 .readTrack{height:4px;background:#25495a}
 .readTrack i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#62d7b7}
 .chapter{padding-block:clamp(42px,5vw,78px);border-bottom:1px solid #abc5c6}
@@ -115,8 +115,7 @@
 }
 @media(max-width:650px){
  .barInner{gap:6px;padding:.42rem var(--pad)}
- #main .flowType,.flowClock svg{display:none}
- #main .flowClock{font-size:.84rem;padding:0 .42em}
+ #main .flowType{display:none}
  .nowDate{font-size:.88rem}
  .seek select{font-size:.91rem;padding-inline:.42rem 1.45rem}
  .seek svg{right:.17rem;width:1rem}

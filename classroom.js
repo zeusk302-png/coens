@@ -24,7 +24,7 @@ const photos=[
  ['flow-type flow-true','lists-eight','flow-trigger flow-add','flow-branch flow-true flow-input','sp-site sp-menu lists-start lists-name','lists-first lists-save','flow-true'],
  ['flow-home apps','flow-type flow-trigger','flow-params sp-site','flow-add flow-search flow-compare flow-branch','flow-branch flow-compose flow-input flow-true','lists-empty lists-save flow-true','flow-true flow-branch'],
  ['flow-home flow-true','flow-true flow-branch','flow-trigger flow-compare flow-input','flow-add flow-home','flow-home flow-trigger','flow-home sp-site','flow-home flow-true']];
-const paths={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',letter:'M2 5h20v14H2zM2 6l10 8L22 6',image:'M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1',folder:'M2 6v14h20V7H11L9 4H2z',full:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',close:'M5 5l14 14M19 5L5 19',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',go:'M4 12h16m-7-7 7 7-7 7',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 6v6l4 2',practice:'M2 4h20v13H2zM12 17v4M7 21h10M8 11l3 3 5-6',check:'M4 12l6 6 10-12',zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6'};
+const paths={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',letter:'M2 5h20v14H2zM2 6l10 8L22 6',image:'M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1',folder:'M2 6v14h20V7H11L9 4H2z',full:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',close:'M5 5l14 14M19 5L5 19',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',go:'M4 12h16m-7-7 7 7-7 7',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',practice:'M2 4h20v13H2zM12 17v4M7 21h10M8 11l3 3 5-6',check:'M4 12l6 6 10-12',zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6'};
 const icon=k=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
 const pad=n=>String(n).padStart(2,'0'),keys=Object.keys(shots);
@@ -80,7 +80,6 @@ const readingBar=()=>`<div class="readingBar">
  <div class="barInner">
  <a class="nowDate" href="${dateHref(n)}" aria-label="날짜 선택으로 돌아가기">${outline[n-1][0]}<span> · ${n}회차</span></a>
  <label class="seek"><select id="chapterSeek" aria-label="시간별 수업 위치로 이동">${slots.map((item,i)=>`<option value="${i+1}">${chapterTag(item)}　${item.title}</option>`).join('')}${n===1?'<option value="reference">수업 후　앱별 기능과 예시</option>':'<option value="reference">수업 후　상세 순서와 사례</option>'}</select>${icon('right')}</label>
- ${btn('timer',icon('clock')+'<span id="time"></span>','flowClock')}
  ${btn('scale','가<sup>+</sup>','flowType')}
  </div><div class="readTrack"><i></i></div>
  </div>`;
@@ -101,7 +100,7 @@ function home(){
  <section class="readPlan">
  <div><h2>오늘의 수업 순서</h2>${dayList()}</div>
  <div class="getReady"><h2>시작하기 전에</h2><p>${data.bring}</p>
- ${n===1?`<div class="d1-route"><h3>오늘의 핵심 구간</h3><a href="#1/2"><b>05–35분</b> Azure와 M365 생태계</a><a href="#1/10"><b>80–100분</b> 첫 요청 직접 접수</a><a href="#1/2/apps"><b>복습용</b> 앱별 기능과 화면</a></div><p>아래로 내리면 수업이 이어집니다. 사진과 그림은 보면서 설명을 듣고, ‘직접 실습’에서만 가상 대장을 엽니다.</p>`:workshop.schedule(n,slots,chapterTag)}
+ ${n===1?`<div class="d1-route"><h3>오늘의 핵심 구간</h3><a href="#1/2"><b>05–15분</b> Azure · 회사 계정과 권한</a><a href="#1/3"><b>15–25분</b> Microsoft 365 업무 앱</a><a href="#1/4"><b>25–29분</b> 원본과 공유</a><a href="#1/4/automate"><b>29–35분</b> Power Automate · Power Platform</a><a href="#1/10"><b>80–100분</b> 첫 요청 직접 접수</a><a href="#1/2/apps"><b>복습용</b> 앱별 기능과 화면</a></div><p>아래로 내리면 수업이 이어집니다. 사진과 그림은 보면서 설명을 듣고, ‘직접 실습’에서만 가상 대장을 엽니다.</p>`:workshop.schedule(n,slots,chapterTag)}
  <p>가상의 요청만 사용합니다. 실명이나 예약 번호 등은 입력하지 마세요.</p>
  </div></section>
  ${readingBar()}
@@ -183,7 +182,7 @@ function renderChapter(s,ix){
  const num=ix+1;
  const start=`<section class="chapter${s.rest?' breakChapter':''}" id="chapter-${num}" data-order="${num}" aria-labelledby="label-${num}">
  <div class="chapterHead">${s.mode?workshop.timeline(s):`<time>${chapterTag(s)}</time>`}<h2 id="label-${num}" tabindex="-1">${s.title}</h2></div>`;
- if(s.rest)return start+`<p>${n===1?'교재를 열어 두세요.':'실습 창을 닫아도 기록은 남습니다. 이 탭은 새로고침하지 말고 그대로 두세요.'} 10분 뒤 ‘${slots[ix+1].title}’부터 이어갑니다.</p>${btn('timer',icon('clock')+'<span>10분 타이머 시작</span>','restTimer primary')}</section>`;
+ if(s.rest)return start+`<p>${n===1?'교재를 열어 두세요.':'실습 창을 닫아도 기록은 남습니다. 이 탭은 새로고침하지 말고 그대로 두세요.'} 10분 뒤 ‘${slots[ix+1].title}’부터 이어갑니다.</p></section>`;
  if(n===1){
    const tools={photoFigure,inlineTable,tryIt,stepsOf,mails};
    const graphic=num===7?`<div id="lesson3d">${lessonModel(1)}</div>`:'';
@@ -230,38 +229,7 @@ function focusPart(key,text){
  };
  return Math.max(0,rules[key]?.findIndex(rule=>rule?.test(text))??0)
 }
-// Each timer belongs to one activity. Scrolling alone never pauses a timer.
-const timers=new Map();
-let release=[],chapters=[],nav,progress,frame=0,clockIndex=0;
-function tick(){
- if(!n||!nav)return;
- const index=clockIndex||u,s=slots[index-1],key=n+'/'+index;
- const state=timers.get(key)||{spent:0,since:0};
- const duration=(s.end-s.t)*60000;
- const left=Math.max(0,Math.ceil((duration-state.spent-(state.since?Date.now()-state.since:0))/1000));
- if(!left){state.since=0;state.spent=duration}
- const label=left?pad(Math.floor(left/60))+':'+pad(left%60)+' '+(state.since?'정지':state.spent?'계속':'시작'):'다시 시작';
- $('#time').textContent=(u!==index?s.t+'분 · ':'')+label;
- $('.flowClock').title=s.title+' 타이머';
- const rest=slots.findIndex(item=>item.rest)+1;
- $('.restTimer span').textContent=rest===index?label:timers.get(n+'/'+rest)?.spent?'휴식 타이머 계속':'10분 타이머 시작';
-}
-function timeActivity(index){
- const key=n+'/'+index,now=Date.now();
- if(clockIndex&&clockIndex!==index)pauseClock();
- const state=timers.get(key)||{spent:0,since:0};
- if(state.since){state.spent+=now-state.since;state.since=0;clockIndex=0}
- else{
-  if(state.spent>=(slots[index-1].end-slots[index-1].t)*60000)state.spent=0;
-  state.since=now;clockIndex=index
- }
- timers.set(key,state);tick()
-}
-function pauseClock(){
- const state=timers.get(n+'/'+clockIndex);
- if(state?.since){state.spent+=Date.now()-state.since;state.since=0}
- clockIndex=0
-}
+let release=[],chapters=[],nav,progress,frame=0;
 function syncReader(){
  frame=0;
  const y=nav.offsetHeight+Math.min(118,innerHeight*.2);
@@ -272,7 +240,7 @@ function syncReader(){
  }
  const next=chapters.findLastIndex(ch=>ch.getBoundingClientRect().top<=y)+1||1;
  if(next!==u){
-  u=next;step=slots[u-1];if(!inLibrary)$('#chapterSeek').value=String(u);tick()
+  u=next;step=slots[u-1];if(!inLibrary)$('#chapterSeek').value=String(u)
  }
  const start=chapters[0].getBoundingClientRect().top;
  const end=chapters.at(-1).getBoundingClientRect().bottom;
@@ -297,7 +265,7 @@ function render(event){
  const m=location.hash.match(/^#([1-9])(?:[/](\d+)(?:[/][a-z]+)?)?$/);
  const day=Number(m?.[1])||dates.indexOf(location.hash.slice(1))+1||1;
  if(day!==n){
-  pauseClock();release.forEach(fn=>fn?.());release=[];
+  release.forEach(fn=>fn?.());release=[];
   n=day;data=classroom[n];slots=agenda(n);u=1;step=slots[0];record=0;
   document.title=outline[n-1][0]+' · '+n+'회차 '+outline[n-1][1]+' · 코엔스 Microsoft 365';
   page.innerHTML=home();
@@ -309,7 +277,6 @@ function render(event){
   for(const [mount,element] of [[window.mountPort,$('#portStage')],[window.mountLessonModel,$('#lesson3d')],[window.mountEcosystem,$('#ecoMap')],...(n===1?[[window.mountCloudModel,$('#cloudModel')]]:[])]){
    try{release.push(mount(element,n))}catch(e){console.warn('입체 화면 대신 본문 설명을 표시합니다.',e)}
   }
-  tick()
  }
  const entry=!event&&new URLSearchParams(location.search).get('map');
  const target=Math.min(Number(m?.[2]||(!event&&entry!==null&&n===1?(+entry===0?1:2):0)),slots.length);
@@ -373,7 +340,7 @@ function resources(){
  <div class="groupBtn">${link('https://teams.microsoft.com/','Teams 웹 ↗')}${link('https://make.powerautomate.com/','Power Automate 웹 ↗')}${btn('photos','화면 해설')}</div>
  <h3>앱별 기능과 한계</h3><p>앱을 고르면 기능 검색과 한계 사례가 새 탭에 열립니다. 현재 수업으로 돌아오려면 새 탭을 닫으세요.</p>
  <div class="groupBtn">${link('basics.html?guide=lists','Lists ↗')}${link('basics.html?guide=teams','Teams ↗')}${link('basics.html?guide=automate','Power Automate ↗')}${link('basics.html?guide=apps','Microsoft 365 ↗')}</div>
- ${n===1?`<h3>오늘 본 그림과 앱</h3><div class="groupBtn">${link('#1/2','Azure와 회사 계정')}${link('#1/2/apps','앱별 기능 모음')}</div>`:''}
+ ${n===1?`<h3>오늘 본 그림과 앱</h3><div class="groupBtn">${link('#1/2','Azure와 회사 계정')}${link('#1/3/toolbox','Forms와 협업 앱')}${link('#1/4/automate','Power Automate')}${link('#1/4/platform','Power Platform')}${link('#1/2/apps','앱별 기능 모음')}</div>`:''}
  <h3>출처와 사례 범위</h3>${warning}${refs(src)}${refs(data.sources)}`);
  tray.querySelectorAll('a[href^=https]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
 }
@@ -415,7 +382,6 @@ function act(cmd,button){
   case 'use':windowReader.open(v,0,1);break;
   case 'zoom':v?windowReader.open(v,Number(button.dataset.part||0)):windowReader.enlarge();break;
   case 'unzoom':photo.close();break;
-  case 'timer':timeActivity(Number(button.closest('.chapter')?.dataset.order)||clockIndex||u);break;
   case 'scale':{
     const anchor=nav.classList.contains('d1-review')?
         Array.from(page.querySelectorAll('.ws-guide,#ws-examples,.sr-example')).findLast(el=>el.getBoundingClientRect().top<=nav.offsetHeight+105)||$('.d1-library'):chapters[u-1],
@@ -440,7 +406,7 @@ document.addEventListener('click',e=>{
 $('#close').onclick=()=>modal.close();
 for(const d of [modal,photo])d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)d.close()}});
 window.addEventListener('hashchange',render);
-setInterval(tick,1000);render();
+render();
 const query=new URLSearchParams(location.search),reply=query.get('reply');
 if(query.has('screen'))windowReader.open(query.get('screen'),Math.max(0,(Number(query.get('part'))||1)-1),['info','example','try'].indexOf(query.get('mode')));
 else if(query.has('example'))showScene(n,Number(query.get('example'))-1);

@@ -43,7 +43,7 @@
     <article><h4>Azure에서 서비스를 만드는 IT팀</h4>
     <p>별도 배차 조회 사이트가 필요하다면 IT팀이 Azure(애저)에서 웹사이트를 실행하고 데이터베이스에 차량 정보를 보관할 수 있습니다. 데이터베이스는 프로그램이 필요한 정보를 찾고 바꿀 수 있도록 정리해 둔 저장소입니다.</p>
     <p><b>추가로 정할 것</b>　사이트 운영, 서비스 비용, 로그인 방식과 어떤 자료를 읽을지입니다.</p></article></div>
-   ${note('오늘의 수업 범위','M365 업무 앱을 쓰려고 Azure 구독을 새로 만들 필요는 없습니다. 회사 전용 배차 사이트는 두 서비스의 관계를 설명하기 위해 가정한 예시입니다.')}</section>
+   ${note('오늘의 수업 범위','M365 업무 앱을 쓰려고 Azure 구독을 새로 만들 필요는 없습니다. 배차 사이트는 가상 사례입니다. 뒤에서 볼 <a href="#1/4/automate">Power Automate</a>로는 이 사이트를 직접 만들지 않고도 새 요청을 분류하는 절차를 정할 수 있습니다.')}</section>
    ${anchor('account',window.ecoReading.credentials())}
    <section><h3>Outlook에서 Teams로 옮길 때 왜 암호를 또 묻지 않을까요?</h3>
     <p>같은 회사 계정으로 이미 본인 확인을 마쳤고 로그인 상태가 유효하면 다른 앱에서도 그 확인 결과를 이용할 수 있습니다. 이런 방식을 <b>한 번 로그인해 여러 앱을 쓰는 방식(SSO)</b>이라고 합니다.</p>
@@ -69,20 +69,14 @@
   return box(`${window.ecoReading.overview()}
    ${anchor('connect',window.ecoReading.connections())}
    ${anchor('office',window.ecoOffice(true))}
+   ${anchor('toolbox',window.ecoWork.toolbox())}
    <p class="d1-return">앱을 어디에서 열고 어떤 버튼을 쓰는지는 수업 후 <a href="#1/2/apps">앱별 기능과 실제 화면</a>에서 다시 볼 수 있습니다.</p>`)
  }
  function sharing(){
-  return box(`${anchor('files',window.ecoFiles())}
+  return box(`${anchor('files','<div class="ew-time">25–29분　·　원본과 공유 권한</div>'+window.ecoFiles())}
    ${anchor('records',window.ecoReading.recordMap())}
-   <section><h3>같은 원본을 보는 일과 자동화는 어떻게 다를까요?</h3>
-   <p>표에서 같은 줄이 보이는 이유는 원본이 같기 때문입니다. 새 요청을 보고 후속 작업까지 하게 하려면 <b>Power Automate</b>에서 언제, 어떤 조건으로, 무엇을 할지 미리 정합니다.</p>
-   <figure class="d1-rule">
-    <div class="d1-event">${icon('rows')}<div><b>시작</b><strong>새 요청 한 줄 저장</strong><span>이미 있던 줄을 수정하면 이 예시는 시작되지 않습니다.</span></div></div>
-    <div class="d1-if">${icon('auto')}<b>조건</b><strong>긴급한가요?</strong></div>
-    <div class="d1-split"><div><b>긴급 · 픽업</b><p>‘긴급 확인 | 공항 픽업 차량 변경’ 문구를 만듭니다.</p></div><div><b>일반 · 숙소</b><p>문구 작성을 건너뛰고 실행을 마칩니다.</p></div></div>
-   </figure>
-   <p>이 흐름은 새 항목을 볼 수 있는 연결 계정과 권한이 필요합니다. 여기까지 설정하면 문구만 만들어집니다. 메시지를 보내는 동작은 넣지 않았으므로 동료에게 알림이 가지 않습니다.</p>
-   ${note('사람이 할 일','긴급한지 판단해 입력하고, 차량 업체의 답을 대조하고, 실제 진행 상태를 고칩니다. 오늘은 그림으로만 보고 7~9회차에 흐름을 만듭니다.')}</section>`)
+   ${anchor('automate',window.ecoWork.automate())}
+   ${anchor('platform',window.ecoWork.family())}`)
  }
  function handover(){
   return box(`${anchor('summary',window.ecoReading.recap())}

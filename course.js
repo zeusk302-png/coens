@@ -222,25 +222,6 @@ function load3d(){
 function explainRows(){
  $('#predict').innerHTML='<h3>열을 추가할 때와 항목을 추가할 때</h3><p>요청이 두 건인 대장에 긴급도 열을 만들어도 요청은 두 건입니다. 새 요청 한 건을 저장하면 행이 하나 늘어 총 세 건이 됩니다.</p>';
 }
-let seconds=600,deadline=0,interval;
-function timer(){
-  if(deadline)seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
-  if(seconds===0){deadline=0;clearInterval(interval)}
-  const clock=seconds?[Math.floor(seconds/60),seconds%60].map(t=>String(t).padStart(2,'0')).join(':'):'휴식 끝';
-  if($('#time')){
-    $('#time').textContent=clock;
-    $('#startTimer').textContent=deadline?'잠시 멈춤':seconds===600?'시작':seconds?'계속':'다시 시작';
-  }
-  $('#ticker').hidden=panel.open||(!deadline&&seconds===600);
-  $('#ticker').textContent=seconds?'휴식 '+clock:clock;
-}
-function toggleTimer(clear=false){
-  clearInterval(interval);
-  if(clear){seconds=600;deadline=0}
-  else if(deadline)deadline=0;
-  else{deadline=Date.now()+(seconds||600)*1000;interval=setInterval(timer,300)}
-  timer();
-}
 function evidence(){
   const flags=marks();
   const labChecks=lesson.route?guides.map(g=>(skipped(g)?'제공된 구조 · ':doneFor(g)?'자가 확인 · ':'대기 · ')+taskName(g)).join(' / '):
@@ -274,7 +255,7 @@ const panels={
     <p class="smallprint">가상 예제만 사용합니다. 사이트 데이터 삭제나 기기 변경 시 기록이 이어지지 않으며, 오프라인에서는 외부 문서와 회사 서비스에 접속할 수 없습니다.</p>`],
   progress:['학습 확인 내역',evidence],
   reset:['현재 기록을 초기화할까요?',()=>`<p>${projector?'수업 탭의':'이 브라우저의 개인 학습용'} 가상 대장, 다음 회차 연습본, 복습 사본, 열람 기록과 실습 확인 표시를 지웁니다. 회사 사이트의 목록에는 영향을 주지 않습니다.</p><div class="row"><button class="secondary" id="cancelReset">취소</button><button class="primary" id="clear">기록 지우고 처음으로</button></div>`],
-  rest:['10분 휴식',()=>`<p>첫 요청 한 건을 접수로 저장했나요? 대장을 열어 두세요. 돌아오면 담당자와 마감일을 채웁니다.</p><output id="time" role="timer">10:00</output><div class="row timerBtns"><button class="primary" id="startTimer">시작</button><button class="secondary" id="timerReset">10분으로 재설정</button></div>`]
+  rest:['10분 휴식',()=>`<p>첫 요청 한 건을 접수로 저장했나요? 대장을 열어 두세요. 돌아오면 담당자와 마감일을 채웁니다.</p>`]
 };
 function popup(type){
   const [title,body]=panels[type];
@@ -283,7 +264,7 @@ function popup(type){
   if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   $('#dismiss').focus({preventScroll:true});
-  icons();timer();tools.showClock();
+  icons();
 }
 function nav(open){
   document.body.classList.toggle('navOpen',open);
@@ -396,9 +377,6 @@ function classroomClick(b,d){
  }else if('bridge' in d){
   panel.close();
   window.openBridge(lab,lesson.route);
- }else if(d.pace){
-  tools.timer(d.pace);
-  popup('agenda');
  }else if(d.join!==undefined)joinPart(Number(d.join));
  else if(d.slot!==undefined){
   const target=tools.blocks[Number(d.slot)][2];
@@ -463,19 +441,16 @@ document.addEventListener('click',e=>{
     case 'modelnext':draw((frame+1)%models.length);break;
     case 'unfinished':lesson.reduced=!lesson.reduced;save();review();break;
     case 'copyreset':lesson.copy=startCopy();lesson.reduced=false;save();review();break;
-    case 'startTimer':toggleTimer();break;
-    case 'timerReset':toggleTimer(true);break;
     case 'clear':
-      panel.close();toggleTimer(true);
+      panel.close();
       lesson={route:0,copy:startCopy()};save();
-      window.resetEcosystem();window.RequestLab.reset();window.resetBridge();tools.timer('reset');render();
+      window.resetEcosystem();window.RequestLab.reset();window.resetBridge();render();
       $$('details[open]').forEach(f=>f.open=false);
       history.replaceState(null,'',prefix+'home');jump(prefix+'home');break;
   }
 });
 $('#veil').onclick=()=>nav(false);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('navOpen'))nav(false)});
-panel.addEventListener('close',timer);
 panel.addEventListener('click',e=>{
   if(e.target===panel){
     const r=panel.getBoundingClientRect();
